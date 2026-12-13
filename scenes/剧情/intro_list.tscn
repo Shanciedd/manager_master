@@ -1,0 +1,565 @@
+[gd_scene format=3 uid="uid://c5xg4xq4rueck"]
+
+[ext_resource type="Script" uid="uid://ck7st4e0gvl21" path="res://scripts/onbroading/intro_list.gd" id="1_cqhl2"]
+[ext_resource type="AudioStream" uid="uid://bg5mtjtyyj45i" path="res://Asset/audio/typing.mp3" id="2_3mtdw"]
+[ext_resource type="Script" uid="uid://cdnivro7s2kd4" path="res://scenes/UI/ai_interact.gd" id="2_avmqo"]
+[ext_resource type="Texture2D" uid="uid://drixhtt3ueaf6" path="res://Asset/UI/对话框-系统.png" id="2_w4egc"]
+[ext_resource type="Texture2D" uid="uid://dqow1r82holgm" path="res://Asset/UI/对话框2.png" id="2_yogta"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="3_3mtdw"]
+[ext_resource type="Texture2D" uid="uid://dmy17r5mnq8wi" path="res://Asset/character/speaker state/黄衬衫女生.png" id="3_f4l3m"]
+[ext_resource type="Texture2D" uid="uid://ciscvyu7nsoin" path="res://Asset/character/speaker state/A-s.png" id="3_i3nqr"]
+[ext_resource type="Texture2D" uid="uid://de2x11nniidvr" path="res://Asset/character/老经纪人半身绘1.png" id="4_i3nqr"]
+[ext_resource type="Texture2D" uid="uid://bvh2liweiccvu" path="res://Asset/UI/系统提示.png" id="4_iylwc"]
+[ext_resource type="Texture2D" uid="uid://178da4cqhyr" path="res://Asset/对话框-ldr/common/介绍栏-通用.png" id="6_qf647"]
+[ext_resource type="FontFile" uid="uid://v3nyqnq4cu45" path="res://Asset/front/2.ttf" id="7_waris"]
+[ext_resource type="Texture2D" uid="uid://b32h3ful7xwpv" path="res://Asset/UI/debug_skip_interaction.png" id="8_454wb"]
+[ext_resource type="Texture2D" uid="uid://dhvbhk7hdc1mt" path="res://Asset/对话框-ldr/common/新聊天框.png" id="9_6uwkd"]
+[ext_resource type="Texture2D" uid="uid://ds1ds457tn2b6" path="res://Asset/character/A像素小人.png" id="10_oislk"]
+[ext_resource type="Texture2D" uid="uid://dircilfg48s01" path="res://Asset/UI/check_box1.png" id="11_hw5js"]
+[ext_resource type="Texture2D" uid="uid://bj2dgbenupeki" path="res://Asset/UI/check_box4.png" id="12_kk86t"]
+[ext_resource type="Texture2D" uid="uid://bkktbknowaoox" path="res://Asset/UI/check_box2.png" id="13_q4d5d"]
+[ext_resource type="Texture2D" uid="uid://cpird0hs1lr7o" path="res://Asset/UI/check_box3.png" id="14_ekafg"]
+[ext_resource type="Texture2D" uid="uid://d1l4vg2ui4hus" path="res://Asset/UI/check_box5.png" id="15_gh2jf"]
+[ext_resource type="Texture2D" uid="uid://dqrp7fy8ovjug" path="res://Asset/对话框-ldr/common/对话框-发送按钮.png" id="16_5qb6p"]
+[ext_resource type="Script" uid="uid://cehg71unk8r7k" path="res://scenes/UI/content_hotspot_texture_button.gd" id="17_2rfbd"]
+[ext_resource type="Texture2D" uid="uid://wm4l124jv0wg" path="res://Asset/对话框-ldr/common/聊天-结束.png" id="18_o3lsu"]
+[ext_resource type="AudioStream" uid="uid://bns1qmble352j" path="res://Asset/audio/ui_button.mp3" id="19_66yyb"]
+[ext_resource type="Shader" uid="uid://btnak0uxl37y7" path="res://scripts/phase_02/phone_background_blur.gdshader" id="choice_blur"]
+[ext_resource type="Texture2D" uid="uid://dvubljcrl6k01" path="res://Asset/phase_02/ui/选择条/choice_hover_art.png" id="choice_hover"]
+[ext_resource type="Texture2D" uid="uid://ch04n34ss38vp" path="res://Asset/phase_02/ui/选择条/choice_default_art.png" id="choice_normal"]
+[ext_resource type="Texture2D" uid="uid://brbvvph5jvri5" path="res://Asset/phase_02/ui/选择条/choice_selected_art.png" id="choice_selected"]
+[ext_resource type="Texture2D" uid="uid://t5kyq0x8inu3" path="res://Asset/character/speaker state/B-s.png" id="speaker_b"]
+[ext_resource type="Texture2D" uid="uid://do4bjqb3eh53i" path="res://Asset/character/speaker state/C-s.png" id="speaker_c"]
+[ext_resource type="Texture2D" uid="uid://b1o3efe7162b1" path="res://Asset/character/speaker state/D-s.png" id="speaker_d"]
+[ext_resource type="Texture2D" uid="uid://c6ej3cg1vwdox" path="res://Asset/character/speaker state/E-s.png" id="speaker_e"]
+
+[sub_resource type="Shader" id="Shader_backdrop_blur"]
+code = "shader_type canvas_item;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+
+void fragment() {
+	vec4 backdrop = textureLod(screen_texture, SCREEN_UV, 3.0);
+	COLOR = vec4(backdrop.rgb, 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_backdrop_blur"]
+shader = SubResource("Shader_backdrop_blur")
+
+[sub_resource type="Shader" id="Shader_staff_outline"]
+code = "shader_type canvas_item;
+
+uniform vec4 outline_color : source_color = vec4(0.27, 0.92, 0.62, 1.0);
+uniform float outline_alpha : hint_range(0.0, 1.0) = 0.65;
+uniform float outline_width : hint_range(0.0, 8.0) = 2.0;
+uniform float outline_reveal : hint_range(0.0, 1.0) = 1.0;
+
+void fragment() {
+	vec4 base = texture(TEXTURE, UV);
+	float nearby_alpha = 0.0;
+	for (int x = -1; x <= 1; x++) {
+		for (int y = -1; y <= 1; y++) {
+			vec2 offset = vec2(float(x), float(y)) * TEXTURE_PIXEL_SIZE * outline_width;
+			nearby_alpha = max(nearby_alpha, texture(TEXTURE, UV + offset).a);
+		}
+	}
+	float edge = max(nearby_alpha - base.a, 0.0);
+	float sweep = smoothstep(1.0 - outline_reveal - 0.035, 1.0 - outline_reveal + 0.035, UV.y);
+	vec4 outline = vec4(outline_color.rgb, edge * outline_alpha * sweep);
+	COLOR = mix(outline, base, base.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_staff_outline"]
+shader = SubResource("Shader_staff_outline")
+shader_parameter/outline_color = Color(0.27, 0.92, 0.62, 1)
+shader_parameter/outline_alpha = 0.65
+shader_parameter/outline_width = 2.0
+shader_parameter/outline_reveal = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dijyr"]
+bg_color = Color(0.6, 0.6, 0.6, 0.02745098)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.8, 0.8, 0.007843138)
+shadow_color = Color(0.029849999, 0.019799998, 0.06, 0)
+shadow_size = 8
+
+[sub_resource type="AtlasTexture" id="Atlas_intro_common"]
+atlas = ExtResource("6_qf647")
+region = Rect2(728, 5419, 3709, 1195)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxTexture_avatar_frame"]
+bg_color = Color(0.92549, 0.964706, 0.992157, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.431373, 0.654902, 0.870588, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5w8c"]
+atlas = ExtResource("10_oislk")
+region = Rect2(404, 30, 360, 360)
+filter_clip = true
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxTexture_message_input"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="AtlasTexture" id="Atlas_send_common"]
+atlas = ExtResource("16_5qb6p")
+region = Rect2(8778, 4812, 1064, 1767)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_close_common"]
+atlas = ExtResource("18_o3lsu")
+region = Rect2(11218, 328, 540, 593)
+filter_clip = true
+
+[sub_resource type="PackedScene" id="PackedScene_22dpd"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array(), PackedInt32Array()],
+"names": PackedStringArray("AI_Interact_Panel", "Control", "layout_mode", "anchors_preset", "offset_right", "offset_bottom", "script", "AIInteraction", "Control", "layout_mode", "anchors_preset", "anchor_right", "anchor_bottom", "offset_right", "offset_bottom", "grow_horizontal", "grow_vertical", "Dim", "ColorRect", "material", "layout_mode", "anchors_preset", "anchor_right", "anchor_bottom", "grow_horizontal", "grow_vertical", "mouse_filter", "AIPortrait", "TextureRect", "material", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "mouse_filter", "texture", "expand_mode", "stretch_mode", "StoryHint", "Control", "visible", "z_index", "anchors_preset", "offset_left", "offset_top", "offset_right", "offset_bottom", "mouse_filter", "Background", "TextureRect", "layout_mode", "anchors_preset", "anchor_right", "anchor_bottom", "offset_left", "offset_top", "offset_right", "offset_bottom", "grow_horizontal", "grow_vertical", "mouse_filter", "texture", "expand_mode", "Title", "Label", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "Body", "Label", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "PortraitCaption", "Panel", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "mouse_filter", "theme_override_styles/panel", "back", "TextureRect", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "texture", "expand_mode", "Name", "Label", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "DebugSkipButton", "TextureButton", "z_index", "texture_filter", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "focus_mode", "mouse_default_cursor_shape", "self_modulate", "texture_normal", "ignore_texture_size", "stretch_mode", "ChatPanel", "Control", "anchors_preset", "offset_left", "offset_top", "offset_right", "offset_bottom", "Background", "TextureRect", "layout_mode", "anchors_preset", "anchor_right", "anchor_bottom", "offset_left", "offset_top", "offset_right", "offset_bottom", "grow_horizontal", "grow_vertical", "mouse_filter", "texture", "expand_mode", "stretch_mode", "Header", "Control", "anchors_preset", "offset_left", "offset_top", "offset_right", "offset_bottom", "mouse_filter", "AvatarFrame", "Panel", "visible", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "mouse_filter", "theme_override_styles/panel", "Avatar", "TextureRect", "visible", "texture_filter", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "mouse_filter", "texture", "expand_mode", "stretch_mode", "Name", "Label", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "Status", "Label", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "Transcript", "ScrollContainer", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "horizontal_scroll_mode", "vertical_scroll_mode", "MessageList", "VBoxContainer", "layout_mode", "size_flags_horizontal", "theme_override_constants/separation", "TopicHint", "Label", "visible", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "Topics", "HBoxContainer", "visible", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_constants/separation", "Choice1", "Label", "layout_mode", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "CheckBox1", "CheckBox", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_icons/unchecked", "Choice2", "Label", "layout_mode", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "CheckBox2", "CheckBox", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_icons/unchecked", "Choice3", "Label", "layout_mode", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "CheckBox3", "CheckBox", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_icons/unchecked", "Choice4", "Label", "layout_mode", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "CheckBox4", "CheckBox", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_icons/unchecked", "Choice5", "Label", "layout_mode", "theme_override_colors/font_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "text", "CheckBox5", "CheckBox", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_icons/unchecked", "Choice_Dim", "ColorRect", "visible", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "color", "Input", "TextEdit", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "theme_override_colors/font_color", "theme_override_colors/font_placeholder_color", "theme_override_fonts/font", "theme_override_font_sizes/font_size", "theme_override_styles/normal", "theme_override_styles/focus", "wrap_mode", "caret_blink", "caret_blink_interval", "Send", "TextureButton", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "texture_normal", "ignore_texture_size", "stretch_mode", "script", "source_content_rect", "EndConversation", "TextureButton", "layout_mode", "offset_left", "offset_top", "offset_right", "offset_bottom", "texture_normal", "ignore_texture_size", "stretch_mode", "script", "source_content_rect", "UISfx", "AudioStreamPlayer", "stream", "volume_db", "HTTPRequest", "HTTPRequest", "timeout"),
+"node_count": 39,
+"node_ids": PackedInt32Array(29696694, 1865225514, 771646179, 1043049433, 413070244, 1715729521, 208930879, 663492561, 852603332, 1076301109, 1272855313, 0, 1516191128, 118021701, 1700357276, 987866518, 118542500, 846376655, 784366870, 1973805381, 545013314, 1463982255, 1040064848, 520044614, 1206429819, 2095500513, 531375997, 1681985083, 704279187, 796302059, 2074203120, 1012988628, 420659901, 82235081, 1362510553, 1988887794, 62439237, 1539251288, 1786153000),
+"node_paths": [NodePath("."), NodePath("./AIInteraction"), NodePath("./AIInteraction"), NodePath("./AIInteraction"), NodePath("./AIInteraction/StoryHint"), NodePath("./AIInteraction/StoryHint"), NodePath("./AIInteraction/StoryHint"), NodePath("./AIInteraction"), NodePath("./AIInteraction/PortraitCaption"), NodePath("./AIInteraction/PortraitCaption"), NodePath("./AIInteraction"), NodePath("./AIInteraction"), NodePath("./AIInteraction/ChatPanel"), NodePath("./AIInteraction/ChatPanel"), NodePath("./AIInteraction/ChatPanel/Header"), NodePath("./AIInteraction/ChatPanel/Header"), NodePath("./AIInteraction/ChatPanel/Header"), NodePath("./AIInteraction/ChatPanel/Header"), NodePath("./AIInteraction/ChatPanel"), NodePath("./AIInteraction/ChatPanel/Transcript"), NodePath("./AIInteraction/ChatPanel"), NodePath("./AIInteraction/ChatPanel"), NodePath("./AIInteraction/ChatPanel/Topics"), NodePath("./AIInteraction/ChatPanel/Topics/Choice1"), NodePath("./AIInteraction/ChatPanel/Topics"), NodePath("./AIInteraction/ChatPanel/Topics/Choice2"), NodePath("./AIInteraction/ChatPanel/Topics"), NodePath("./AIInteraction/ChatPanel/Topics/Choice3"), NodePath("./AIInteraction/ChatPanel/Topics"), NodePath("./AIInteraction/ChatPanel/Topics/Choice4"), NodePath("./AIInteraction/ChatPanel/Topics"), NodePath("./AIInteraction/ChatPanel/Topics/Choice5"), NodePath("./AIInteraction/ChatPanel"), NodePath("./AIInteraction/ChatPanel"), NodePath("./AIInteraction/ChatPanel"), NodePath("./AIInteraction/ChatPanel"), NodePath("."), NodePath(".")],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 5, 2, 0, 3, 1, 4, 2, 5, 3, 6, 4, 0, 1073741824, 0, 8, 7, -1, 8, 9, 5, 10, 6, 11, 7, 12, 8, 13, 9, 14, 10, 15, 11, 16, 12, 0, 1073741825, 0, 18, 17, -1, 8, 19, 13, 20, 14, 21, 15, 22, 16, 23, 17, 24, 18, 25, 19, 26, 20, 0, 1073741826, 0, 28, 27, -1, 10, 29, 21, 30, 22, 31, 23, 32, 24, 33, 25, 34, 26, 35, 27, 36, 28, 37, 29, 38, 30, 0, 1073741827, 0, 40, 39, -1, 8, 41, 31, 42, 32, 43, 33, 44, 34, 45, 35, 46, 36, 47, 37, 48, 38, 0, 1073741828, 0, 50, 49, -1, 13, 51, 39, 52, 40, 53, 41, 54, 42, 55, 43, 56, 44, 57, 45, 58, 46, 59, 47, 60, 48, 61, 49, 62, 50, 63, 51, 0, 1073741829, 0, 65, 64, -1, 9, 66, 52, 67, 53, 68, 54, 69, 55, 70, 56, 71, 57, 72, 58, 73, 59, 74, 60, 0, 1073741830, 0, 76, 75, -1, 9, 77, 61, 78, 62, 79, 63, 80, 64, 81, 65, 82, 66, 83, 67, 84, 68, 85, 69, 0, 1073741831, 0, 87, 86, -1, 7, 88, 70, 89, 71, 90, 72, 91, 73, 92, 74, 93, 75, 94, 76, 0, 1073741832, 0, 96, 95, -1, 7, 97, 77, 98, 78, 99, 79, 100, 80, 101, 81, 102, 82, 103, 83, 0, 1073741833, 0, 105, 104, -1, 9, 106, 84, 107, 85, 108, 86, 109, 87, 110, 88, 111, 89, 112, 90, 113, 91, 114, 92, 0, 1073741834, 0, 116, 115, -1, 13, 117, 93, 118, 94, 119, 95, 120, 96, 121, 97, 122, 98, 123, 99, 124, 100, 125, 101, 126, 102, 127, 103, 128, 104, 129, 105, 0, 1073741835, 0, 131, 130, -1, 5, 132, 106, 133, 107, 134, 108, 135, 109, 136, 110, 0, 1073741836, 0, 138, 137, -1, 14, 139, 111, 140, 112, 141, 113, 142, 114, 143, 115, 144, 116, 145, 117, 146, 118, 147, 119, 148, 120, 149, 121, 150, 122, 151, 123, 152, 124, 0, 1073741837, 0, 154, 153, -1, 6, 155, 125, 156, 126, 157, 127, 158, 128, 159, 129, 160, 130, 0, 1073741838, 0, 162, 161, -1, 8, 163, 131, 164, 132, 165, 133, 166, 134, 167, 135, 168, 136, 169, 137, 170, 138, 0, 1073741839, 0, 172, 171, -1, 11, 173, 139, 174, 140, 175, 141, 176, 142, 177, 143, 178, 144, 179, 145, 180, 146, 181, 147, 182, 148, 183, 149, 0, 1073741840, 0, 185, 184, -1, 9, 186, 150, 187, 151, 188, 152, 189, 153, 190, 154, 191, 155, 192, 156, 193, 157, 194, 158, 0, 1073741841, 0, 196, 195, -1, 9, 197, 159, 198, 160, 199, 161, 200, 162, 201, 163, 202, 164, 203, 165, 204, 166, 205, 167, 0, 1073741842, 0, 207, 206, -1, 7, 208, 168, 209, 169, 210, 170, 211, 171, 212, 172, 213, 173, 214, 174, 0, 1073741843, 0, 216, 215, -1, 3, 217, 175, 218, 176, 219, 177, 0, 1073741844, 0, 221, 220, -1, 10, 222, 178, 223, 179, 224, 180, 225, 181, 226, 182, 227, 183, 228, 184, 229, 185, 230, 186, 231, 187, 0, 1073741845, 0, 233, 232, -1, 7, 234, 188, 235, 189, 236, 190, 237, 191, 238, 192, 239, 193, 240, 194, 0, 1073741846, 0, 242, 241, -1, 5, 243, 195, 244, 196, 245, 197, 246, 198, 247, 199, 0, 1073741847, 0, 249, 248, -1, 6, 250, 200, 251, 201, 252, 202, 253, 203, 254, 204, 255, 205, 0, 1073741848, 0, 257, 256, -1, 5, 258, 206, 259, 207, 260, 208, 261, 209, 262, 210, 0, 1073741849, 0, 264, 263, -1, 6, 265, 211, 266, 212, 267, 213, 268, 214, 269, 215, 270, 216, 0, 1073741850, 0, 272, 271, -1, 5, 273, 217, 274, 218, 275, 219, 276, 220, 277, 221, 0, 1073741851, 0, 279, 278, -1, 6, 280, 222, 281, 223, 282, 224, 283, 225, 284, 226, 285, 227, 0, 1073741852, 0, 287, 286, -1, 5, 288, 228, 289, 229, 290, 230, 291, 231, 292, 232, 0, 1073741853, 0, 294, 293, -1, 6, 295, 233, 296, 234, 297, 235, 298, 236, 299, 237, 300, 238, 0, 1073741854, 0, 302, 301, -1, 5, 303, 239, 304, 240, 305, 241, 306, 242, 307, 243, 0, 1073741855, 0, 309, 308, -1, 6, 310, 244, 311, 245, 312, 246, 313, 247, 314, 248, 315, 249, 0, 1073741856, 0, 317, 316, -1, 7, 318, 250, 319, 251, 320, 252, 321, 253, 322, 254, 323, 255, 324, 256, 0, 1073741857, 0, 326, 325, -1, 14, 327, 257, 328, 258, 329, 259, 330, 260, 331, 261, 332, 262, 333, 263, 334, 264, 335, 265, 336, 266, 337, 267, 338, 268, 339, 269, 340, 270, 0, 1073741858, 0, 342, 341, -1, 10, 343, 271, 344, 272, 345, 273, 346, 274, 347, 275, 348, 276, 349, 277, 350, 278, 351, 279, 352, 280, 0, 1073741859, 0, 354, 353, -1, 10, 355, 281, 356, 282, 357, 283, 358, 284, 359, 285, 360, 286, 361, 287, 362, 288, 363, 289, 364, 290, 0, 1073741860, 0, 366, 365, -1, 2, 367, 291, 368, 292, 0, 1073741861, 0, 370, 369, -1, 1, 371, 293, 0),
+"variants": [3, 0, 40.0, 40.0, ExtResource("2_avmqo"), 1, 15, 1.0, 1.0, 1112.0, 608.0, 2, 2, SubResource("ShaderMaterial_backdrop_blur"), 1, 15, 1.0, 1.0, 2, 2, 1, SubResource("ShaderMaterial_staff_outline"), 0, 73.0, -20.0, 492.0, 649.0, 2, ExtResource("3_f4l3m"), 1, 6, false, 30, 0, 360.0, -7.0, 840.0, 115.0, 2, 1, 15, 1.0, 1.0, 69.0, 20.0, -91.0, -26.0, 2, 2, 2, ExtResource("4_iylwc"), 1, 0, 152.0, 31.0, 442.0, 55.0, Color(0.62, 0.18, 0.42, 1), ExtResource("3_3mtdw"), 20, "温馨提示", 0, 151.0, 62.0, 449.0, 90.0, Color(0.24, 0.13, 0.22, 1), ExtResource("3_3mtdw"), 16, "职场发小，就不用勾心斗角了。", 0, 117.0, 522.0, 445.0, 606.0, 2, SubResource("StyleBoxFlat_dijyr"), 0, -6.0, -10.0, 344.0, 103.0, SubResource("Atlas_intro_common"), 1, 0, 118.0, 21.0, 279.0, 59.0, Color(0.65882355, 0.47058824, 0, 1), ExtResource("7_waris"), 30, "崔艺珍", 400, 2, 0, 12.0, 12.0, 58.0, 45.0, 0, 2, Color(1, 1, 1, 0.78), ExtResource("8_454wb"), true, 5, 0, 408.0, 24.0, 1136.0, 624.0, 1, 15, 1.0, 1.0, -408.0, -24.0, 16.0, 24.0, 2, 2, 2, ExtResource("9_6uwkd"), 1, 6, 0, 22.0, -4.0, 750.0, 80.0, 2, false, 0, 20.0, 14.0, 76.0, 70.0, 2, SubResource("StyleBoxTexture_avatar_frame"), false, 1, 0, 24.0, 18.0, 72.0, 66.0, 2, SubResource("AtlasTexture_a5w8c"), 1, 5, 0, 89.0, 15.0, 359.0, 43.0, Color(0.65882355, 0.47058824, 0, 1), ExtResource("3_3mtdw"), 20, "崔艺珍", 0, 90.0, 49.0, 420.0, 70.0, Color(0.7647059, 0.22352941, 0.42745098, 0.78), ExtResource("3_3mtdw"), 12, "又活了一天。。。", 0, 106.0, 82.0, 688.0, 468.0, 0, 3, 2, 3, 10, false, 0, 21.0, 416.0, 401.0, 440.0, Color(0.39, 0.34, 0.42, 0.82), ExtResource("3_3mtdw"), 12, "请选择你认为最有可能出道的三位练习生：", false, 0, 55.0, 443.0, 687.0, 482.0, 80, 2, Color(0.050980393, 0.050980393, 0.050980393, 1), ExtResource("3_3mtdw"), 19, "韩叙言", 0, -28.0, 3.0, -11.0, 27.0, ExtResource("11_hw5js"), 2, Color(0.050980393, 0.050980393, 0.050980393, 1), ExtResource("3_3mtdw"), 19, "达米", 0, -28.0, 2.0, -11.0, 26.0, ExtResource("12_kk86t"), 2, Color(0.050980393, 0.050980393, 0.050980393, 1), ExtResource("3_3mtdw"), 19, "林夏雨", 0, -28.0, 3.0, -4.0, 27.0, ExtResource("13_q4d5d"), 2, Color(0.050980393, 0.050980393, 0.050980393, 1), ExtResource("3_3mtdw"), 19, "崔昰昀", 0, -28.0, 3.0, -4.0, 27.0, ExtResource("14_ekafg"), 2, Color(0.050980393, 0.050980393, 0.050980393, 1), ExtResource("3_3mtdw"), 19, "宋银雨", 0, -28.0, 3.0, -4.0, 27.0, ExtResource("15_gh2jf"), false, 1, 20.0, 412.0, 674.0, 494.0, Color(0.16078432, 0.16078432, 0.16078432, 0.31764707), 0, 110.0, 505.0, 615.0, 576.0, Color(0.7647059, 0.22352941, 0.42745098, 1), Color(0.7647059, 0.22352941, 0.42745098, 0.62), ExtResource("3_3mtdw"), 15, SubResource("StyleBoxTexture_message_input"), SubResource("StyleBoxTexture_message_input"), 1, true, 0.5, 0, 633.0, 489.0, 705.0, 597.0, SubResource("Atlas_send_common"), true, 5, ExtResource("17_2rfbd"), Rect2(0, 0, 1064, 1767), 0, 652.0, 7.0, 703.0, 63.0, SubResource("Atlas_close_common"), true, 5, ExtResource("17_2rfbd"), Rect2(0, 0, 540, 593), ExtResource("19_66yyb"), -7.0, 20.0],
+"version": 3
+}
+
+[sub_resource type="ShaderMaterial" id="StoryChoiceBlurMaterial"]
+shader = ExtResource("choice_blur")
+shader_parameter/blur_lod = 3.6
+
+[sub_resource type="StyleBoxTexture" id="StoryChoiceNormal"]
+content_margin_left = 92.0
+content_margin_top = 8.0
+content_margin_right = 46.0
+content_margin_bottom = 8.0
+texture = ExtResource("choice_normal")
+
+[sub_resource type="StyleBoxTexture" id="StoryChoiceSelected"]
+content_margin_left = 92.0
+content_margin_top = 8.0
+content_margin_right = 46.0
+content_margin_bottom = 8.0
+texture = ExtResource("choice_selected")
+
+[sub_resource type="StyleBoxTexture" id="StoryChoiceHover"]
+content_margin_left = 92.0
+content_margin_top = 8.0
+content_margin_right = 46.0
+content_margin_bottom = 8.0
+texture = ExtResource("choice_hover")
+
+[sub_resource type="StyleBoxEmpty" id="StoryChoiceFocusEmpty"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yogta"]
+
+[node name="Intro_List" type="Control" unique_id=1324348084]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cqhl2")
+phase_2_transition_speed = 1.0
+phase_2_black_hold = 1.5
+ai_interact_scene = SubResource("PackedScene_22dpd")
+
+[node name="Audio" type="Node" parent="." unique_id=794504743]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Audio" unique_id=730903057]
+stream = ExtResource("2_3mtdw")
+
+[node name="BackgroundLayer" type="Node2D" parent="." unique_id=1739093268]
+
+[node name="BackgroundSprite" type="Sprite2D" parent="BackgroundLayer" unique_id=1813670675]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1849272142]
+
+[node name="StoryChoice" type="Control" parent="UI" unique_id=722097130]
+visible = false
+z_index = 170
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundBlur" type="ColorRect" parent="UI/StoryChoice" unique_id=318212617]
+material = SubResource("StoryChoiceBlurMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.84)
+
+[node name="ChoiceContent" type="Control" parent="UI/StoryChoice" unique_id=108437065]
+anchors_preset = 0
+offset_left = 274.0
+offset_top = 198.0
+offset_right = 878.0
+offset_bottom = 468.0
+
+[node name="PromptLabel" type="Label" parent="UI/StoryChoice/ChoiceContent" unique_id=2141341148]
+layout_mode = 0
+offset_top = 2.0
+offset_right = 604.0
+offset_bottom = 42.0
+theme_override_colors/font_color = Color(0.243137, 0.180392, 0.243137, 1)
+theme_override_fonts/font = ExtResource("3_3mtdw")
+theme_override_font_sizes/font_size = 21
+text = "请选择"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Option01" type="Button" parent="UI/StoryChoice/ChoiceContent" unique_id=1034689197]
+layout_mode = 0
+offset_top = 56.0
+offset_right = 604.0
+offset_bottom = 134.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
+theme_override_colors/font_focus_color = Color(0.286275, 0.231373, 0.301961, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
+theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
+theme_override_fonts/font = ExtResource("3_3mtdw")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StoryChoiceNormal")
+theme_override_styles/pressed = SubResource("StoryChoiceSelected")
+theme_override_styles/hover = SubResource("StoryChoiceHover")
+theme_override_styles/focus = SubResource("StoryChoiceFocusEmpty")
+toggle_mode = true
+text = "第一个选项"
+alignment = 0
+autowrap_mode = 2
+
+[node name="Number" type="Label" parent="UI/StoryChoice/ChoiceContent/Option01" unique_id=795087939]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 21.0
+offset_right = 57.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.72549, 0.2, 0.396078, 1)
+theme_override_fonts/font = ExtResource("3_3mtdw")
+theme_override_font_sizes/font_size = 16
+text = "01"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Option02" type="Button" parent="UI/StoryChoice/ChoiceContent" unique_id=1937407845]
+layout_mode = 0
+offset_top = 158.0
+offset_right = 604.0
+offset_bottom = 236.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
+theme_override_colors/font_focus_color = Color(0.286275, 0.231373, 0.301961, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
+theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
+theme_override_fonts/font = ExtResource("3_3mtdw")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StoryChoiceNormal")
+theme_override_styles/pressed = SubResource("StoryChoiceSelected")
+theme_override_styles/hover = SubResource("StoryChoiceHover")
+theme_override_styles/focus = SubResource("StoryChoiceFocusEmpty")
+toggle_mode = true
+text = "第二个选项"
+alignment = 0
+autowrap_mode = 2
+
+[node name="Number" type="Label" parent="UI/StoryChoice/ChoiceContent/Option02" unique_id=2050537778]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 21.0
+offset_right = 57.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.72549, 0.2, 0.396078, 1)
+theme_override_fonts/font = ExtResource("3_3mtdw")
+theme_override_font_sizes/font_size = 16
+text = "02"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogueBox" type="Panel" parent="UI" unique_id=1176499784]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NarrationBackground" type="TextureRect" parent="UI/DialogueBox" unique_id=674401721]
+layout_mode = 1
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_w4egc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DialogueBackground" type="TextureRect" parent="UI/DialogueBox" unique_id=1689076049]
+layout_mode = 1
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_yogta")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextLabel" type="RichTextLabel" parent="UI/DialogueBox" unique_id=885868336]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 447.0
+offset_right = 906.0
+offset_bottom = 578.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.05490196, 0.050980393, 0.05882353, 1)
+theme_override_constants/line_separation = 8
+theme_override_fonts/normal_font = ExtResource("3_3mtdw")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "解决纠纷的话费交电费"
+scroll_active = false
+language = "zh"
+
+[node name="NarrationTextLabel" type="RichTextLabel" parent="UI/DialogueBox" unique_id=1165709470]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 435.0
+offset_right = 906.0
+offset_bottom = 595.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_constants/line_separation = 8
+theme_override_fonts/normal_font = ExtResource("3_3mtdw")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+scroll_active = false
+language = "zh"
+
+[node name="NameLabel" type="Label" parent="UI/DialogueBox" unique_id=1556813087]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 379.0
+offset_right = 371.0
+offset_bottom = 432.0
+theme_override_colors/font_color = Color(0.7882353, 0.3529412, 0.29803923, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.54901963)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("3_3mtdw")
+theme_override_font_sizes/font_size = 24
+text = "韩叙言"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueIndicator" type="Label" parent="UI/DialogueBox" unique_id=2093462453]
+layout_mode = 0
+offset_left = 634.0
+offset_top = 574.0
+offset_right = 907.0
+offset_bottom = 613.0
+theme_override_colors/font_color = Color(0.3647059, 0.3529412, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("3_3mtdw")
+theme_override_font_sizes/font_size = 15
+text = "点击 / space 继续▸"
+horizontal_alignment = 2
+
+[node name="InputPanel" type="Panel" parent="UI" unique_id=1448128912]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Input" type="LineEdit" parent="UI/InputPanel" unique_id=829990141]
+layout_mode = 0
+offset_left = 245.0
+offset_top = 437.0
+offset_right = 907.0
+offset_bottom = 574.0
+theme_override_colors/font_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_placeholder_color = Color(0.1764706, 0.1764706, 0.1764706, 1)
+theme_override_fonts/font = ExtResource("3_3mtdw")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yogta")
+placeholder_text = "写下此刻的想法..."
+alignment = 1
+max_length = 50
+caret_blink = true
+
+[node name="姜恩彩" type="TextureRect" parent="UI" unique_id=1945591070]
+z_index = 110
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -217.0
+offset_top = 227.0
+offset_right = -633.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_i3nqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Character" type="TextureRect" parent="UI" unique_id=1463545668]
+visible = false
+z_index = 110
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -334.0
+offset_top = 182.0
+offset_right = -493.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_i3nqr")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SpeakerStateLayouts" type="Control" parent="UI" unique_id=159040765]
+z_index = 110
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="A_韩叙言" type="TextureRect" parent="UI/SpeakerStateLayouts" unique_id=921431120]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -287.0
+offset_top = 205.0
+offset_right = -462.0
+offset_bottom = 79.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_i3nqr")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="B_林夏雨" type="TextureRect" parent="UI/SpeakerStateLayouts" unique_id=543537576]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -270.0
+offset_top = -14.0
+offset_right = -540.0
+offset_bottom = 311.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("speaker_b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="C_崔昰昀" type="TextureRect" parent="UI/SpeakerStateLayouts" unique_id=896447157]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -319.0
+offset_top = 215.0
+offset_right = -478.0
+offset_bottom = 113.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("speaker_c")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="D_达米" type="TextureRect" parent="UI/SpeakerStateLayouts" unique_id=1129550891]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -321.0
+offset_top = 171.0
+offset_right = -450.0
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("speaker_d")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="E_宋银雨" type="TextureRect" parent="UI/SpeakerStateLayouts" unique_id=1489774773]
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -329.0
+offset_top = 166.0
+offset_right = -490.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("speaker_e")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=1690560720]
+visible = false
+offset_right = 1151.0
+offset_bottom = 645.0
+
+[node name="Label" type="Label" parent="UI/ColorRect" unique_id=1324978271]
+layout_mode = 0
+offset_left = 206.0
+offset_top = 228.0
+offset_right = 952.0
+offset_bottom = 328.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_3mtdw")
+theme_override_font_sizes/font_size = 30
+text = "命运尘埃落定的这一刻，竟如此平静。"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1357560102]
+position = Vector2(576, 324)
+
+[connection signal="text_submitted" from="UI/InputPanel/Input" to="." method="_on_input_text_submitted"]

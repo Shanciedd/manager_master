@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NpcData" format=3 uid="uid://dhq55sg8ebw2x"]
+
+[ext_resource type="Texture2D" uid="uid://bou32be0xpm3h" path="res://Asset/officeScene/npc_qian_head.png" id="1_cm3tw"]
+[ext_resource type="Script" uid="uid://c4c6gw7tqxwva" path="res://scripts/data/npc_data.gd" id="1_pafmm"]
+[ext_resource type="SpriteFrames" uid="uid://d4kn8n1uua881" path="res://sprite_frames/qian.tres" id="2_3w31v"]
+
+[resource]
+script = ExtResource("1_pafmm")
+npc_id = "npc_qian"
+npc_name = "钱"
+npc_head = ExtResource("1_cm3tw")
+sprite_frames = ExtResource("2_3w31v")
+metadata/_custom_type_script = "uid://c4c6gw7tqxwva"

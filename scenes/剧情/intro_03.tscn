@@ -1,0 +1,1490 @@
+[gd_scene format=3 uid="uid://bb6rqvwcadj2s"]
+
+[ext_resource type="Script" uid="uid://doud5yvl66fef" path="res://scripts/onbroading/intro_03.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dqow1r82holgm" path="res://Asset/UI/对话框2.png" id="2_dialogue"]
+[ext_resource type="Texture2D" uid="uid://de2x11nniidvr" path="res://Asset/character/老经纪人半身绘1.png" id="3_manager"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="4_font"]
+[ext_resource type="Texture2D" uid="uid://drixhtt3ueaf6" path="res://Asset/UI/对话框-系统.png" id="5_narration"]
+[ext_resource type="Texture2D" uid="uid://dbpdc0u1goj64" path="res://Asset/UI/intro_03_archive/characters file icon.png" id="6_archive_quick"]
+[ext_resource type="Texture2D" uid="uid://ceaw4obuwwemx" path="res://Asset/UI/通用弹窗.png" id="6_n4t78"]
+[ext_resource type="Texture2D" uid="uid://cjymyepmmhmgq" path="res://Asset/UI/intro_03_archive/大背景.png" id="7_archive_bg"]
+[ext_resource type="Texture2D" uid="uid://c0wti475qn1eb" path="res://Asset/UI/intro_3_NEW.png" id="7_kpxjv"]
+[ext_resource type="Texture2D" uid="uid://byr3rq21ri2m7" path="res://Asset/UI/intro_03_archive/人物档案图标A.png" id="8_folder_a"]
+[ext_resource type="Texture2D" uid="uid://bf5wsbpgwemj2" path="res://Asset/UI/intro_3_查看档案.png" id="8_tddwk"]
+[ext_resource type="Texture2D" uid="uid://o0nxrylq36h8" path="res://Asset/UI/intro3_查看档案按下.png" id="9_0ft7m"]
+[ext_resource type="Texture2D" uid="uid://bk2bdwjlx7m3w" path="res://Asset/UI/intro_03_archive/人物档案图标B.png" id="9_folder_b"]
+[ext_resource type="Texture2D" uid="uid://dr4n8nlyorrys" path="res://Asset/UI/intro_03_archive/人物档案图标C.png" id="10_folder_c"]
+[ext_resource type="Texture2D" uid="uid://xdp42sm78cby" path="res://Asset/UI/intro3_查看档案悬浮.png" id="10_kokap"]
+[ext_resource type="Texture2D" uid="uid://b26npkr3mrouk" path="res://Asset/UI/intro_03_archive/人物档案图标D.png" id="11_folder_d"]
+[ext_resource type="Texture2D" uid="uid://bs5yre1f8t3ff" path="res://Asset/UI/intro_3_稍后查看.png" id="11_utru1"]
+[ext_resource type="Texture2D" uid="uid://cdt3q1p8o2jx2" path="res://Asset/UI/intro_03_archive/人物档案图标E.png" id="12_folder_e"]
+[ext_resource type="Texture2D" uid="uid://dopt2e0dvowsy" path="res://Asset/UI/intro3_稍后查看按下.png" id="12_sb4rd"]
+[ext_resource type="Texture2D" uid="uid://dkotbjua3cago" path="res://Asset/UI/intro3_稍后查看悬浮.png" id="13_akk8d"]
+[ext_resource type="Texture2D" uid="uid://bti76pc0vmb7a" path="res://Asset/UI/intro_03_archive/A-背景.png" id="13_detail_a_bg"]
+[ext_resource type="Texture2D" uid="uid://b4mcgncwv7foj" path="res://Asset/UI/intro_03_archive/A-人.png" id="14_detail_a_person"]
+[ext_resource type="Texture2D" uid="uid://bph8nwx34edwx" path="res://Asset/UI/intro_03_archive/A-字.png" id="15_detail_a_text"]
+[ext_resource type="Texture2D" uid="uid://cilveqwbsp150" path="res://Asset/UI/intro_03_archive/B-背景.png" id="16_detail_b_bg"]
+[ext_resource type="Texture2D" uid="uid://b3xsfro13u6bu" path="res://Asset/UI/intro_03_archive/B-人.png" id="17_detail_b_person"]
+[ext_resource type="Texture2D" uid="uid://5di20l6p4q0y" path="res://Asset/UI/intro_03_archive/B-字.png" id="18_detail_b_text"]
+[ext_resource type="Texture2D" uid="uid://b6kjkgga31qha" path="res://Asset/UI/intro_03_archive/C-背景.png" id="19_detail_c_bg"]
+[ext_resource type="Texture2D" uid="uid://cavkkuke1i70f" path="res://Asset/UI/intro_03_archive/C-人.png" id="20_detail_c_person"]
+[ext_resource type="Texture2D" uid="uid://bps6w8e4ajclw" path="res://Asset/UI/intro_03_archive/C-字.png" id="21_detail_c_text"]
+[ext_resource type="Texture2D" uid="uid://cb8f4her6etd0" path="res://Asset/UI/intro_03_archive/D-背景.png" id="22_detail_d_bg"]
+[ext_resource type="Texture2D" uid="uid://d3pi5d0ibbnct" path="res://Asset/UI/intro_03_archive/D-人.png" id="23_detail_d_person"]
+[ext_resource type="Texture2D" uid="uid://d34a1nicw642v" path="res://Asset/UI/intro_03_archive/D-字.png" id="24_detail_d_text"]
+[ext_resource type="Texture2D" uid="uid://cmjt8fttg4c1q" path="res://Asset/UI/intro_03_archive/E-背景.png" id="25_detail_e_bg"]
+[ext_resource type="Texture2D" uid="uid://eafrupbthtcr" path="res://Asset/UI/intro_03_archive/E-人.png" id="26_detail_e_person"]
+[ext_resource type="Texture2D" uid="uid://cqru0yjtth1cd" path="res://Asset/UI/intro_03_archive/E-字.png" id="27_detail_e_text"]
+[ext_resource type="Texture2D" uid="uid://dmy17r5mnq8wi" path="res://Asset/character/speaker state/黄衬衫女生.png" id="28_choi"]
+[ext_resource type="Texture2D" uid="uid://66w4j08vvjms" path="res://Asset/UI/档案_退出.png" id="37_sb4rd"]
+[ext_resource type="Texture2D" uid="uid://dtbpajev666cn" path="res://Asset/UI/档案_退出按下.png" id="38_akk8d"]
+[ext_resource type="Texture2D" uid="uid://cyfhso5dtqhd4" path="res://Asset/UI/档案_退出悬浮.png" id="39_p60i5"]
+[ext_resource type="Texture2D" uid="uid://bujl12nio822j" path="res://Asset/UI/档案_返回.png" id="40_u7km3"]
+[ext_resource type="Texture2D" uid="uid://dwwwf18o1x5ws" path="res://Asset/UI/档案_返回按下.png" id="41_2aw2c"]
+[ext_resource type="Texture2D" uid="uid://bu7ocicwf7503" path="res://Asset/UI/档案_返回悬浮.png" id="42_yuswt"]
+
+[sub_resource type="StyleBoxFlat" id="Style_floor_panel"]
+bg_color = Color(1, 0.965, 0.9, 0.64)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9137, 0.5059, 0.5608, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0.18, 0.15, 0.2, 0.2)
+shadow_size = 10
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="Style_floor_header"]
+bg_color = Color(1, 0.698, 0.753, 0.7)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9137, 0.5059, 0.5608, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_row_22"]
+bg_color = Color(1, 0.9412, 0.6588, 0.48)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8941, 0.6706, 0.2706, 0.48)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_selection"]
+bg_color = Color(1, 1, 1, 0.08)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9843, 0.4314, 0.7765, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_color = Color(0.9843, 0.4314, 0.7765, 0.22)
+shadow_size = 6
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="Style_row_19"]
+bg_color = Color(1, 0.8314, 0.8745, 0.48)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8941, 0.4824, 0.5961, 0.48)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_row_1618"]
+bg_color = Color(0.8941, 0.8471, 1, 0.48)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5843, 0.4784, 0.8157, 0.48)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_row_15"]
+bg_color = Color(0.7725, 0.9373, 0.8745, 0.48)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.298, 0.6863, 0.5804, 0.48)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_row_0914"]
+bg_color = Color(0.8039, 0.9137, 1, 0.48)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3882, 0.6235, 0.8235, 0.48)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_location"]
+bg_color = Color(0.025, 0.035, 0.05, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.93, 0.76, 0.48, 0.62)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_schedule"]
+bg_color = Color(1, 0.965, 0.89, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9255, 0.5098, 0.5804, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_color = Color(0.24, 0.17, 0.18, 0.18)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="Style_tape"]
+bg_color = Color(0.48, 0.84, 0.8, 0.82)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p60i5"]
+texture = ExtResource("6_n4t78")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u7km3"]
+bg_color = Color(1, 1, 1, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2aw2c"]
+texture = ExtResource("8_tddwk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yuswt"]
+texture = ExtResource("9_0ft7m")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_meewk"]
+texture = ExtResource("10_kokap")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w7r86"]
+texture = ExtResource("11_utru1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ewlj"]
+texture = ExtResource("12_sb4rd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jyo57"]
+texture = ExtResource("13_akk8d")
+
+[node name="Intro03" type="Control" unique_id=1498548709]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="姜恩彩对话框" type="TextureRect" parent="." unique_id=1869283364]
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_dialogue")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="姜恩彩名字" type="Label" parent="姜恩彩对话框" unique_id=1475044186]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 388.0
+offset_right = 356.0
+offset_bottom = 426.0
+theme_override_colors/font_color = Color(0.76862746, 0.35686275, 0.5686275, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.55)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 24
+text = "姜恩彩"
+horizontal_alignment = 1
+
+[node name="对话内容" type="RichTextLabel" parent="姜恩彩对话框" unique_id=361422232]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 441.0
+offset_right = 895.0
+offset_bottom = 597.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.082353, 0.07451, 0.058824, 1)
+theme_override_constants/line_separation = 8
+theme_override_fonts/normal_font = ExtResource("4_font")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+scroll_active = false
+language = "zh"
+
+[node name="姜恩彩人物立绘" type="TextureRect" parent="." unique_id=723168163]
+z_index = 110
+texture_filter = 1
+layout_mode = 0
+offset_left = 35.0
+offset_top = 254.0
+offset_right = 271.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("3_manager")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="崔艺珍人物立绘" type="TextureRect" parent="." unique_id=985395991]
+visible = false
+z_index = 110
+texture_filter = 1
+layout_mode = 0
+offset_left = 35.0
+offset_top = 254.0
+offset_right = 271.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("28_choi")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="旁白框" type="TextureRect" parent="." unique_id=1276199486]
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_narration")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="旁白内容" type="RichTextLabel" parent="旁白框" unique_id=1666909310]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 439.0
+offset_right = 905.0
+offset_bottom = 596.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.082353, 0.07451, 0.058824, 1)
+theme_override_constants/line_separation = 8
+theme_override_fonts/normal_font = ExtResource("4_font")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+scroll_active = false
+language = "zh"
+
+[node name="继续提示" type="Label" parent="." unique_id=964523463]
+z_index = 118
+layout_mode = 0
+offset_left = 672.0
+offset_top = 574.0
+offset_right = 908.0
+offset_bottom = 602.0
+theme_override_colors/font_color = Color(0.364706, 0.352941, 0.333333, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 15
+text = "点击 / space 继续▸"
+horizontal_alignment = 2
+
+[node name="楼层指南" type="Panel" parent="." unique_id=2076752366]
+z_index = 78
+layout_mode = 0
+offset_left = 844.0
+offset_top = 56.0
+offset_right = 1116.0
+offset_bottom = 404.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_floor_panel")
+
+[node name="标题栏" type="Panel" parent="楼层指南" unique_id=903331191]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 262.0
+offset_bottom = 54.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_floor_header")
+
+[node name="标题" type="Label" parent="楼层指南/标题栏" unique_id=669347163]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 7.0
+offset_right = 180.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.333333, 0.235294, 0.27451, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 17
+text = "MIMEOW  ✦  楼层指南"
+
+[node name="MAP" type="Label" parent="楼层指南" unique_id=943836235]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 17.0
+offset_right = 248.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.37, 0.24, 0.29, 0.68)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 11
+text = "MAP"
+horizontal_alignment = 1
+
+[node name="楼层22" type="Panel" parent="楼层指南" unique_id=484753480]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 256.0
+offset_bottom = 103.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_row_22")
+
+[node name="色标" type="ColorRect" parent="楼层指南/楼层22" unique_id=884774134]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 13.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.894118, 0.670588, 0.270588, 1)
+
+[node name="楼层" type="Label" parent="楼层指南/楼层22" unique_id=375832526]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.286275, 0.239216, 0.239216, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 17
+text = "22F"
+
+[node name="说明" type="Label" parent="楼层指南/楼层22" unique_id=1707413643]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 7.0
+offset_right = 228.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.29, 0.25, 0.25, 0.78)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "公司食堂"
+horizontal_alignment = 2
+
+[node name="选中框" type="Panel" parent="楼层指南/楼层22" unique_id=1765301973]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_selection")
+
+[node name="楼层19" type="Panel" parent="楼层指南" unique_id=532682332]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 111.0
+offset_right = 256.0
+offset_bottom = 150.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_row_19")
+
+[node name="色标" type="ColorRect" parent="楼层指南/楼层19" unique_id=1426052346]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 13.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.894118, 0.482353, 0.596078, 1)
+
+[node name="楼层" type="Label" parent="楼层指南/楼层19" unique_id=1242046424]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.286275, 0.239216, 0.239216, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 17
+text = "19F"
+
+[node name="说明" type="Label" parent="楼层指南/楼层19" unique_id=376786340]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 7.0
+offset_right = 228.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.29, 0.25, 0.25, 0.78)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "艺人经纪部"
+horizontal_alignment = 2
+
+[node name="选中框" type="Panel" parent="楼层指南/楼层19" unique_id=1638681399]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_selection")
+
+[node name="楼层16-18" type="Panel" parent="楼层指南" unique_id=319487754]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 158.0
+offset_right = 256.0
+offset_bottom = 197.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_row_1618")
+
+[node name="色标" type="ColorRect" parent="楼层指南/楼层16-18" unique_id=1884005586]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 13.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.584314, 0.478431, 0.815686, 1)
+
+[node name="楼层" type="Label" parent="楼层指南/楼层16-18" unique_id=132686740]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.286275, 0.239216, 0.239216, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 17
+text = "16—18F"
+
+[node name="说明" type="Label" parent="楼层指南/楼层16-18" unique_id=40842843]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 7.0
+offset_right = 228.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.29, 0.25, 0.25, 0.78)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "服装 · 器材 · 物料"
+horizontal_alignment = 2
+
+[node name="选中框" type="Panel" parent="楼层指南/楼层16-18" unique_id=1890676754]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_selection")
+
+[node name="楼层15" type="Panel" parent="楼层指南" unique_id=263862896]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 205.0
+offset_right = 256.0
+offset_bottom = 244.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_row_15")
+
+[node name="色标" type="ColorRect" parent="楼层指南/楼层15" unique_id=645085409]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 13.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.298039, 0.686275, 0.580392, 1)
+
+[node name="楼层" type="Label" parent="楼层指南/楼层15" unique_id=1057565447]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.286275, 0.239216, 0.239216, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 17
+text = "15F"
+
+[node name="说明" type="Label" parent="楼层指南/楼层15" unique_id=1517730787]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 7.0
+offset_right = 228.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.29, 0.25, 0.25, 0.78)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "出道预备组"
+horizontal_alignment = 2
+
+[node name="选中框" type="Panel" parent="楼层指南/楼层15" unique_id=935144713]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_selection")
+
+[node name="楼层09-14" type="Panel" parent="楼层指南" unique_id=1376760326]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 252.0
+offset_right = 256.0
+offset_bottom = 291.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_row_0914")
+
+[node name="色标" type="ColorRect" parent="楼层指南/楼层09-14" unique_id=696044884]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 13.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.388235, 0.623529, 0.823529, 1)
+
+[node name="楼层" type="Label" parent="楼层指南/楼层09-14" unique_id=1957605728]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = 94.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.286275, 0.239216, 0.239216, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 17
+text = "09—14F"
+
+[node name="说明" type="Label" parent="楼层指南/楼层09-14" unique_id=416590757]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 7.0
+offset_right = 228.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.29, 0.25, 0.25, 0.78)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "练习生训练区"
+horizontal_alignment = 2
+
+[node name="选中框" type="Panel" parent="楼层指南/楼层09-14" unique_id=1244231586]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_selection")
+
+[node name="当前定位15" type="Label" parent="楼层指南" unique_id=1325047729]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 309.0
+offset_right = 254.0
+offset_bottom = 333.0
+theme_override_colors/font_color = Color(0.768627, 0.364706, 0.47451, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 12
+text = "当前定位  ·  15F"
+horizontal_alignment = 1
+
+[node name="当前定位09-14" type="Label" parent="楼层指南" unique_id=1023593639]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 309.0
+offset_right = 254.0
+offset_bottom = 333.0
+theme_override_colors/font_color = Color(0.768627, 0.364706, 0.47451, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 12
+text = "当前定位  ·  09—14F"
+horizontal_alignment = 1
+
+[node name="当前定位16-18" type="Label" parent="楼层指南" unique_id=1279418559]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 309.0
+offset_right = 254.0
+offset_bottom = 333.0
+theme_override_colors/font_color = Color(0.768627, 0.364706, 0.47451, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 12
+text = "当前定位  ·  16—18F"
+horizontal_alignment = 1
+
+[node name="当前定位19" type="Label" parent="楼层指南" unique_id=612560329]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 309.0
+offset_right = 254.0
+offset_bottom = 333.0
+theme_override_colors/font_color = Color(0.768627, 0.364706, 0.47451, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 12
+text = "当前定位  ·  19F"
+horizontal_alignment = 1
+
+[node name="当前定位22" type="Label" parent="楼层指南" unique_id=1910891239]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 309.0
+offset_right = 254.0
+offset_bottom = 333.0
+theme_override_colors/font_color = Color(0.768627, 0.364706, 0.47451, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 12
+text = "当前定位  ·  22F"
+horizontal_alignment = 1
+
+[node name="地点卡" type="Panel" parent="." unique_id=377519650]
+z_index = 170
+layout_mode = 0
+offset_left = 34.0
+offset_top = 34.0
+offset_right = 382.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_location")
+
+[node name="色标" type="ColorRect" parent="地点卡" unique_id=1548523511]
+layout_mode = 0
+offset_top = 10.0
+offset_right = 4.0
+offset_bottom = 72.0
+mouse_filter = 2
+color = Color(0.898039, 0.72549, 0.419608, 1)
+
+[node name="公司文案" type="Control" parent="地点卡" unique_id=542552447]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="标题" type="Label" parent="地点卡/公司文案" unique_id=569840489]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 332.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 0.968627, 0.909804, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 18
+text = "MIMEOW ENTERTAINMENT"
+
+[node name="副标题" type="Label" parent="地点卡/公司文案" unique_id=354381771]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 332.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(0.91, 0.84, 0.7, 0.76)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "傍晚"
+
+[node name="家文案" type="Control" parent="地点卡" unique_id=1011596784]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="标题" type="Label" parent="地点卡/家文案" unique_id=1999117398]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 332.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(1, 0.968627, 0.909804, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 18
+text = "HOME"
+
+[node name="副标题" type="Label" parent="地点卡/家文案" unique_id=861063279]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 332.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(0.91, 0.84, 0.7, 0.76)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "夜晚"
+
+[node name="日程便签" type="Panel" parent="." unique_id=1566625093]
+z_index = 165
+layout_mode = 0
+offset_left = 36.0
+offset_top = 34.0
+offset_right = 402.0
+offset_bottom = 116.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_schedule")
+
+[node name="胶带" type="Panel" parent="日程便签" unique_id=1416829802]
+layout_mode = 0
+offset_left = 132.0
+offset_top = -7.0
+offset_right = 232.0
+offset_bottom = 8.0
+rotation = -0.025
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_tape")
+
+[node name="色标" type="ColorRect" parent="日程便签" unique_id=1492083959]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 18.0
+offset_right = 21.0
+offset_bottom = 66.0
+mouse_filter = 2
+color = Color(0.937255, 0.490196, 0.564706, 1)
+
+[node name="标题" type="Label" parent="日程便签" unique_id=2090618455]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 12.0
+offset_right = 349.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.356863, 0.247059, 0.27451, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 17
+text = "附件 02  ✦  每日训练安排"
+
+[node name="说明" type="Label" parent="日程便签" unique_id=498853899]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 44.0
+offset_right = 349.0
+offset_bottom = 68.0
+theme_override_colors/font_color = Color(0.25, 0.42, 0.41, 0.86)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "09:00 上班  ·  随时待命  ·  18:30 训练结束"
+
+[node name="邮件弹窗" type="Panel" parent="." unique_id=1367936148]
+z_index = 250
+layout_mode = 0
+offset_left = 700.0
+offset_top = 112.0
+offset_right = 1106.0
+offset_bottom = 344.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_p60i5")
+
+[node name="新邮件印章" type="Panel" parent="邮件弹窗" unique_id=2041269933]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 15.0
+offset_right = 384.0
+offset_bottom = 49.0
+rotation = 0.045
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u7km3")
+
+[node name="TextureRect" type="TextureRect" parent="邮件弹窗/新邮件印章" unique_id=542043376]
+layout_mode = 0
+offset_left = -3.7710266
+offset_top = 5.1748776
+offset_right = 534.229
+offset_bottom = 252.17488
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("7_kpxjv")
+
+[node name="邮件标签" type="Label" parent="邮件弹窗" unique_id=1167406394]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 15.0
+offset_right = 322.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.847059, 0.372549, 0.482353, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "新邮件 "
+
+[node name="标题" type="Label" parent="邮件弹窗" unique_id=686936474]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 48.0
+offset_right = 382.0
+offset_bottom = 86.0
+theme_override_colors/font_color = Color(0.317647, 0.235294, 0.262745, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 24
+text = "成员档案已解锁"
+
+[node name="正文" type="Label" parent="邮件弹窗" unique_id=1951659331]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 93.0
+offset_right = 384.0
+offset_bottom = 163.0
+theme_override_colors/font_color = Color(0.31, 0.29, 0.29, 0.84)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+text = "五名出道预备成员的个人档案已收录。
+你可以现在查看，也可以稍后从右上角重新打开。"
+autowrap_mode = 3
+
+[node name="查看档案" type="Button" parent="邮件弹窗" unique_id=141083865]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 164.0
+offset_right = 202.0
+offset_bottom = 227.0
+scale = Vector2(0.7, 0.7)
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxTexture_2aw2c")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yuswt")
+theme_override_styles/hover = SubResource("StyleBoxTexture_meewk")
+
+[node name="继续阅读" type="Button" parent="邮件弹窗" unique_id=1225726781]
+layout_mode = 0
+offset_left = 255.0
+offset_top = 164.0
+offset_right = 427.0
+offset_bottom = 227.0
+scale = Vector2(0.7, 0.7)
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxTexture_w7r86")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3ewlj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jyo57")
+
+[node name="档案快捷图标" type="TextureRect" parent="." unique_id=76735534]
+z_index = 238
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_archive_quick")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="档案快捷按钮" type="Button" parent="." unique_id=714803411]
+z_index = 240
+layout_mode = 0
+offset_left = 1024.0
+offset_top = 2.0
+offset_right = 1136.0
+offset_bottom = 64.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="档案界面" type="Control" parent="." unique_id=224588337]
+visible = false
+z_index = 600
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="纯黑背景" type="ColorRect" parent="档案界面" unique_id=2142626722]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="详情背景" type="TextureRect" parent="档案界面" unique_id=522641594]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_archive_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="目录" type="Control" parent="档案界面" unique_id=1672807018]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FolderA" type="TextureRect" parent="档案界面/目录" unique_id=374073917]
+z_index = 14
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(180, 306)
+mouse_filter = 2
+texture = ExtResource("8_folder_a")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FolderB" type="TextureRect" parent="档案界面/目录" unique_id=1183059214]
+z_index = 13
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(378, 306)
+mouse_filter = 2
+texture = ExtResource("9_folder_b")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FolderC" type="TextureRect" parent="档案界面/目录" unique_id=1464166216]
+z_index = 12
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 306)
+mouse_filter = 2
+texture = ExtResource("10_folder_c")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FolderD" type="TextureRect" parent="档案界面/目录" unique_id=1228672826]
+z_index = 11
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(774, 306)
+mouse_filter = 2
+texture = ExtResource("11_folder_d")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="FolderE" type="TextureRect" parent="档案界面/目录" unique_id=1919072294]
+z_index = 10
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(972, 306)
+mouse_filter = 2
+texture = ExtResource("12_folder_e")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="HitA" type="Button" parent="档案界面/目录" unique_id=686733523]
+z_index = 120
+layout_mode = 0
+offset_left = 42.0
+offset_top = 84.0
+offset_right = 240.0
+offset_bottom = 528.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="HitB" type="Button" parent="档案界面/目录" unique_id=289544296]
+z_index = 121
+layout_mode = 0
+offset_left = 240.0
+offset_top = 84.0
+offset_right = 438.0
+offset_bottom = 528.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="HitC" type="Button" parent="档案界面/目录" unique_id=333988358]
+z_index = 122
+layout_mode = 0
+offset_left = 438.0
+offset_top = 84.0
+offset_right = 636.0
+offset_bottom = 528.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="HitD" type="Button" parent="档案界面/目录" unique_id=1674695078]
+z_index = 123
+layout_mode = 0
+offset_left = 636.0
+offset_top = 84.0
+offset_right = 834.0
+offset_bottom = 528.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="HitE" type="Button" parent="档案界面/目录" unique_id=926958973]
+z_index = 124
+layout_mode = 0
+offset_left = 834.0
+offset_top = 84.0
+offset_right = 1032.0
+offset_bottom = 528.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="底部说明" type="Label" parent="档案界面/目录" unique_id=544568529]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 606.0
+offset_right = 816.0
+offset_bottom = 628.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.48)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 11
+text = "MIMEOW ENTERTAINMENT  ·  INTERNAL USE ONLY  ·  05 FILES"
+horizontal_alignment = 1
+
+[node name="详情" type="Control" parent="档案界面" unique_id=1595315887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="A" type="Control" parent="档案界面/详情" unique_id=2132961680]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="背景" type="TextureRect" parent="档案界面/详情/A" unique_id=281442903]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_detail_a_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="人物" type="TextureRect" parent="档案界面/详情/A" unique_id=1004825037]
+z_index = 21
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_detail_a_person")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="文字" type="TextureRect" parent="档案界面/详情/A" unique_id=2086971894]
+z_index = 22
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_detail_a_text")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="B" type="Control" parent="档案界面/详情" unique_id=1911764720]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="背景" type="TextureRect" parent="档案界面/详情/B" unique_id=1549457638]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_detail_b_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="人物" type="TextureRect" parent="档案界面/详情/B" unique_id=1268933937]
+z_index = 21
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_detail_b_person")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="文字" type="TextureRect" parent="档案界面/详情/B" unique_id=719339294]
+z_index = 22
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("18_detail_b_text")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="C" type="Control" parent="档案界面/详情" unique_id=241319020]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="背景" type="TextureRect" parent="档案界面/详情/C" unique_id=1392329893]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("19_detail_c_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="人物" type="TextureRect" parent="档案界面/详情/C" unique_id=1433947778]
+z_index = 21
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("20_detail_c_person")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="文字" type="TextureRect" parent="档案界面/详情/C" unique_id=2105279565]
+z_index = 22
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("21_detail_c_text")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="D" type="Control" parent="档案界面/详情" unique_id=1168897935]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="背景" type="TextureRect" parent="档案界面/详情/D" unique_id=1646772322]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("22_detail_d_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="人物" type="TextureRect" parent="档案界面/详情/D" unique_id=2084624636]
+z_index = 21
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("23_detail_d_person")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="文字" type="TextureRect" parent="档案界面/详情/D" unique_id=1853192861]
+z_index = 22
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("24_detail_d_text")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="E" type="Control" parent="档案界面/详情" unique_id=1989216127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="背景" type="TextureRect" parent="档案界面/详情/E" unique_id=1274864822]
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("25_detail_e_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="人物" type="TextureRect" parent="档案界面/详情/E" unique_id=1576954626]
+z_index = 21
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("26_detail_e_person")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="文字" type="TextureRect" parent="档案界面/详情/E" unique_id=1251724353]
+z_index = 22
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("27_detail_e_text")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="关闭" type="TextureButton" parent="档案界面" unique_id=1157836197]
+z_index = 210
+layout_mode = 0
+offset_left = 1096.0
+offset_top = 12.0
+offset_right = 1139.0
+offset_bottom = 61.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("37_sb4rd")
+texture_pressed = ExtResource("38_akk8d")
+texture_hover = ExtResource("39_p60i5")
+
+[node name="返回档案" type="TextureButton" parent="档案界面" unique_id=1609085914]
+z_index = 210
+layout_mode = 0
+offset_left = 12.0
+offset_top = 9.0
+offset_right = 70.0
+offset_bottom = 54.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("40_u7km3")
+texture_pressed = ExtResource("41_2aw2c")
+texture_hover = ExtResource("42_yuswt")
+
+[node name="特效容器" type="Control" parent="." unique_id=1191452108]
+visible = false
+z_index = 130
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="困倦遮罩" type="ColorRect" parent="." unique_id=244045514]
+visible = false
+z_index = 160
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="转场遮罩" type="ColorRect" parent="." unique_id=1805952314]
+visible = false
+z_index = 900
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="报到日结尾" type="Control" parent="." unique_id=1798705973]
+visible = false
+z_index = 910
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="浅色遮罩" type="ColorRect" parent="报到日结尾" unique_id=922603532]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.945, 0.965, 0.976, 0.957)
+
+[node name="顶部标签" type="Label" parent="报到日结尾" unique_id=129585375]
+visible = false
+layout_mode = 0
+offset_left = 376.0
+offset_top = 190.0
+offset_right = 776.0
+offset_bottom = 214.0
+theme_override_colors/font_color = Color(0.36, 0.39, 0.42, 0.5)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="主标题" type="Label" parent="报到日结尾" unique_id=1590404441]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 254.0
+offset_right = 996.0
+offset_bottom = 296.0
+theme_override_colors/font_color = Color(0.270588, 0.270588, 0.270588, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 28
+text = "报到第一天，结束了。"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="粉色分隔线" type="ColorRect" parent="报到日结尾" unique_id=1751979819]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 317.0
+offset_right = 612.0
+offset_bottom = 319.0
+mouse_filter = 2
+color = Color(0.984, 0.431, 0.776, 0.72)
+
+[node name="副标题" type="Label" parent="报到日结尾" unique_id=1665483833]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 342.0
+offset_right = 996.0
+offset_bottom = 384.0
+theme_override_colors/font_color = Color(0.984314, 0.431373, 0.776471, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 26
+text = "明天，才是真正的上班第一天。"
+horizontal_alignment = 1
+vertical_alignment = 1

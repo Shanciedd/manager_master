@@ -1,0 +1,14 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ljiqr0rvf6gf"]
+
+[ext_resource type="Texture2D" uid="uid://ci64hgiuvhetg" path="res://Asset/officeScene/fellow3.png" id="1_7joj8"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7joj8")
+}],
+"loop": true,
+"name": &"work",
+"speed": 5.0
+}]

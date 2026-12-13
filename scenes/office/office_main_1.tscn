@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://bwxu4j8k6ib14"]
+
+[ext_resource type="Script" uid="uid://bjq43mvnpqiao" path="res://scenes/office/office_main_1.gd" id="1_bvrtk"]
+[ext_resource type="PackedScene" uid="uid://b3fprequugqm7" path="res://scenes/character/player_control/player_control.tscn" id="1_kel47"]
+[ext_resource type="PackedScene" uid="uid://bn8ilugrtkcxl" path="res://scenes/office/table_2.tscn" id="2_bvrtk"]
+[ext_resource type="PackedScene" uid="uid://cfhbn5edcknae" path="res://scenes/character/fellow_npc/fellow.tscn" id="2_u0j8b"]
+[ext_resource type="PackedScene" uid="uid://47brbriy7s6v" path="res://scenes/UI/office_end.tscn" id="2_u7f74"]
+[ext_resource type="PackedScene" uid="uid://drndhopbvol11" path="res://scenes/office/table_1.tscn" id="3_dibn3"]
+[ext_resource type="Texture2D" uid="uid://c3lfannxcfm4g" path="res://Asset/officeScene/office_main_background.png" id="4_ho6ob"]
+[ext_resource type="Script" uid="uid://bvn3ltp81vfxk" path="res://scripts/task/auto_task_trigger.gd" id="6_gfulf"]
+[ext_resource type="Texture2D" uid="uid://7kmnearwb7fn" path="res://Asset/officeScene/print_dec.png" id="6_pfyub"]
+[ext_resource type="PackedScene" uid="uid://byyem0rbvhnea" path="res://scenes/office/pickable_item.tscn" id="10_131pe"]
+[ext_resource type="Texture2D" uid="uid://c0ov2wivrlm6q" path="res://Asset/officeScene/coffeemaker.png" id="10_sgfay"]
+[ext_resource type="Resource" uid="uid://dhq55sg8ebw2x" path="res://data_resource/npc/qian.tres" id="11_5ybid"]
+[ext_resource type="Texture2D" uid="uid://hw4kktjqncu4" path="res://Asset/officeScene/printer.png" id="11_pfyub"]
+[ext_resource type="Texture2D" uid="uid://bvfpvpedh7gft" path="res://Asset/officeScene/table3.png" id="13_8ts7i"]
+[ext_resource type="Texture2D" uid="uid://cbg6x34nf54at" path="res://Asset/officeScene/gift_bear.png" id="15_c8ble"]
+[ext_resource type="Resource" uid="uid://dy1khomj8j6gw" path="res://data_resource/npc/zhao.tres" id="15_u7f74"]
+[ext_resource type="Resource" uid="uid://3fpxkgsg81ht" path="res://data_resource/npc/sun.tres" id="16_22n1u"]
+[ext_resource type="Texture2D" uid="uid://drf85o1cmoytv" path="res://Asset/officeScene/gift_cat.png" id="16_v3fst"]
+[ext_resource type="Texture2D" uid="uid://57qmj0ckc7cb" path="res://Asset/officeScene/gift_rabbit.png" id="17_5ybid"]
+[ext_resource type="Texture2D" uid="uid://dh05dcnmldppc" path="res://Asset/officeScene/heart01.png" id="20_22n1u"]
+[ext_resource type="Texture2D" uid="uid://bt33h1eqmdakd" path="res://Asset/officeScene/icon_gameover.png" id="21_22n1u"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="23_s7o0s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v3fst"]
+size = Vector2(63, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ybid"]
+size = Vector2(49, 59)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u7f74"]
+size = Vector2(90, 80.5)
+
+[node name="OfficeMain1" type="Node2D" unique_id=204799715 node_paths=PackedStringArray("fellows")]
+script = ExtResource("1_bvrtk")
+fellows = [NodePath("YShot/Fellow2"), NodePath("YShot/NoShot/Fellow"), NodePath("YShot/NoShot/Fellow3")]
+end_scene = ExtResource("2_u7f74")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1380327325]
+position = Vector2(579, 326)
+texture = ExtResource("4_ho6ob")
+
+[node name="PickableItem_coffee" parent="." unique_id=420612827 instance=ExtResource("10_131pe")]
+position = Vector2(294, 254)
+sprite = ExtResource("10_sgfay")
+is_bubble = true
+
+[node name="AutoTask" type="Node2D" parent="." unique_id=61379263]
+script = ExtResource("6_gfulf")
+
+[node name="YShot" type="Node2D" parent="." unique_id=1318599022]
+y_sort_enabled = true
+
+[node name="PlayerControl" parent="YShot" unique_id=588377538 instance=ExtResource("1_kel47")]
+unique_name_in_owner = true
+position = Vector2(596, 354)
+inventory_hotbar_enabled = true
+
+[node name="Fellow2" parent="YShot" unique_id=953042082 instance=ExtResource("2_u0j8b")]
+position = Vector2(564, 407)
+npc_data = ExtResource("11_5ybid")
+
+[node name="NoShot" type="Node2D" parent="YShot" unique_id=2014841523]
+position = Vector2(550, 550)
+
+[node name="Table2" parent="YShot/NoShot" unique_id=1217617421 instance=ExtResource("2_bvrtk")]
+position = Vector2(231, -35)
+
+[node name="Table1" parent="YShot/NoShot" unique_id=2103688582 instance=ExtResource("3_dibn3")]
+position = Vector2(21, -16)
+
+[node name="Table3" type="StaticBody2D" parent="YShot/NoShot" unique_id=739238326]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="YShot/NoShot/Table3" unique_id=1972495294]
+position = Vector2(-359, -61)
+texture = ExtResource("13_8ts7i")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="YShot/NoShot/Table3" unique_id=1065285947]
+polygon = PackedVector2Array(-385, -160, -417, -81, -274, -80, -285, -60, -476, -63, -438, -164)
+
+[node name="Fellow" parent="YShot/NoShot" unique_id=402462244 instance=ExtResource("2_u0j8b")]
+position = Vector2(50, -35)
+npc_data = ExtResource("15_u7f74")
+
+[node name="Fellow3" parent="YShot/NoShot" unique_id=1904267759 instance=ExtResource("2_u0j8b")]
+position = Vector2(254, -70)
+npc_data = ExtResource("16_22n1u")
+
+[node name="PickableItem_Gift_bear" parent="YShot/NoShot" unique_id=1047065095 instance=ExtResource("10_131pe")]
+position = Vector2(-411, -154)
+item_id = "bear"
+sprite = ExtResource("15_c8ble")
+
+[node name="PickableItem_Gift_cat" parent="YShot/NoShot" unique_id=1057522640 instance=ExtResource("10_131pe")]
+position = Vector2(-429, -85)
+item_id = "cat"
+sprite = ExtResource("16_v3fst")
+
+[node name="PickableItem_Gift_rabbit" parent="YShot/NoShot" unique_id=936410560 instance=ExtResource("10_131pe")]
+position = Vector2(-342, -80)
+item_id = "rabbit"
+sprite = ExtResource("17_5ybid")
+
+[node name="PickableItem_print" parent="." unique_id=1671300178 instance=ExtResource("10_131pe")]
+position = Vector2(1017, 355)
+item_id = "print"
+sprite = ExtResource("11_pfyub")
+is_bubble = true
+
+[node name="print_dec" type="Sprite2D" parent="." unique_id=353073604]
+position = Vector2(1066, 483)
+texture = ExtResource("6_pfyub")
+
+[node name="HeldItemSprite" type="Sprite2D" parent="." unique_id=308114276]
+
+[node name="Obstacle2" type="StaticBody2D" parent="." unique_id=426220120]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Wall01CollisionPolygon2D" type="CollisionPolygon2D" parent="Obstacle2" unique_id=375388123]
+position = Vector2(150, 270)
+polygon = PackedVector2Array(-9, -11, 351, -8, 350, -40, 771, -43, 781, -222, 7, -224)
+
+[node name="Wall02CollisionPolygon2D" type="CollisionPolygon2D" parent="Obstacle2" unique_id=1477403531]
+position = Vector2(376, 479)
+polygon = PackedVector2Array(758, 123, 756, -211, 556, -212)
+
+[node name="Wall03CollisionPolygon2D" type="CollisionPolygon2D" parent="Obstacle2" unique_id=1115781684]
+position = Vector2(186, 716)
+polygon = PackedVector2Array(-144, -70, 948, -65, 937, -121, -147, -118)
+
+[node name="Wall04CollisionPolygon2D" type="CollisionPolygon2D" parent="Obstacle2" unique_id=2068134586]
+position = Vector2(163, 519)
+polygon = PackedVector2Array(-139, 96, -134, -238, -10, -258, -103, -57)
+
+[node name="Object01CollisionShape2D" type="CollisionShape2D" parent="Obstacle2" unique_id=1556925369]
+position = Vector2(282.5, 505.5)
+shape = SubResource("RectangleShape2D_v3fst")
+
+[node name="Object02CollisionShape2D" type="CollisionShape2D" parent="Obstacle2" unique_id=1285499821]
+position = Vector2(102.5, 551.5)
+shape = SubResource("RectangleShape2D_5ybid")
+
+[node name="Object03CollisionShape2D" type="CollisionShape2D" parent="Obstacle2" unique_id=2009940716]
+position = Vector2(932, 493.25)
+shape = SubResource("RectangleShape2D_u7f74")
+
+[node name="Score" type="Label" parent="." unique_id=1648553700]
+offset_left = 17.0
+offset_top = -7.0
+offset_right = 76.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.93, 0.5115, 0.6998249, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0.8980392, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 50
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeartValue" type="Sprite2D" parent="Score" unique_id=830913561]
+texture_filter = 1
+position = Vector2(69.00001, 39)
+scale = Vector2(1.4827586, 1.6399999)
+texture = ExtResource("20_22n1u")
+
+[node name="ExitButton" type="Button" parent="." unique_id=197785986]
+visible = false
+offset_top = -20.0
+offset_right = 127.0
+offset_bottom = 87.0
+theme_override_colors/font_color = Color(0.94089156, 0.76859736, 0.845447, 1)
+theme_override_colors/icon_pressed_color = Color(0.9137255, 0.7411765, 0.78431374, 1)
+theme_override_colors/icon_hover_color = Color(0.96561223, 0.83549577, 0.9066275, 1)
+theme_override_font_sizes/font_size = 25
+text = "EXIT"
+icon = ExtResource("21_22n1u")
+flat = true
+
+[node name="Timer" type="Timer" parent="." unique_id=251434051]
+autostart = true
+ignore_time_scale = true
+
+[node name="Label" type="Label" parent="Timer" unique_id=1822025413]
+offset_left = 989.0
+offset_top = -10.0
+offset_right = 1164.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.92941177, 0.50980395, 0.69803923, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0.8980392, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 50
+text = "60"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,913 @@
+[gd_scene format=3 uid="uid://bbgkv5cawirsh"]
+
+[ext_resource type="Script" uid="uid://cu0blenqgi86c" path="res://scripts/phase_02/phase_02_task_02_arrange_rpg.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b6o1y17o17sob" path="res://Asset/background/舞蹈练习室.png" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://ds1ds457tn2b6" path="res://Asset/character/A像素小人.png" id="4_member_a"]
+[ext_resource type="Texture2D" uid="uid://ca7n1bd0iy4mm" path="res://Asset/character/B像素小人.png" id="5_member_b"]
+[ext_resource type="Texture2D" uid="uid://qhdqt0ieykko" path="res://Asset/character/C像素小人.png" id="6_member_c"]
+[ext_resource type="PackedScene" uid="uid://b3fprequugqm7" path="res://scenes/character/player_control/player_control.tscn" id="7_player"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="8_font"]
+[ext_resource type="Texture2D" uid="uid://ch5j4eptqij2c" path="res://Asset/phase_02/background/休息室.jpeg" id="11_rest_bg"]
+[ext_resource type="Texture2D" uid="uid://db040133aod3y" path="res://Asset/phase_02/background/走廊.jpeg" id="12_hall_bg"]
+[ext_resource type="Texture2D" uid="uid://b3terfy3i3hyf" path="res://Asset/phase_02/map/阶段二地图-背景.png" id="14_map_bg"]
+[ext_resource type="Texture2D" uid="uid://dumgx6kv3vpfb" path="res://Asset/phase_02/map/阶段二地图-休息室.png" id="15_map_rest"]
+[ext_resource type="Texture2D" uid="uid://cs06ub38g3g4d" path="res://Asset/phase_02/map/阶段二地图-走廊.png" id="16_map_hall"]
+[ext_resource type="Texture2D" uid="uid://bffm4wiksf2ak" path="res://Asset/phase_02/map/阶段二地图-练舞室.png" id="17_map_studio"]
+[ext_resource type="Texture2D" uid="uid://wtet6uol1tbg" path="res://Asset/phase_02/map/阶段二地图-电梯.png" id="18_map_elevator"]
+[ext_resource type="Texture2D" uid="uid://qrncs2i1057g" path="res://Asset/phase_02/ui/场景+时间.png" id="19_hud_location"]
+[ext_resource type="FontFile" uid="uid://b2rdr4yg8beyw" path="res://Asset/front/3.ttf" id="20_bp363"]
+[ext_resource type="Texture2D" uid="uid://24g4w58cryut" path="res://Asset/phase_02/ui/倒计时.png" id="20_hud_countdown"]
+[ext_resource type="FontFile" uid="uid://6n4y4b25vqd5" path="res://Asset/front/3_bold.ttf" id="21_ard85"]
+[ext_resource type="Texture2D" uid="uid://f75sd7w8nqu0" path="res://Asset/phase_02/ui/手机图标.png" id="21_hud_phone"]
+[ext_resource type="Texture2D" uid="uid://dki83c2n2ye22" path="res://Asset/phase_02/ui/笔记图标.png" id="22_hud_notebook"]
+[ext_resource type="Texture2D" uid="uid://byo44wmfpiqux" path="res://Asset/phase_02/ui/地图图标.png" id="23_hud_map"]
+[ext_resource type="Texture2D" uid="uid://cnii613b3gdw3" path="res://Asset/phase_02/ui/叉.png" id="28_hud_close"]
+[ext_resource type="Texture2D" uid="uid://d07g6kdvay5di" path="res://Asset/character/D像素小人.png" id="37_member_d"]
+[ext_resource type="Texture2D" uid="uid://1mjt04e6bmhk" path="res://Asset/character/E像素小人.png" id="38_member_e"]
+[ext_resource type="Texture2D" uid="uid://m1nxmobq1rx6" path="res://Asset/phase_02/character/郑多温像素小人.png" id="39_director_pixel"]
+[ext_resource type="PackedScene" uid="uid://ccreup1ssi3xc" path="res://scenes/剧情/phase_02_glossary_view.tscn" id="41_glossary"]
+[ext_resource type="Texture2D" uid="uid://l33twsm5q08w" path="res://Asset/phase_02/ui/方案图标.png" id="42_hud_solution"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_director"]
+bg_color = Color(0.045, 0.04, 0.06, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.75, 0.67, 0.77, 0.8)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_director_pixel"]
+atlas = ExtResource("39_director_pixel")
+region = Rect2(435, 66, 363, 479)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_walk_top"]
+size = Vector2(1300, 308)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_walk_bottom"]
+size = Vector2(1300, 176)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_walk_side"]
+size = Vector2(301, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hud_phone"]
+atlas = ExtResource("21_hud_phone")
+region = Rect2(844, 12, 91, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hud_notebook"]
+atlas = ExtResource("22_hud_notebook")
+region = Rect2(945, 12, 91, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hud_map"]
+atlas = ExtResource("23_hud_map")
+region = Rect2(1045, 11, 91, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hud_solution"]
+atlas = ExtResource("42_hud_solution")
+region = Rect2(1045, 11, 91, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_map_close"]
+atlas = ExtResource("28_hud_close")
+region = Rect2(821, 169, 54, 65)
+
+[node name="Phase02Task02ArrangeRpg" type="Control" unique_id=587451534]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="可编辑场景布局" type="Node2D" parent="." unique_id=617280728]
+
+[node name="练习室背景" type="TextureRect" parent="可编辑场景布局" unique_id=1862887431]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="场景调色" type="ColorRect" parent="可编辑场景布局" unique_id=1661440053]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.055, 0.04, 0.09, 0.11)
+
+[node name="地面柔光" type="ColorRect" parent="可编辑场景布局" unique_id=739640485]
+visible = false
+offset_top = 420.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.98, 0.7, 0.88, 0.045)
+
+[node name="成员1_占位" type="Node2D" parent="可编辑场景布局" unique_id=1104357337]
+z_index = 10
+position = Vector2(280, 373)
+
+[node name="像素小人" type="Sprite2D" parent="可编辑场景布局/成员1_占位" unique_id=134295859]
+texture_filter = 1
+position = Vector2(424.00003, -16.99999)
+scale = Vector2(0.23184025, 0.23212959)
+texture = ExtResource("4_member_a")
+
+[node name="成员2_占位" type="Node2D" parent="可编辑场景布局" unique_id=1956171553]
+z_index = 11
+position = Vector2(507, 393)
+
+[node name="像素小人" type="Sprite2D" parent="可编辑场景布局/成员2_占位" unique_id=1563336857]
+texture_filter = 1
+position = Vector2(28.000004, -87)
+scale = Vector2(0.2613542, 0.25527778)
+texture = ExtResource("5_member_b")
+
+[node name="成员3_占位" type="Node2D" parent="可编辑场景布局" unique_id=310839970]
+z_index = 12
+position = Vector2(737, 370)
+
+[node name="像素小人" type="Sprite2D" parent="可编辑场景布局/成员3_占位" unique_id=1145194355]
+texture_filter = 1
+position = Vector2(211.99998, 87.00001)
+scale = Vector2(0.24833329, 0.23212963)
+texture = ExtResource("6_member_c")
+
+[node name="成员4_占位" type="Node2D" parent="可编辑场景布局" unique_id=178144421]
+z_index = 13
+position = Vector2(380, 390)
+
+[node name="像素小人" type="Sprite2D" parent="可编辑场景布局/成员4_占位" unique_id=652646646]
+texture_filter = 1
+position = Vector2(494.00006, -66.99999)
+scale = Vector2(0.23618059, 0.24447532)
+texture = ExtResource("37_member_d")
+
+[node name="成员5_占位" type="Node2D" parent="可编辑场景布局" unique_id=1708779534]
+z_index = 14
+position = Vector2(780, 390)
+
+[node name="像素小人" type="Sprite2D" parent="可编辑场景布局/成员5_占位" unique_id=1563866236]
+texture_filter = 1
+position = Vector2(-585.04, -93.21)
+scale = Vector2(0.23444445, 0.2290432)
+texture = ExtResource("38_member_e")
+
+[node name="休息室场景人物" type="Node2D" parent="." unique_id=1116456749]
+
+[node name="舞蹈总监_占位" type="Node2D" parent="休息室场景人物" unique_id=542493842]
+z_index = 14
+position = Vector2(905, 420)
+
+[node name="总监美术占位" type="Panel" parent="休息室场景人物/舞蹈总监_占位" unique_id=1203088030]
+visible = false
+offset_left = -523.0
+offset_top = 8.0
+offset_right = -451.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_director")
+
+[node name="占位文字" type="Label" parent="休息室场景人物/舞蹈总监_占位/总监美术占位" unique_id=1771687767]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.933, 0.851, 0.906, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 30
+text = "郑"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="像素小人" type="Sprite2D" parent="休息室场景人物/舞蹈总监_占位" unique_id=350257678]
+texture_filter = 1
+position = Vector2(-8.632508, -29.377491)
+scale = Vector2(0.26243797, 0.2572964)
+texture = SubResource("AtlasTexture_director_pixel")
+
+[node name="主控场景布局" type="Node2D" parent="." unique_id=2015565873]
+
+[node name="主控_占位" parent="主控场景布局" unique_id=676449266 instance=ExtResource("7_player")]
+z_index = 22
+position = Vector2(575, 528)
+speed = 185
+
+[node name="主控移动边界" type="StaticBody2D" parent="." unique_id=25626370]
+collision_layer = 16
+collision_mask = 0
+
+[node name="上墙" type="CollisionShape2D" parent="主控移动边界" unique_id=1230302031]
+position = Vector2(588, 71)
+shape = SubResource("RectangleShape2D_walk_top")
+
+[node name="下边界" type="CollisionShape2D" parent="主控移动边界" unique_id=339482028]
+position = Vector2(576, 677)
+shape = SubResource("RectangleShape2D_walk_bottom")
+
+[node name="左边界" type="CollisionShape2D" parent="主控移动边界" unique_id=1318874005]
+position = Vector2(-113, 326)
+shape = SubResource("RectangleShape2D_walk_side")
+
+[node name="右边界" type="CollisionShape2D" parent="主控移动边界" unique_id=1588853409]
+position = Vector2(1268, 338)
+shape = SubResource("RectangleShape2D_walk_side")
+
+[node name="左侧斜墙" type="CollisionPolygon2D" parent="主控移动边界" unique_id=1103648121]
+polygon = PackedVector2Array(34, 290, 160, 290, 34, 594)
+
+[node name="右侧斜墙" type="CollisionPolygon2D" parent="主控移动边界" unique_id=374662789]
+polygon = PackedVector2Array(992, 290, 1118, 290, 1118, 594)
+
+[node name="阶段二RPG可编辑UI" type="Control" parent="." unique_id=1288471939]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="地点背景" type="Control" parent="阶段二RPG可编辑UI" unique_id=1473663542]
+z_index = -20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="休息室背景" type="TextureRect" parent="阶段二RPG可编辑UI/地点背景" unique_id=1078781193]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_rest_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="走廊背景" type="TextureRect" parent="阶段二RPG可编辑UI/地点背景" unique_id=1001258326]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_hall_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="练习室背景" type="TextureRect" parent="阶段二RPG可编辑UI/地点背景" unique_id=1557796089]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="场景HUD" type="Control" parent="阶段二RPG可编辑UI" unique_id=427150501]
+visible = false
+z_index = 40
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="地点时间底图" type="TextureRect" parent="阶段二RPG可编辑UI/场景HUD" unique_id=611634827]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 84.0
+offset_top = -4.0
+offset_right = 290.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("19_hud_location")
+expand_mode = 1
+
+[node name="倒计时底图" type="TextureRect" parent="阶段二RPG可编辑UI/场景HUD" unique_id=1728820563]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -866.0
+offset_top = -37.0
+offset_right = -218.0
+offset_bottom = 273.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("20_hud_countdown")
+expand_mode = 1
+
+[node name="地点文字" type="Label" parent="阶段二RPG可编辑UI/场景HUD" unique_id=1015360971]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 24.0
+offset_right = 300.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(1, 0.976471, 0.996078, 1)
+theme_override_fonts/font = ExtResource("20_bp363")
+theme_override_font_sizes/font_size = 18
+text = "休息室"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="时钟文字" type="Label" parent="阶段二RPG可编辑UI/场景HUD" unique_id=2146943865]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 79.0
+offset_right = 299.0
+offset_bottom = 100.0
+theme_override_colors/font_color = Color(1, 0.976471, 0.996078, 1)
+theme_override_fonts/font = ExtResource("20_bp363")
+theme_override_font_sizes/font_size = 18
+text = "16:30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="倒计时文字" type="Label" parent="阶段二RPG可编辑UI/场景HUD" unique_id=1136451245]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 45.0
+offset_right = 172.0
+offset_bottom = 73.0
+theme_override_colors/font_color = Color(0.68599623, 0.12078675, 0.73235905, 1)
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 24
+text = "30:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="手机入口" type="TextureButton" parent="阶段二RPG可编辑UI/场景HUD" unique_id=1812883802]
+layout_mode = 0
+offset_left = 743.0
+offset_top = 12.0
+offset_right = 834.0
+offset_bottom = 110.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_hud_phone")
+ignore_texture_size = true
+
+[node name="笔记本入口" type="TextureButton" parent="阶段二RPG可编辑UI/场景HUD" unique_id=769878705]
+layout_mode = 0
+offset_left = 844.0
+offset_top = 12.0
+offset_right = 935.0
+offset_bottom = 108.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_hud_notebook")
+ignore_texture_size = true
+
+[node name="地图入口" type="TextureButton" parent="阶段二RPG可编辑UI/场景HUD" unique_id=1474456646]
+layout_mode = 0
+offset_left = 945.0
+offset_top = 11.0
+offset_right = 1036.0
+offset_bottom = 109.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_hud_map")
+ignore_texture_size = true
+
+[node name="提交方案入口" type="TextureButton" parent="阶段二RPG可编辑UI/场景HUD" unique_id=227182390]
+layout_mode = 0
+offset_left = 1045.0
+offset_top = 11.0
+offset_right = 1136.0
+offset_bottom = 107.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_hud_solution")
+ignore_texture_size = true
+
+[node name="地图页面" type="Control" parent="阶段二RPG可编辑UI" unique_id=887936673]
+visible = false
+z_index = 210
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="地图背景" type="TextureRect" parent="阶段二RPG可编辑UI/地图页面" unique_id=445931752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_map_bg")
+expand_mode = 1
+
+[node name="休息室入口美术" type="TextureRect" parent="阶段二RPG可编辑UI/地图页面" unique_id=1474248412]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_map_rest")
+expand_mode = 1
+
+[node name="走廊入口美术" type="TextureRect" parent="阶段二RPG可编辑UI/地图页面" unique_id=1649558647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_map_hall")
+expand_mode = 1
+
+[node name="练习室入口美术" type="TextureRect" parent="阶段二RPG可编辑UI/地图页面" unique_id=1927128329]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_map_studio")
+expand_mode = 1
+
+[node name="电梯入口美术" type="TextureRect" parent="阶段二RPG可编辑UI/地图页面" unique_id=476017857]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("18_map_elevator")
+expand_mode = 1
+
+[node name="页面标题" type="Label" parent="阶段二RPG可编辑UI/地图页面" unique_id=2026976961]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 26.0
+offset_right = 776.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.262745, 0.223529, 0.341176, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.88)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 22
+text = "选择要前往的地点"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="当前地点" type="Label" parent="阶段二RPG可编辑UI/地图页面" unique_id=76524498]
+visible = false
+layout_mode = 0
+offset_left = 426.0
+offset_top = 62.0
+offset_right = 726.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.360784, 0.301961, 0.447059, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="休息室入口" type="Button" parent="阶段二RPG可编辑UI/地图页面" unique_id=1847320171]
+layout_mode = 0
+offset_left = 615.0
+offset_top = 98.0
+offset_right = 953.0
+offset_bottom = 319.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="走廊入口" type="Button" parent="阶段二RPG可编辑UI/地图页面" unique_id=603156591]
+layout_mode = 0
+offset_left = 199.0
+offset_top = 302.0
+offset_right = 469.0
+offset_bottom = 495.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="练习室入口" type="Button" parent="阶段二RPG可编辑UI/地图页面" unique_id=1964193999]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 95.0
+offset_right = 570.0
+offset_bottom = 293.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="电梯间入口" type="Button" parent="阶段二RPG可编辑UI/地图页面" unique_id=431064721]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 344.0
+offset_right = 692.0
+offset_bottom = 494.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="地图关闭图标美术" type="TextureRect" parent="阶段二RPG可编辑UI/地图页面" unique_id=1627960490]
+layout_mode = 0
+offset_left = 960.0
+offset_top = 58.0
+offset_right = 1014.0
+offset_bottom = 123.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_map_close")
+expand_mode = 1
+
+[node name="关闭地图" type="Button" parent="阶段二RPG可编辑UI/地图页面" unique_id=635777574]
+layout_mode = 0
+offset_left = 954.0
+offset_top = 50.0
+offset_right = 1020.0
+offset_bottom = 131.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="共享词条笔记" parent="." unique_id=1970358335 instance=ExtResource("41_glossary")]
+visible = false
+
+[node name="词条叠放区" parent="共享词条笔记" index="1"]
+anchors_preset = 0
+
+[node name="词条_mimeowwork" parent="共享词条笔记/词条叠放区" index="0"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_mimeowwork" index="1"]
+offset_left = 384.48718
+offset_top = 20.512821
+offset_right = 452.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_mimeowwork" index="2"]
+offset_left = 460.1282
+offset_top = 7.6923084
+offset_right = 670.12823
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_mimeowwork" index="4"]
+offset_right = 648.71796
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+text = "[color=#ED5FA8]MimeowWork[/color] 是Mimeow Entertainment推出的一款面向企业和团队的智能办公协同与即时通讯平台。它结合了大家熟悉的 MimeowTalk 聊天界面风格与各种企业管理工具，支持通过互联网数据（Wi-Fi 或蜂窝网络）传输的网络语音通话。
+
+在MimeowWork上，每个人都可以直接看到同事的一系列基础职业信息，[color=#ED5FA8]其中包括工作状态与出勤／工作时间相关信息[/color]。
+[color=#ED5FA8][b]·[/b][/color]系统可以直观显示同事当前是否处于“工作时间”内；如果同事已经打卡下班，其状态会发生相应改变，提醒其他人避免在非工作时间打扰。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_mimeowwork" index="5"]
+visible = false
+text = ""
+
+[node name="词条_ar" parent="共享词条笔记/词条叠放区" index="1"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_ar" index="1"]
+offset_left = 79.48719
+offset_top = 20.512821
+offset_right = 147.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_ar" index="2"]
+offset_left = 155.1282
+offset_top = 7.6923084
+offset_right = 365.12817
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_ar" index="3"]
+offset_left = 58.974342
+offset_top = 111.589745
+offset_right = 678.97437
+offset_bottom = 159.58975
+theme_override_colors/font_color = Color(0.9019608, 0.21176471, 0.20784314, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_ar" index="4"]
+offset_left = 61.538452
+offset_bottom = 446.20514
+theme_override_font_sizes/normal_font_size = 16
+text = "[color=#e63635]A&R 部门[/color]不仅负责传统的歌曲收整，还主导着艺人的音乐概念定位、制作与视觉统筹。
+
+[color=#e63635]A&R 协调专员[/color]是部门的中坚力量，负责执行级别的全流程跟进。除了向海内外版权代理发 Pitching（曲单）、筛选成百上千首 Demo、组织歌词征集这些对外协调的工作，[color=#e63635]还要全程跟进录音室、指导配唱[/color]，并对接后期混音与母带制作。
+
+[color=#e63635]A&R 助理[/color]是部门最基础的职级，通常由实习生担任，处理行政基础事务。如管理音乐版权资料库、整理 Demo 歌词文本、[color=#e63635]协调录音室档期[/color]、为海外制作人处理差旅签证，以及协助完成专辑内页（Credits）的版权信息登记。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_ar" index="5"]
+visible = false
+text = ""
+
+[node name="词条_demo" parent="共享词条笔记/词条叠放区" index="2"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_demo" index="1"]
+offset_left = 384.48718
+offset_top = 20.512821
+offset_right = 452.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_demo" index="2"]
+offset_left = 460.1282
+offset_top = 7.6923084
+offset_right = 670.12823
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+text = "Demo"
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_demo" index="3"]
+theme_override_colors/font_color = Color(0.7352801, 0.1552527, 0.48529792, 1)
+text = "试听样带（Demo）"
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_demo" index="4"]
+offset_right = 644.87177
+theme_override_font_sizes/normal_font_size = 18
+text = "[color=#bb287c][b]Demo（试听样带）[/b][/color]：歌曲正式录制前由作曲家制作的原始音乐雏形，用于向公司及艺人展示歌曲的旋律与基本结构。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_demo" index="5"]
+visible = false
+text = ""
+
+[node name="词条_guide" parent="共享词条笔记/词条叠放区" index="3"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_guide" index="1"]
+offset_left = 79.48719
+offset_top = 20.512821
+offset_right = 147.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_guide" index="2"]
+offset_left = 155.1282
+offset_top = 7.6923084
+offset_right = 365.12817
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_guide" index="3"]
+offset_left = 52.564087
+offset_top = 111.69232
+offset_right = 672.5641
+offset_bottom = 159.69232
+theme_override_colors/font_color = Color(0.16736668, 0.6959332, 0.6105222, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_guide" index="4"]
+offset_left = 62.820496
+offset_top = 265.53848
+offset_right = 665.3846
+offset_bottom = 395.53848
+theme_override_font_sizes/normal_font_size = 18
+text = "[color=#2bb19c][b]指引人声（Guide Vocal）[/b][/color]：由专业和声歌手或制作人提前录制好的“示范演唱版本”。艺人在未分配 Part 前，需要以此为标准精确模仿发音、咬字与呼吸节奏。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_guide" index="5"]
+visible = false
+text = ""
+
+[node name="词条_vocal_training" parent="共享词条笔记/词条叠放区" index="4"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_vocal_training" index="1"]
+offset_left = 384.48718
+offset_top = 20.512821
+offset_right = 452.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_vocal_training" index="2"]
+offset_left = 460.1282
+offset_top = 7.6923084
+offset_right = 678.1282
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+text = "     1:1 
+Vocal Training"
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_vocal_training" index="4"]
+offset_right = 647.436
+theme_override_font_sizes/normal_font_size = 18
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_vocal_training" index="5"]
+visible = false
+text = ""
+
+[node name="词条_target_note" parent="共享词条笔记/词条叠放区" index="5"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_target_note" index="1"]
+offset_left = 79.48719
+offset_top = 20.512821
+offset_right = 147.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_target_note" index="2"]
+offset_left = 155.1282
+offset_top = 7.6923084
+offset_right = 365.12817
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_target_note" index="3"]
+offset_left = 56.41024
+offset_top = 113.076935
+offset_right = 676.4102
+offset_bottom = 161.07693
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_target_note" index="4"]
+offset_left = 67.94873
+offset_top = 219.48721
+theme_override_font_sizes/normal_font_size = 16
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_target_note" index="5"]
+visible = false
+text = ""
+
+[node name="词条_booth" parent="共享词条笔记/词条叠放区" index="6"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_booth" index="1"]
+offset_left = 384.48718
+offset_top = 20.512821
+offset_right = 452.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_booth" index="2"]
+offset_left = 460.1282
+offset_top = 7.6923084
+offset_right = 670.12823
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_booth" index="3"]
+theme_override_colors/font_color = Color(0.88284004, 0.42985865, 0.37642685, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_booth" index="4"]
+offset_right = 650.00006
+theme_override_font_sizes/normal_font_size = 16
+text = "[color=#e16e60][b]Booth（录音间）[/b][/color]：录音棚里与控制室以玻璃和隔音墙隔开的封闭收音空间，成员在里面单独演唱、单独收音。制作人不进 Booth，坐在控制台前透过玻璃和内线对讲实时监听、指挥录音间内的一切——所以走进 Booth 的那一刻，成员与外界之间只剩声音。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_booth" index="5"]
+visible = false
+text = ""
+
+[node name="词条_jayden" parent="共享词条笔记/词条叠放区" index="7"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_jayden" index="1"]
+offset_left = 79.48719
+offset_top = 20.512821
+offset_right = 147.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_jayden" index="2"]
+offset_left = 155.1282
+offset_top = 7.6923084
+offset_right = 365.12817
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_jayden" index="3"]
+offset_left = 60.256393
+offset_top = 109.33331
+offset_right = 497.1795
+offset_bottom = 157.33331
+theme_override_colors/font_color = Color(0.24657089, 0.62231565, 0.9726152, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_jayden" index="4"]
+offset_left = 58.974342
+offset_top = 261.89743
+offset_right = 678.97437
+offset_bottom = 381.89743
+text = "[color=#3f9ff8][b]JAYDEN[/b][/color]，本名车宰亨，男团ELEVEN的韩国籍成员，定位是门面＋ACE，毫无争议的人气top。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_jayden" index="5"]
+visible = false
+
+[node name="词条_eleven" parent="共享词条笔记/词条叠放区" index="8"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_eleven" index="1"]
+offset_left = 384.48718
+offset_top = 20.512821
+offset_right = 452.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_eleven" index="2"]
+offset_left = 460.1282
+offset_top = 7.6923084
+offset_right = 670.12823
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_eleven" index="3"]
+theme_override_colors/font_color = Color(0.96084195, 0.5731081, 0.75506765, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_eleven" index="4"]
+offset_right = 647.436
+text = "[color=#f592c1][b]ELEVEN[/b][/color]，为 Mimeow 娱乐于四年前推出的十一人男子音乐组合，由 JAYDEN 担任总队长。截至目前，ELEVEN 在 K-POP 界处于男女团综合断层顶流、第五代领军者的绝对统治地位，在整个亚洲市场的音源综合数据都是断层级别，毫无疑问的现象级爆曲制造机。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_eleven" index="5"]
+visible = false
+
+[node name="词条_culture" parent="共享词条笔记/词条叠放区" index="9"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_culture" index="1"]
+offset_left = 79.48719
+offset_top = 20.512821
+offset_right = 147.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_culture" index="2"]
+offset_left = 155.1282
+offset_top = 7.6923084
+offset_right = 365.12817
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_culture" index="3"]
+offset_left = 62.820496
+offset_top = 109.43591
+offset_right = 590.7692
+offset_bottom = 158.71799
+theme_override_colors/font_color = Color(0.22248945, 0.23316395, 0.7176906, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_culture" index="4"]
+offset_left = 58.974342
+offset_top = 182.51288
+offset_right = 674.35895
+offset_bottom = 444.05133
+theme_override_font_sizes/normal_font_size = 13
+text = "[color=#393bb7]职场文化。[/color]在韩国职场文化中，对外沟通（对第三方）的称呼有一套非常严格的“客体敬语”规则。如果不加敬称，会被认为极其失礼，甚至会直接损害自家艺人和公司的形象。在称呼艺人时，最标准的称呼就是［艺人名字］＋님（Nim／先生／女士／老师）的结构——无论艺人年纪多大，这都是最安全、最显尊重的叫法，常用于邮件、正式通知或初次合作。［艺人名字］＋씨（Xi／氏）的结构通常用于平辈或对年纪比自己小的艺人。
+
+地位特别高的艺人（如top团核心、solo巨星、出道多年的资深大前辈）在歌曲制作上拥有极高的话语权，也有可能让A&R工作人员感到非常棘手或被“刁难”。这里的“刁难”在KPOP圈内很少表现为影视剧里那种低级的泼水、骂人——因为这在高度透明的韩国娱乐圈极易被曝光——更多是在专业和工作标准上的“高难度折磨”：一个典型的情况就是顶流艺人对自己的声音和音乐极为挑剔。在录音棚里，艺人可能会因为一个音符的呼吸声不完美，要求 A&R 和录音导演录制几十次，甚至在后期混音阶段，反复让A&R找海外制作人修改十几版。这对A&R的精力和跨国沟通能力是极大的摧残。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_culture" index="5"]
+visible = false
+
+[node name="抽出卡片" parent="共享词条笔记/沉浸预览" index="1"]
+anchors_preset = 0
+
+[editable path="共享词条笔记"]

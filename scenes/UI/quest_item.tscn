@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dxex3bfgcxurs"]
+
+[ext_resource type="Script" uid="uid://bc74ds48t04gl" path="res://scenes/UI/quest_item.gd" id="1_0el3y"]
+
+[node name="QuestItem" type="Control" unique_id=800077678]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 40.0
+script = ExtResource("1_0el3y")
+
+[node name="ChooseBack" type="ColorRect" parent="." unique_id=757329595]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 40.0
+color = Color(0.7490196, 0.9529412, 1, 0.32941177)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=562757177]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 40.0
+theme_override_constants/separation = 50
+
+[node name="TaskName" type="Label" parent="HBoxContainer" unique_id=362958592]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+
+[node name="Progress" type="Label" parent="HBoxContainer" unique_id=151073764]
+layout_mode = 2
+theme_override_font_sizes/font_size = 5
+
+[node name="State" type="Label" parent="HBoxContainer" unique_id=1835775682]
+layout_mode = 2
+
+[node name="Description" type="Label" parent="." unique_id=826177472]
+visible = false
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 40.0
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

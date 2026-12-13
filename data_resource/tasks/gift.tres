@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="TaskData" format=3 uid="uid://dch27g7q2yxlk"]
+
+[ext_resource type="Script" uid="uid://dro8co4i2rqvw" path="res://scripts/data/task_data.gd" id="1_1xgcs"]
+
+[resource]
+script = ExtResource("1_1xgcs")
+task_id = "get_gift"
+require_item_id = "coffee"
+require_item_ids = Array[String](["bear", "cat", "rabbit"])
+task_name = "送礼物"
+reward_gold = 4
+dialogue_complete = "谢谢"
+initial_cooldown = 0.0
+time_limit = 30.0
+cooldown = 8.0
+metadata/_custom_type_script = "uid://dro8co4i2rqvw"

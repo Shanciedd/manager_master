@@ -1,0 +1,365 @@
+[gd_scene format=3 uid="uid://d37411j8txaiq"]
+
+[ext_resource type="PackedScene" uid="uid://fjme5677gelb" path="res://scenes/剧情/day_01_interact.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://bcvekpddd7lct" path="res://scripts/正式剧情/day_01_interact_jiang.gd" id="2_c3re4"]
+[ext_resource type="Texture2D" uid="uid://dqhgmym0iqra2" path="res://Asset/character/老经纪人半身绘.png" id="3_c3re4"]
+[ext_resource type="Texture2D" uid="uid://c8qwvjvxsjaq4" path="res://Asset/character/manager_head.png" id="4_ip67g"]
+[ext_resource type="Texture2D" uid="uid://gov4f2kwgxxn" path="res://Asset/UI/NPC_Chat_Window/common/avatar_frame.png" id="6_avatar_frame"]
+[ext_resource type="Texture2D" uid="uid://bmt65ccqksqwe" path="res://Asset/UI/NPC_Chat_Window/common/message_input.png" id="8_message_input"]
+[ext_resource type="FontFile" uid="uid://v3nyqnq4cu45" path="res://Asset/front/2.ttf" id="9_i8omh"]
+[ext_resource type="Texture2D" uid="uid://dg2xahknmpcly" path="res://Asset/UI/NPC_Chat_Window/common/bubble_npc_body_9slice.png" id="16_bubble_npc"]
+[ext_resource type="Texture2D" uid="uid://c01v5v1d1iyfc" path="res://Asset/UI/NPC_Chat_Window/common/bubble_npc_tail.png" id="17_bubble_npc_tail"]
+[ext_resource type="Texture2D" uid="uid://b8yen4gs56ar8" path="res://Asset/UI/NPC_Chat_Window/common/bubble_player_body_9slice.png" id="18_bubble_player"]
+[ext_resource type="Texture2D" uid="uid://ouw0twi4rxi3" path="res://Asset/UI/NPC_Chat_Window/common/bubble_player_tail.png" id="19_bubble_player_tail"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="20_failure_font"]
+[ext_resource type="Texture2D" uid="uid://ch04n34ss38vp" path="res://Asset/phase_02/ui/选择条/choice_default_art.png" id="21_failure_button_default"]
+[ext_resource type="Texture2D" uid="uid://dvubljcrl6k01" path="res://Asset/phase_02/ui/选择条/choice_hover_art.png" id="22_failure_button_hover"]
+[ext_resource type="Texture2D" uid="uid://brbvvph5jvri5" path="res://Asset/phase_02/ui/选择条/choice_selected_art.png" id="23_failure_button_pressed"]
+[ext_resource type="Texture2D" uid="uid://178da4cqhyr" path="res://Asset/对话框-ldr/common/介绍栏-通用.png" id="24_common_intro"]
+[ext_resource type="Texture2D" uid="uid://dhvbhk7hdc1mt" path="res://Asset/对话框-ldr/common/新聊天框.png" id="25_common_chat"]
+[ext_resource type="Texture2D" uid="uid://dqrp7fy8ovjug" path="res://Asset/对话框-ldr/common/对话框-发送按钮.png" id="26_common_send"]
+[ext_resource type="Texture2D" uid="uid://wm4l124jv0wg" path="res://Asset/对话框-ldr/common/聊天-结束.png" id="27_common_end"]
+[ext_resource type="Texture2D" uid="uid://de2x11nniidvr" path="res://Asset/character/老经纪人半身绘1.png" id="29_jiang_speaker"]
+
+[sub_resource type="Shader" id="Shader_dialogue_backdrop_blur"]
+code = "shader_type canvas_item;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+
+void fragment() {
+	vec4 blurred = textureLod(screen_texture, SCREEN_UV, 3.6);
+	blurred.rgb = mix(blurred.rgb, vec3(0.16, 0.13, 0.20), 0.18);
+	COLOR = vec4(blurred.rgb, 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dialogue_backdrop_blur"]
+shader = SubResource("Shader_dialogue_backdrop_blur")
+
+[sub_resource type="AtlasTexture" id="Atlas_common_send"]
+atlas = ExtResource("26_common_send")
+region = Rect2(8778, 4812, 1064, 1767)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_common_end"]
+atlas = ExtResource("27_common_end")
+region = Rect2(11218, 328, 540, 593)
+filter_clip = true
+
+[node name="day_01_interact_jiang" unique_id=1667539874 instance=ExtResource("1_base")]
+script = ExtResource("2_c3re4")
+report_transition_line_01 = "接下来的几天，你开始跟着姜恩彩处理更具体的工作。"
+report_transition_line_02 = "从整理资料到核对行程，你逐渐适应了经纪人助理的节奏。"
+report_transition_line_03 = "很快，一项新的行程安排交到了你手上。"
+report_end_backdrop_fade_seconds = 0.7
+report_end_line_fade_in_seconds = 0.55
+report_end_line_hold_seconds = 1.8
+report_end_line_fade_out_seconds = 0.45
+intro_list_transition_speed = 0.5
+intro_list_transition_wait_time = 0.2
+intro_list_transition_color = Color(0, 0, 0, 1)
+chat_bubble_npc_texture = ExtResource("16_bubble_npc")
+chat_bubble_npc_tail_texture = ExtResource("17_bubble_npc_tail")
+chat_bubble_player_texture = ExtResource("18_bubble_player")
+chat_bubble_player_tail_texture = ExtResource("19_bubble_player_tail")
+
+[node name="Background" parent="World" parent_id_path=PackedInt32Array(2069288574) index="0" unique_id=1638377439]
+texture = null
+
+[node name="JiangOpeningPortrait" type="TextureRect" parent="World" parent_id_path=PackedInt32Array(2069288574) index="1" unique_id=1859207057]
+visible = false
+z_index = 115
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -222.0
+offset_top = 259.0
+offset_right = -610.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("29_jiang_speaker")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BackgroundShade" parent="World" parent_id_path=PackedInt32Array(2069288574) index="2" unique_id=1432319072]
+color = Color(0.055, 0.045, 0.075, 0.11)
+
+[node name="Dim" parent="AIInteraction" parent_id_path=PackedInt32Array(1346220751) index="0" unique_id=169759351]
+material = SubResource("ShaderMaterial_dialogue_backdrop_blur")
+color = Color(1, 1, 1, 1)
+
+[node name="AIPortrait" parent="AIInteraction" parent_id_path=PackedInt32Array(1346220751) index="1" unique_id=1354163706]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = -25.0
+offset_right = 419.0
+offset_bottom = 644.0
+grow_horizontal = 1
+grow_vertical = 1
+texture = ExtResource("3_c3re4")
+
+[node name="PortraitCaption" parent="AIInteraction" parent_id_path=PackedInt32Array(1346220751) index="2" unique_id=1010682040]
+offset_left = 180.0
+offset_top = 502.0
+offset_right = 472.0
+offset_bottom = 564.0
+
+[node name="框" parent="AIInteraction/PortraitCaption" index="0" unique_id=682021755]
+offset_left = -133.0
+offset_top = -520.0
+offset_right = 727.0
+offset_bottom = 66.0
+texture = ExtResource("24_common_intro")
+
+[node name="Name" parent="AIInteraction/PortraitCaption" index="1" unique_id=1532557557]
+offset_left = -13.0
+offset_top = 20.0
+offset_right = 227.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0.23137255, 0.44705883, 0.5529412, 1)
+theme_override_fonts/font = ExtResource("9_i8omh")
+theme_override_font_sizes/font_size = 38
+text = "姜恩彩"
+horizontal_alignment = 1
+
+[node name="Tone" parent="AIInteraction/PortraitCaption" index="2" unique_id=792662285]
+visible = false
+offset_left = 24.0
+offset_top = 28.0
+offset_right = 332.0
+offset_bottom = 52.0
+
+[node name="ChatPanel" parent="AIInteraction" parent_id_path=PackedInt32Array(1346220751) index="3" unique_id=1766187404]
+offset_left = 464.0
+offset_top = 2.0
+
+[node name="WindowSkin" parent="AIInteraction/ChatPanel" index="0" unique_id=1807084892]
+offset_left = -464.0
+offset_top = -2.0
+offset_right = 16.0
+offset_bottom = 24.0
+texture = ExtResource("25_common_chat")
+
+[node name="Header" parent="AIInteraction/ChatPanel" index="1" unique_id=1485083774]
+offset_left = 22.0
+offset_top = 15.0
+offset_right = 750.0
+offset_bottom = 99.0
+
+[node name="FrameSkin" parent="AIInteraction/ChatPanel/Header/AvatarFrame" parent_id_path=PackedInt32Array(1559909956) index="0" unique_id=462850032]
+texture = ExtResource("6_avatar_frame")
+
+[node name="Avatar" parent="AIInteraction/ChatPanel/Header/AvatarFrame" parent_id_path=PackedInt32Array(1559909956) index="1" unique_id=551373670]
+texture = ExtResource("4_ip67g")
+
+[node name="Name" parent="AIInteraction/ChatPanel/Header" index="1" unique_id=1083428256]
+offset_left = 83.0
+offset_top = 14.0
+offset_right = 495.0
+offset_bottom = 48.0
+
+[node name="Status" parent="AIInteraction/ChatPanel/Header" index="2" unique_id=1552024768]
+offset_left = 84.0
+offset_top = 45.0
+offset_right = 401.0
+offset_bottom = 68.0
+
+[node name="TranscriptFrame" parent="AIInteraction/ChatPanel" index="2" unique_id=1683905905]
+visible = true
+offset_right = 617.0
+offset_bottom = 438.0
+
+[node name="Transcript" parent="AIInteraction/ChatPanel" index="3" unique_id=2080996284]
+offset_left = 45.0
+offset_top = 98.0
+offset_right = 631.0
+offset_bottom = 494.0
+
+[node name="TopicHint" parent="AIInteraction/ChatPanel" index="4" unique_id=1487068778]
+visible = false
+
+[node name="Topics" parent="AIInteraction/ChatPanel" index="5" unique_id=116778430]
+visible = false
+
+[node name="InputSkin" parent="AIInteraction/ChatPanel" index="6" unique_id=371171567]
+offset_left = 12.0
+offset_top = 482.0
+offset_right = 486.0
+offset_bottom = 597.0
+texture = ExtResource("8_message_input")
+
+[node name="Input" parent="AIInteraction/ChatPanel" index="7" unique_id=1467328122]
+offset_left = 48.0
+offset_top = 515.0
+offset_right = 566.0
+offset_bottom = 609.0
+
+[node name="Send" parent="AIInteraction/ChatPanel" index="8" unique_id=754613577]
+offset_left = 576.0
+offset_top = 510.0
+offset_right = 650.0
+offset_bottom = 619.0
+texture_normal = SubResource("Atlas_common_send")
+texture_pressed = SubResource("Atlas_common_send")
+texture_hover = SubResource("Atlas_common_send")
+texture_disabled = SubResource("Atlas_common_send")
+
+[node name="EndConversation" parent="AIInteraction/ChatPanel" index="9" unique_id=1716005000]
+offset_left = 596.0
+offset_top = 29.0
+offset_right = 647.0
+offset_bottom = 85.0
+texture_normal = SubResource("Atlas_common_end")
+texture_pressed = SubResource("Atlas_common_end")
+texture_hover = SubResource("Atlas_common_end")
+
+[node name="AssessmentFailure" type="Control" parent="." index="8" unique_id=1777256272]
+visible = false
+z_index = 900
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BlackBackground" type="ColorRect" parent="AssessmentFailure" index="0" unique_id=205950702]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="Message" type="Label" parent="AssessmentFailure" index="1" unique_id=1739688614]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -182.0
+offset_right = 440.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.949, 0.922, 0.937, 1)
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("20_failure_font")
+theme_override_font_sizes/font_size = 25
+text = "你未能通过本次阶段性考核。
+由于严重缺乏职业判断或违反工作人员行为边界，公司已终止你的任职。
+本轮汇报记录将被清除。"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+language = "zh"
+
+[node name="RestartAssessment" type="TextureButton" parent="AssessmentFailure" index="2" unique_id=1672050311]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -302.0
+offset_top = 30.0
+offset_right = 302.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("21_failure_button_default")
+texture_pressed = ExtResource("23_failure_button_pressed")
+texture_hover = ExtResource("22_failure_button_hover")
+
+[node name="Number" type="Label" parent="AssessmentFailure/RestartAssessment" index="0" unique_id=452305985]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 10.0
+offset_right = -547.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.65, 0.125, 0.318, 1)
+theme_override_fonts/font = ExtResource("20_failure_font")
+theme_override_font_sizes/font_size = 18
+text = "01"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="AssessmentFailure/RestartAssessment" index="1" unique_id=1191742812]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_right = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.43, 0.105, 0.235, 1)
+theme_override_fonts/font = ExtResource("20_failure_font")
+theme_override_font_sizes/font_size = 23
+text = "【重新开始考核】"
+vertical_alignment = 1
+
+[node name="EndCareer" type="TextureButton" parent="AssessmentFailure" index="3" unique_id=1074658505]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -302.0
+offset_top = 126.0
+offset_right = 302.0
+offset_bottom = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("21_failure_button_default")
+texture_pressed = ExtResource("23_failure_button_pressed")
+texture_hover = ExtResource("22_failure_button_hover")
+
+[node name="Number" type="Label" parent="AssessmentFailure/EndCareer" index="0" unique_id=870195440]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 10.0
+offset_right = -547.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.65, 0.125, 0.318, 1)
+theme_override_fonts/font = ExtResource("20_failure_font")
+theme_override_font_sizes/font_size = 18
+text = "02"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Text" type="Label" parent="AssessmentFailure/EndCareer" index="1" unique_id=212932475]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 75.0
+offset_right = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.43, 0.105, 0.235, 1)
+theme_override_fonts/font = ExtResource("20_failure_font")
+theme_override_font_sizes/font_size = 23
+text = "【结束我的经纪人生涯】"
+vertical_alignment = 1

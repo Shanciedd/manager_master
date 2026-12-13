@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://60husd21syc0"]
+
+[ext_resource type="Script" uid="uid://w4j2f15g07r0" path="res://scenes/UI/quest_log.gd" id="1_0fitf"]
+[ext_resource type="PackedScene" uid="uid://dxex3bfgcxurs" path="res://scenes/UI/quest_item.tscn" id="2_v8lab"]
+
+[node name="QuestLog" type="Control" unique_id=1508782111]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 150.0
+offset_bottom = 250.0
+script = ExtResource("1_0fitf")
+quest_item_scene = ExtResource("2_v8lab")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1428841682]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 250.0
+color = Color(0.7294118, 0.95686275, 0.99607843, 1)
+
+[node name="Panel" type="Panel" parent="." unique_id=1590211656]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 250.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=517302804]
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 250.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer" unique_id=990929760]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/HBoxContainer" unique_id=918060540]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "    任务清单"
+
+[node name="Button" type="Button" parent="Panel/VBoxContainer/HBoxContainer" unique_id=434222881]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/VBoxContainer" unique_id=851504336]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="QuestItemParent" type="VBoxContainer" parent="Panel/VBoxContainer/ScrollContainer" unique_id=540697802]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="NoTask" type="Label" parent="Panel" unique_id=647263671]
+visible = false
+layout_mode = 0
+offset_right = 150.0
+offset_bottom = 250.0
+text = "----暂时无任务----"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1

@@ -1,0 +1,1504 @@
+[gd_scene format=3 uid="uid://xw2mcgbvunlr"]
+
+[ext_resource type="Script" uid="uid://umt788k8go1n" path="res://scenes/office/office_main_v2.gd" id="1_bvrtk"]
+[ext_resource type="PackedScene" uid="uid://b3fprequugqm7" path="res://scenes/character/player_control/player_control.tscn" id="1_kel47"]
+[ext_resource type="PackedScene" uid="uid://bn8ilugrtkcxl" path="res://scenes/office/table_2.tscn" id="2_bvrtk"]
+[ext_resource type="Texture2D" uid="uid://sr12yr4m386e" path="res://Asset/officeScene/office_background_2.png" id="2_l53di"]
+[ext_resource type="PackedScene" uid="uid://cfhbn5edcknae" path="res://scenes/character/fellow_npc/fellow.tscn" id="2_u0j8b"]
+[ext_resource type="PackedScene" uid="uid://drndhopbvol11" path="res://scenes/office/table_1.tscn" id="3_dibn3"]
+[ext_resource type="Texture2D" uid="uid://c727l2vl5yhmv" path="res://Asset/officeScene/v2_art/printer_front.png" id="6_pfyub"]
+[ext_resource type="PackedScene" uid="uid://byyem0rbvhnea" path="res://scenes/office/pickable_item.tscn" id="10_131pe"]
+[ext_resource type="Texture2D" uid="uid://bb3tc0m0xqwo3" path="res://Asset/officeScene/v2_art/coffee_machine.png" id="10_sgfay"]
+[ext_resource type="Resource" uid="uid://dhq55sg8ebw2x" path="res://data_resource/npc/qian.tres" id="11_5ybid"]
+[ext_resource type="Texture2D" uid="uid://cx70tebl0611m" path="res://Asset/officeScene/v2_art/printer_pickup.png" id="11_pfyub"]
+[ext_resource type="Texture2D" uid="uid://dykwefar1p7x0" path="res://Asset/officeScene/v2_art/gift_station.png" id="13_8ts7i"]
+[ext_resource type="Texture2D" uid="uid://uynkug5k1emt" path="res://Asset/officeScene/v2_art/gift_bear.png" id="15_c8ble"]
+[ext_resource type="Resource" uid="uid://dy1khomj8j6gw" path="res://data_resource/npc/zhao.tres" id="15_u7f74"]
+[ext_resource type="Resource" uid="uid://3fpxkgsg81ht" path="res://data_resource/npc/sun.tres" id="16_22n1u"]
+[ext_resource type="Texture2D" uid="uid://ckki6mwbsbfve" path="res://Asset/officeScene/v2_art/gift_cat.png" id="16_v3fst"]
+[ext_resource type="Texture2D" uid="uid://bk2lh5ee6ovrf" path="res://Asset/officeScene/v2_art/gift_rabbit.png" id="17_5ybid"]
+[ext_resource type="Texture2D" uid="uid://dh05dcnmldppc" path="res://Asset/officeScene/heart01.png" id="20_22n1u"]
+[ext_resource type="Texture2D" uid="uid://chsqiwp3bund0" path="res://Asset/officeScene/arrow.png" id="21_05t2n"]
+[ext_resource type="Texture2D" uid="uid://bt33h1eqmdakd" path="res://Asset/officeScene/icon_gameover.png" id="21_22n1u"]
+[ext_resource type="Texture2D" uid="uid://ceaw4obuwwemx" path="res://Asset/UI/通用弹窗.png" id="21_71v34"]
+[ext_resource type="FontFile" uid="uid://6n4y4b25vqd5" path="res://Asset/front/3_bold.ttf" id="21_b5i1e"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="23_s7o0s"]
+[ext_resource type="Texture2D" uid="uid://exap1inbebbo" path="res://Asset/UI/office_end_v2/游戏结算-背景 1.png" id="24_result_bg"]
+[ext_resource type="Texture2D" uid="uid://ct6muwou3uw3w" path="res://Asset/UI/office_end_v2/游戏结算-同事A 1.png" id="25_npc_a"]
+[ext_resource type="Texture2D" uid="uid://dce0m1wymgf3y" path="res://Asset/UI/office_end_v2/游戏结算-同事B 1.png" id="26_npc_b"]
+[ext_resource type="Texture2D" uid="uid://c3p5idcmn022d" path="res://Asset/UI/office_end_v2/游戏结算-同事C 1.png" id="27_npc_c"]
+[ext_resource type="Texture2D" uid="uid://c0pmrpb7vavrr" path="res://Asset/UI/office_end_v2/游戏结算-评价 1.png" id="28_review_a"]
+[ext_resource type="Texture2D" uid="uid://c72g8niaoot1r" path="res://Asset/UI/office_end_v2/游戏结算-评价 2.png" id="29_review_b"]
+[ext_resource type="Texture2D" uid="uid://d2s0uplu8ohs2" path="res://Asset/UI/office_end_v2/游戏结算-评价 3.png" id="30_review_c"]
+[ext_resource type="Texture2D" uid="uid://bwu2wlykidpal" path="res://Asset/UI/office_end_v2/游戏结算-确认 1.png" id="31_confirm"]
+[ext_resource type="AudioStream" uid="uid://dekbdcux2332d" path="res://Asset/audio/game_start.mp3" id="32_game_start"]
+[ext_resource type="AudioStream" uid="uid://c3hry0dbkf3ir" path="res://Asset/audio/game_over.mp3" id="33_game_over"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v3fst"]
+size = Vector2(63, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5ybid"]
+size = Vector2(21, 35.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_05t2n"]
+size = Vector2(63, 19)
+
+[sub_resource type="Shader" id="Shader_urgency"]
+code = "shader_type canvas_item;
+
+uniform float intensity : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+	vec2 p = UV * 2.0 - 1.0;
+	float edge = smoothstep(0.34, 1.04, length(p * vec2(0.78, 1.0)));
+	float top_flash = smoothstep(0.72, 1.0, -p.y);
+	float alpha = max(edge * 0.34, top_flash * 0.08) * intensity;
+	COLOR = vec4(1.0, 0.10, 0.34, alpha);
+}"
+
+[sub_resource type="ShaderMaterial" id="Material_urgency"]
+shader = SubResource("Shader_urgency")
+shader_parameter/intensity = 0.0
+
+[sub_resource type="StyleBoxFlat" id="Style_hud"]
+bg_color = Color(0.055, 0.06, 0.105, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.984, 0.431, 0.776, 0.72)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+shadow_color = Color(0.03, 0.025, 0.07, 0.34)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_timer_bg"]
+bg_color = Color(0.25, 0.26, 0.35, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_timer_fill"]
+bg_color = Color(0.984, 0.431, 0.776, 0.96)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="Style_toast_v2"]
+bg_color = Color(0.98, 0.975, 0.995, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.984, 0.431, 0.776, 0.8)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.04, 0.03, 0.08, 0.34)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_guide_card"]
+bg_color = Color(0.975, 0.97, 0.995, 0.985)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.984, 0.431, 0.776, 0.88)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0.03, 0.02, 0.08, 0.5)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="Style_guide_keycap"]
+bg_color = Color(0.173, 0.137, 0.251, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.969, 0.482, 0.753, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+shadow_color = Color(0.14, 0.07, 0.18, 0.34)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="Style_score_badge"]
+bg_color = Color(0.984, 0.431, 0.776, 0.14)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.984, 0.431, 0.776, 0.68)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_guide_button_normal"]
+bg_color = Color(0.984, 0.431, 0.776, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.84, 0.94, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.25, 0.06, 0.2, 0.25)
+shadow_size = 7
+
+[sub_resource type="StyleBoxFlat" id="Style_guide_button_pressed"]
+bg_color = Color(0.84, 0.32, 0.66, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.76, 0.91, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_guide_button_hover"]
+bg_color = Color(1, 0.56, 0.83, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.92, 0.98, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.25, 0.06, 0.2, 0.32)
+shadow_size = 9
+
+[node name="OfficeMainV2" type="Node2D" unique_id=690795143 node_paths=PackedStringArray("fellows")]
+process_mode = 3
+script = ExtResource("1_bvrtk")
+fellows = [NodePath("YShot/Fellow2"), NodePath("YShot/NoShot/Fellow"), NodePath("YShot/NoShot/Fellow3")]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1380327325]
+position = Vector2(576, 324)
+texture = ExtResource("2_l53di")
+
+[node name="PickableItem_coffee" parent="." unique_id=420612827 instance=ExtResource("10_131pe")]
+position = Vector2(290, 251)
+sprite = ExtResource("10_sgfay")
+is_bubble = true
+
+[node name="AutoTask" type="Node2D" parent="." unique_id=61379263]
+
+[node name="YShot" type="Node2D" parent="." unique_id=1318599022]
+y_sort_enabled = true
+
+[node name="PickableItem_print" parent="YShot" unique_id=1671300178 instance=ExtResource("10_131pe")]
+position = Vector2(1020, 382)
+item_id = "print"
+sprite = ExtResource("11_pfyub")
+is_bubble = true
+
+[node name="PlayerControl" parent="YShot" unique_id=588377538 instance=ExtResource("1_kel47")]
+unique_name_in_owner = true
+position = Vector2(596, 354)
+inventory_hotbar_enabled = true
+
+[node name="Fellow2" parent="YShot" unique_id=953042082 instance=ExtResource("2_u0j8b")]
+position = Vector2(564, 407)
+npc_data = ExtResource("11_5ybid")
+
+[node name="NoShot" type="Node2D" parent="YShot" unique_id=2014841523]
+position = Vector2(550, 550)
+
+[node name="Table2" parent="YShot/NoShot" unique_id=1217617421 instance=ExtResource("2_bvrtk")]
+position = Vector2(231, -35)
+
+[node name="Table1" parent="YShot/NoShot" unique_id=2103688582 instance=ExtResource("3_dibn3")]
+position = Vector2(21, -16)
+
+[node name="Table3" type="StaticBody2D" parent="YShot/NoShot" unique_id=739238326]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="YShot/NoShot/Table3" unique_id=1972495294]
+position = Vector2(-346.5, -63.5)
+texture = ExtResource("13_8ts7i")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="YShot/NoShot/Table3" unique_id=1065285947]
+polygon = PackedVector2Array(-389, -163, -383, -139, -418, -85, -274, -80, -285, -60, -476, -63, -438, -164)
+
+[node name="Fellow" parent="YShot/NoShot" unique_id=402462244 instance=ExtResource("2_u0j8b")]
+position = Vector2(50, -35)
+npc_data = ExtResource("15_u7f74")
+
+[node name="Fellow3" parent="YShot/NoShot" unique_id=1904267759 instance=ExtResource("2_u0j8b")]
+position = Vector2(254, -70)
+npc_data = ExtResource("16_22n1u")
+
+[node name="PickableItem_Gift_bear" parent="YShot/NoShot" unique_id=1047065095 instance=ExtResource("10_131pe")]
+position = Vector2(-421, -154)
+item_id = "bear"
+sprite = ExtResource("15_c8ble")
+
+[node name="PickableItem_Gift_cat" parent="YShot/NoShot" unique_id=1057522640 instance=ExtResource("10_131pe")]
+position = Vector2(-422, -94)
+item_id = "cat"
+sprite = ExtResource("16_v3fst")
+
+[node name="PickableItem_Gift_rabbit" parent="YShot/NoShot" unique_id=936410560 instance=ExtResource("10_131pe")]
+position = Vector2(-324, -94)
+item_id = "rabbit"
+sprite = ExtResource("17_5ybid")
+
+[node name="print_dec" type="Sprite2D" parent="YShot/NoShot" unique_id=353073604]
+position = Vector2(511.5, -68.5)
+texture = ExtResource("6_pfyub")
+
+[node name="HeldItemSprite" type="Sprite2D" parent="." unique_id=308114276]
+
+[node name="Obstacle2" type="StaticBody2D" parent="." unique_id=426220120]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Wall01CollisionPolygon2D" type="CollisionPolygon2D" parent="Obstacle2" unique_id=375388123]
+position = Vector2(150, 270)
+polygon = PackedVector2Array(-9, -11, 351, -8, 350, -40, 771, -43, 781, -222, 7, -224)
+
+[node name="Wall02CollisionPolygon2D" type="CollisionPolygon2D" parent="Obstacle2" unique_id=1477403531]
+position = Vector2(376, 479)
+polygon = PackedVector2Array(758, 123, 756, -211, 556, -212, 686, 134)
+
+[node name="Wall03CollisionPolygon2D" type="CollisionPolygon2D" parent="Obstacle2" unique_id=1115781684]
+position = Vector2(186, 716)
+polygon = PackedVector2Array(-144, -70, 948, -65, 937, -127, -148, -121)
+
+[node name="Wall04CollisionPolygon2D" type="CollisionPolygon2D" parent="Obstacle2" unique_id=2068134586]
+position = Vector2(163, 519)
+polygon = PackedVector2Array(-139, 96, -134, -238, -10, -258, -103, -57)
+
+[node name="Object01CollisionShape2D" type="CollisionShape2D" parent="Obstacle2" unique_id=1556925369]
+position = Vector2(282.5, 505.5)
+shape = SubResource("RectangleShape2D_v3fst")
+
+[node name="Object02CollisionShape2D" type="CollisionShape2D" parent="Obstacle2" unique_id=1285499821]
+position = Vector2(102.5, 551.5)
+shape = SubResource("RectangleShape2D_5ybid")
+
+[node name="Object02CollisionShape3" type="CollisionShape2D" parent="Obstacle2" unique_id=1304283399]
+position = Vector2(702.5, 445.625)
+shape = SubResource("RectangleShape2D_5ybid")
+
+[node name="Object4" type="CollisionShape2D" parent="Obstacle2" unique_id=354700588]
+position = Vector2(608.5, 387.5)
+shape = SubResource("RectangleShape2D_05t2n")
+
+[node name="Score" type="Label" parent="." unique_id=1648553700]
+visible = false
+offset_left = 17.0
+offset_top = -7.0
+offset_right = 76.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.93, 0.5115, 0.6998249, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0.8980392, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 50
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeartValue" type="Sprite2D" parent="Score" unique_id=830913561]
+texture_filter = 1
+position = Vector2(69.00001, 39)
+scale = Vector2(1.4827586, 1.6399999)
+texture = ExtResource("20_22n1u")
+
+[node name="ExitButton" type="Button" parent="." unique_id=197785986]
+visible = false
+offset_top = -20.0
+offset_right = 127.0
+offset_bottom = 87.0
+theme_override_colors/font_color = Color(0.94089156, 0.76859736, 0.845447, 1)
+theme_override_colors/icon_pressed_color = Color(0.9137255, 0.7411765, 0.78431374, 1)
+theme_override_colors/icon_hover_color = Color(0.96561223, 0.83549577, 0.9066275, 1)
+theme_override_font_sizes/font_size = 25
+text = "EXIT"
+icon = ExtResource("21_22n1u")
+flat = true
+
+[node name="Timer" type="Timer" parent="." unique_id=251434051]
+ignore_time_scale = true
+
+[node name="Label" type="Label" parent="Timer" unique_id=1822025413]
+visible = false
+offset_left = 989.0
+offset_top = -10.0
+offset_right = 1164.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.92941177, 0.50980395, 0.69803923, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0.8980392, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 50
+text = "60"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UrgencyUI" type="CanvasLayer" parent="." unique_id=715762314]
+layer = 10
+
+[node name="HUDRoot" type="Control" parent="UrgencyUI" unique_id=2069084818]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Vignette" type="ColorRect" parent="UrgencyUI/HUDRoot" unique_id=1883549423]
+material = SubResource("Material_urgency")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -33.0
+offset_right = -2.0
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="Panel" parent="UrgencyUI/HUDRoot" unique_id=666376808]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 18.0
+offset_right = 1038.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_hud")
+
+[node name="Accent" type="ColorRect" parent="UrgencyUI/HUDRoot/TopBar" unique_id=696971783]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 15.0
+offset_right = 22.0
+offset_bottom = 58.0
+mouse_filter = 2
+color = Color(0.984, 0.431, 0.776, 0.95)
+
+[node name="Title" type="Label" parent="UrgencyUI/HUDRoot/TopBar" unique_id=697137001]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 10.0
+offset_right = 335.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 15
+text = "MiMeow Entertainment  "
+
+[node name="Objective" type="Label" parent="UrgencyUI/HUDRoot/TopBar" unique_id=1069504548]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 37.0
+offset_right = 315.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.63, 0.76, 0.84, 0.88)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 12
+text = "处理同事需求"
+
+[node name="ScoreCaption" type="Label" parent="UrgencyUI/HUDRoot/TopBar" unique_id=1147695987]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 22.0
+offset_right = 344.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.62, 0.75, 0.84, 0.82)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 12
+text = "得分"
+
+[node name="ScoreValue" type="Label" parent="UrgencyUI/HUDRoot/TopBar" unique_id=1445823123]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 16.0
+offset_right = 406.0
+offset_bottom = 57.0
+theme_override_colors/font_color = Color(0.984, 0.55, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.2, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("21_b5i1e")
+theme_override_font_sizes/font_size = 28
+text = "00"
+
+[node name="ScoreSub" type="Label" parent="UrgencyUI/HUDRoot/TopBar" unique_id=1824351838]
+visible = false
+layout_mode = 0
+offset_left = 345.0
+offset_top = 22.0
+offset_right = 448.0
+offset_bottom = 41.0
+theme_override_colors/font_color = Color(0.63, 0.76, 0.84, 0.72)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 11
+text = "/ 21"
+
+[node name="Status" type="Label" parent="UrgencyUI/HUDRoot/TopBar" unique_id=345825594]
+layout_mode = 0
+offset_left = 492.0
+offset_top = 10.0
+offset_right = 656.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.72, 0.91, 0.96, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 12
+text = "系统就绪"
+horizontal_alignment = 1
+
+[node name="TimerProgress" type="ProgressBar" parent="UrgencyUI/HUDRoot/TopBar" unique_id=318897117]
+layout_mode = 0
+offset_left = 488.0
+offset_top = 41.0
+offset_right = 676.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("Style_timer_bg")
+theme_override_styles/fill = SubResource("Style_timer_fill")
+value = 100.0
+show_percentage = false
+
+[node name="TimeCaption" type="Label" parent="UrgencyUI/HUDRoot/TopBar" unique_id=152610366]
+visible = false
+layout_mode = 0
+offset_left = 775.0
+offset_top = 12.0
+offset_right = 847.0
+offset_bottom = 36.0
+theme_override_colors/font_color = Color(0.62, 0.75, 0.84, 0.82)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 12
+text = "剩余时间"
+
+[node name="TimeValue" type="Label" parent="UrgencyUI/HUDRoot/TopBar" unique_id=356530593]
+layout_mode = 0
+offset_left = 820.0
+offset_top = 18.0
+offset_right = 910.0
+offset_bottom = 61.0
+theme_override_colors/font_color = Color(0.72, 0.91, 0.96, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.2, 0.9)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("21_b5i1e")
+theme_override_font_sizes/font_size = 28
+text = "01:00"
+horizontal_alignment = 2
+
+[node name="TaskToast" type="Panel" parent="UrgencyUI/HUDRoot" unique_id=1937288440]
+visible = false
+layout_mode = 0
+offset_left = 306.0
+offset_top = 108.0
+offset_right = 846.0
+offset_bottom = 200.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_toast_v2")
+
+[node name="Dot" type="ColorRect" parent="UrgencyUI/HUDRoot/TaskToast" unique_id=235042202]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 17.0
+offset_right = 23.0
+offset_bottom = 59.0
+mouse_filter = 2
+color = Color(0.984, 0.431, 0.776, 1)
+
+[node name="Title" type="Label" parent="UrgencyUI/HUDRoot/TaskToast" unique_id=451414537]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 10.0
+offset_right = 510.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.22, 0.18, 0.27, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 16
+text = "新任务"
+
+[node name="Detail" type="Label" parent="UrgencyUI/HUDRoot/TaskToast" unique_id=642812857]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 39.0
+offset_right = 510.0
+offset_bottom = 82.0
+theme_override_colors/font_color = Color(0.48, 0.43, 0.54, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 12
+text = "钱同事 · 咖啡 · 30s"
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ComboPopup" type="Label" parent="UrgencyUI/HUDRoot" unique_id=1812517556]
+visible = false
+layout_mode = 0
+offset_left = 396.0
+offset_top = 198.0
+offset_right = 756.0
+offset_bottom = 258.0
+theme_override_colors/font_color = Color(0.984, 0.431, 0.776, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.96)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 34
+text = "快速处理 ×2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Countdown" type="Control" parent="UrgencyUI/HUDRoot" unique_id=225435871]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Shade" type="ColorRect" parent="UrgencyUI/HUDRoot/Countdown" unique_id=1233208003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.035, 0.03, 0.07, 0.42)
+
+[node name="Number" type="Label" parent="UrgencyUI/HUDRoot/Countdown" unique_id=2128190893]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 214.0
+offset_right = 776.0
+offset_bottom = 350.0
+theme_override_colors/font_color = Color(0.984, 0.431, 0.776, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.98)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 92
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UrgencyUI/HUDRoot/Countdown" unique_id=539771127]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 357.0
+offset_right = 776.0
+offset_bottom = 393.0
+theme_override_colors/font_color = Color(0.94, 0.94, 0.99, 0.92)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 16
+text = "F 拿资源  ·  T 打开背包  ·  点击同事交付"
+horizontal_alignment = 1
+
+[node name="StartGuide" type="CanvasLayer" parent="." unique_id=2049361058]
+process_mode = 3
+editor_description = "可编辑引导 UI：Root 下有 F、T、Shift 三张独立卡片。切换卡片节点的可见性即可逐张编辑。"
+layer = 18
+
+[node name="Dim" type="ColorRect" parent="StartGuide" unique_id=474484451]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.025, 0.022, 0.06, 0.68)
+
+[node name="ArrowControl" type="Control" parent="StartGuide" unique_id=2607993]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -58.0
+offset_top = 434.0
+offset_right = -18.0
+offset_bottom = 474.0
+
+[node name="background" type="TextureRect" parent="StartGuide/ArrowControl" unique_id=1560671963]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 7.0
+offset_right = 277.0
+offset_bottom = 94.0
+texture = ExtResource("21_71v34")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="StartGuide/ArrowControl" unique_id=806206513]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 16.0
+offset_right = 269.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0.2357319, 0.23573193, 0.2357319, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 16
+text = "三种不同样式的礼包，每个同事喜欢的不一样。"
+autowrap_mode = 2
+
+[node name="ContinueIndicator" type="Label" parent="StartGuide/ArrowControl" unique_id=1706503623]
+layout_mode = 0
+offset_left = -3.0
+offset_top = 66.0
+offset_right = 270.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.3647059, 0.3529412, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 12
+text = "点击继续 ▸"
+horizontal_alignment = 2
+
+[node name="Arrow" type="TextureRect" parent="StartGuide/ArrowControl" unique_id=1184803353]
+layout_mode = 0
+offset_left = 268.99997
+offset_top = -41.999996
+offset_right = 469.00003
+offset_bottom = 258.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("21_05t2n")
+
+[node name="Root" type="Control" parent="StartGuide" unique_id=1298125454]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GuideCard_01_F" type="Panel" parent="StartGuide/Root" unique_id=117342146]
+editor_description = "引导卡 1：领取物资（F）。文案和 UI 均可直接在此节点下修改。"
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -318.0
+offset_top = -186.0
+offset_right = 320.0
+offset_bottom = 141.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_guide_card")
+
+[node name="Brand" type="Label" parent="StartGuide/Root/GuideCard_01_F" unique_id=508201332]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 17.0
+offset_right = 612.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.72, 0.31, 0.61, 0.88)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 13
+text = "MiMeow Entertainment  ·  入职权限 01 / 03"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="StartGuide/Root/GuideCard_01_F" unique_id=1081533482]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 40.0
+offset_right = 602.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.22, 0.17, 0.29, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 28
+text = "领取物资"
+horizontal_alignment = 1
+
+[node name="Lead" type="Label" parent="StartGuide/Root/GuideCard_01_F" unique_id=778299530]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 110.0
+offset_right = 602.0
+offset_bottom = 139.0
+theme_override_colors/font_color = Color(0.43, 0.39, 0.49, 0.92)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 14
+text = "办公区补给权限已开通"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="StartGuide/Root/GuideCard_01_F" unique_id=1000557518]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 81.0
+offset_right = 591.0
+offset_bottom = 83.0
+mouse_filter = 2
+color = Color(0.984, 0.431, 0.776, 0.34)
+
+[node name="KeyCap" type="Panel" parent="StartGuide/Root/GuideCard_01_F" unique_id=785149164]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 96.0
+offset_right = 149.0
+offset_bottom = 188.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_guide_keycap")
+
+[node name="Key" type="Label" parent="StartGuide/Root/GuideCard_01_F/KeyCap" unique_id=700853370]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.961, 0.984, 1)
+theme_override_colors/font_outline_color = Color(0.62, 0.243, 0.486, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 38
+text = "F"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Steps" type="Label" parent="StartGuide/Root/GuideCard_01_F" unique_id=1324650115]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 93.0
+offset_right = 544.0
+offset_bottom = 201.0
+theme_override_colors/font_color = Color(0.27, 0.23, 0.33, 1)
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 20
+text = "走近咖啡机、打印机或礼物架，按 F 把物资收入工作包。设备亮起提示时就能领取。"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Capacity" type="Panel" parent="StartGuide/Root/GuideCard_01_F" unique_id=461096208]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 202.0
+offset_right = 585.0
+offset_bottom = 253.0
+theme_override_styles/panel = SubResource("Style_score_badge")
+
+[node name="Label" type="Label" parent="StartGuide/Root/GuideCard_01_F/Capacity" unique_id=1549189736]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.65, 0.25, 0.53, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 14
+text = "咖啡 / 打印文件 / 对应礼物 · 需要先走到设备旁"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="StartGuide/Root/GuideCard_01_F" unique_id=1224114507]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 263.0
+offset_right = 438.0
+offset_bottom = 315.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_guide_button_normal")
+theme_override_styles/pressed = SubResource("Style_guide_button_pressed")
+theme_override_styles/hover = SubResource("Style_guide_button_hover")
+text = "下一项：工作包"
+
+[node name="Hint" type="Label" parent="StartGuide/Root/GuideCard_01_F" unique_id=1330461821]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 425.0
+offset_right = 602.0
+offset_bottom = 447.0
+theme_override_colors/font_color = Color(0.49, 0.46, 0.55, 0.66)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 11
+text = "点击下方按钮继续  ·  也可按 Enter / 空格"
+horizontal_alignment = 1
+
+[node name="GuideCard_02_T" type="Panel" parent="StartGuide/Root" unique_id=760562175]
+editor_description = "引导卡 2：整理工作包（T）。文案和 UI 均可直接在此节点下修改。"
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -230.0
+offset_right = 317.0
+offset_bottom = 142.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_guide_card")
+
+[node name="Brand" type="Label" parent="StartGuide/Root/GuideCard_02_T" unique_id=296734193]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 24.0
+offset_right = 602.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.72, 0.31, 0.61, 0.88)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 13
+text = "MiMeow Entertainment  ·  入职权限 02 / 03"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="StartGuide/Root/GuideCard_02_T" unique_id=1357584512]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 61.0
+offset_right = 602.0
+offset_bottom = 105.0
+theme_override_colors/font_color = Color(0.22, 0.17, 0.29, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 28
+text = "整理工作包"
+horizontal_alignment = 1
+
+[node name="Lead" type="Label" parent="StartGuide/Root/GuideCard_02_T" unique_id=470327998]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 110.0
+offset_right = 602.0
+offset_bottom = 139.0
+theme_override_colors/font_color = Color(0.43, 0.39, 0.49, 0.92)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 14
+text = "把要交付的东西拿在手里"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="StartGuide/Root/GuideCard_02_T" unique_id=1443232085]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 113.0
+offset_right = 592.0
+offset_bottom = 115.0
+mouse_filter = 2
+color = Color(0.984, 0.431, 0.776, 0.34)
+
+[node name="KeyCap" type="Panel" parent="StartGuide/Root/GuideCard_02_T" unique_id=1307330699]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 125.0
+offset_right = 160.0
+offset_bottom = 217.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_guide_keycap")
+
+[node name="Key" type="Label" parent="StartGuide/Root/GuideCard_02_T/KeyCap" unique_id=146696378]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.961, 0.984, 1)
+theme_override_colors/font_outline_color = Color(0.62, 0.243, 0.486, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 38
+text = "T"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Steps" type="Label" parent="StartGuide/Root/GuideCard_02_T" unique_id=1614414644]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 116.0
+offset_right = 547.0
+offset_bottom = 224.0
+theme_override_colors/font_color = Color(0.27, 0.23, 0.33, 1)
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 20
+text = "按T展开三格工作包，再点击其中一件物品拿起。
+手上已有物品时，点击空处可放回。"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Capacity" type="Panel" parent="StartGuide/Root/GuideCard_02_T" unique_id=530353566]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 232.0
+offset_right = 588.0
+offset_bottom = 283.0
+theme_override_styles/panel = SubResource("Style_score_badge")
+
+[node name="Label" type="Label" parent="StartGuide/Root/GuideCard_02_T/Capacity" unique_id=568996998]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.65, 0.25, 0.53, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 14
+text = "工作包容量 3 件 · 有需求的同类物资可以重复领取"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="StartGuide/Root/GuideCard_02_T" unique_id=1295420800]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 303.0
+offset_right = 433.0
+offset_bottom = 355.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_guide_button_normal")
+theme_override_styles/pressed = SubResource("Style_guide_button_pressed")
+theme_override_styles/hover = SubResource("Style_guide_button_hover")
+text = "下一项：赶行程"
+
+[node name="Hint" type="Label" parent="StartGuide/Root/GuideCard_02_T" unique_id=1849884607]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 425.0
+offset_right = 602.0
+offset_bottom = 447.0
+theme_override_colors/font_color = Color(0.49, 0.46, 0.55, 0.66)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 11
+text = "点击下方按钮继续  ·  也可按 Enter / 空格"
+horizontal_alignment = 1
+
+[node name="GuideCard_03_Shift" type="Panel" parent="StartGuide/Root" unique_id=399237097]
+editor_description = "引导卡 3：赶上行程（Shift）。文案和 UI 均可直接在此节点下修改。"
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -230.0
+offset_right = 321.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("Style_guide_card")
+
+[node name="Brand" type="Label" parent="StartGuide/Root/GuideCard_03_Shift" unique_id=715699627]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 24.0
+offset_right = 602.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.72, 0.31, 0.61, 0.88)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 13
+text = "MiMeow Entertainment  ·  入职权限 03 / 03"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="StartGuide/Root/GuideCard_03_Shift" unique_id=1782363216]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 49.0
+offset_right = 602.0
+offset_bottom = 93.0
+theme_override_colors/font_color = Color(0.22, 0.17, 0.29, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 28
+text = "赶上行程"
+horizontal_alignment = 1
+
+[node name="Lead" type="Label" parent="StartGuide/Root/GuideCard_03_Shift" unique_id=1820832125]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 110.0
+offset_right = 602.0
+offset_bottom = 139.0
+theme_override_colors/font_color = Color(0.43, 0.39, 0.49, 0.92)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 14
+text = "需要抢时间时就冲刺"
+horizontal_alignment = 1
+
+[node name="Divider" type="ColorRect" parent="StartGuide/Root/GuideCard_03_Shift" unique_id=1063661186]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 93.0
+offset_right = 590.0
+offset_bottom = 95.0
+mouse_filter = 2
+color = Color(0.984, 0.431, 0.776, 0.34)
+
+[node name="KeyCap" type="Panel" parent="StartGuide/Root/GuideCard_03_Shift" unique_id=1277098901]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 106.0
+offset_right = 178.0
+offset_bottom = 178.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_guide_keycap")
+
+[node name="Key" type="Label" parent="StartGuide/Root/GuideCard_03_Shift/KeyCap" unique_id=254770952]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.961, 0.984, 1)
+theme_override_colors/font_outline_color = Color(0.62, 0.243, 0.486, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 22
+text = "SHIFT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Steps" type="Label" parent="StartGuide/Root/GuideCard_03_Shift" unique_id=1027086883]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 100.0
+offset_right = 561.0
+offset_bottom = 208.0
+theme_override_colors/font_color = Color(0.27, 0.23, 0.33, 1)
+theme_override_constants/line_spacing = 8
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 20
+text = "按住 Shift 的同时移动即可冲刺。体力条会显示在角色头顶；松开按键后会自动恢复。"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Capacity" type="Panel" parent="StartGuide/Root/GuideCard_03_Shift" unique_id=1317510813]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 212.0
+offset_right = 588.0
+offset_bottom = 263.0
+theme_override_styles/panel = SubResource("Style_score_badge")
+
+[node name="Label" type="Label" parent="StartGuide/Root/GuideCard_03_Shift/Capacity" unique_id=1996366603]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.65, 0.25, 0.53, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 14
+text = "短距离冲刺更稳 · 体力耗尽时先缓一缓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="StartGuide/Root/GuideCard_03_Shift" unique_id=1894194742]
+layout_mode = 0
+offset_left = 202.0
+offset_top = 284.0
+offset_right = 438.0
+offset_bottom = 336.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_guide_button_normal")
+theme_override_styles/pressed = SubResource("Style_guide_button_pressed")
+theme_override_styles/hover = SubResource("Style_guide_button_hover")
+text = "权限确认，开始上班"
+
+[node name="Hint" type="Label" parent="StartGuide/Root/GuideCard_03_Shift" unique_id=1701232888]
+visible = false
+layout_mode = 0
+offset_left = 38.0
+offset_top = 425.0
+offset_right = 602.0
+offset_bottom = 447.0
+theme_override_colors/font_color = Color(0.49, 0.46, 0.55, 0.66)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 11
+text = "点击下方按钮继续  ·  也可按 Enter / 空格"
+horizontal_alignment = 1
+
+[node name="ResultUI" type="CanvasLayer" parent="." unique_id=735514664]
+process_mode = 3
+editor_description = "结算页面的全部可视节点均位于 ResultUI/Content 下；运行时由脚本隐藏，编辑器中可直接调整。"
+layer = 20
+visible = false
+
+[node name="Backdrop" type="TextureRect" parent="ResultUI" unique_id=1355394546]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("24_result_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Content" type="Control" parent="ResultUI" unique_id=744696987]
+editor_description = "结算主体布局。可调整标题、Rows 三条评价、确认按钮和页脚。"
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HeaderEyebrow" type="Label" parent="ResultUI/Content" unique_id=1051455114]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 70.0
+offset_right = 926.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0.94, 0.7, 0.81, 0.88)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 13
+text = "MiMeow Entertainment "
+horizontal_alignment = 1
+
+[node name="Header" type="Label" parent="ResultUI/Content" unique_id=1577448384]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 99.0
+offset_right = 926.0
+offset_bottom = 147.0
+theme_override_colors/font_color = Color(0.995, 0.975, 0.985, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 30
+text = "今日协作回执"
+horizontal_alignment = 1
+
+[node name="Summary" type="Label" parent="ResultUI/Content" unique_id=1030611646]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 145.0
+offset_right = 926.0
+offset_bottom = 174.0
+theme_override_colors/font_color = Color(0.84, 0.83, 0.89, 0.92)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 14
+text = "总评价分 00 "
+horizontal_alignment = 1
+
+[node name="Rows" type="Control" parent="ResultUI/Content" unique_id=629795762]
+editor_description = "三位同事的结算条目；展开 RowA、RowB、RowC 可分别调整头像、气泡、姓名、分数和评价。"
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="RowA" type="Control" parent="ResultUI/Content/Rows" unique_id=192617363]
+anchors_preset = 0
+offset_top = 190.0
+offset_right = 1152.0
+offset_bottom = 280.0
+
+[node name="Icon" type="TextureRect" parent="ResultUI/Content/Rows/RowA" unique_id=579243151]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 7.0
+offset_right = 299.0
+offset_bottom = 82.0
+texture = ExtResource("25_npc_a")
+expand_mode = 1
+
+[node name="Bubble" type="TextureRect" parent="ResultUI/Content/Rows/RowA" unique_id=2131213627]
+layout_mode = 0
+offset_left = 314.0
+offset_right = 929.0
+offset_bottom = 88.0
+texture = ExtResource("28_review_a")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="ResultUI/Content/Rows/RowA" unique_id=1235449072]
+visible = false
+layout_mode = 0
+offset_left = 368.0
+offset_top = 4.0
+offset_right = 400.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.25, 0.2, 0.28, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 16
+text = "小钱"
+
+[node name="ScoreBadge" type="Panel" parent="ResultUI/Content/Rows/RowA" unique_id=1936379242]
+layout_mode = 0
+offset_left = 828.0
+offset_top = 8.0
+offset_right = 917.0
+offset_bottom = 38.0
+theme_override_styles/panel = SubResource("Style_score_badge")
+
+[node name="Label" type="Label" parent="ResultUI/Content/Rows/RowA/ScoreBadge" unique_id=1570216868]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.72, 0.25, 0.52, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 13
+text = "协作分 00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Review" type="Label" parent="ResultUI/Content/Rows/RowA" unique_id=342746874]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 9.0
+offset_right = 817.0
+offset_bottom = 65.0
+theme_override_colors/font_color = Color(0.32, 0.28, 0.35, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 14
+text = "正在生成同事评价…"
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="RowB" type="Control" parent="ResultUI/Content/Rows" unique_id=330124605]
+anchors_preset = 0
+offset_top = 292.0
+offset_right = 1152.0
+offset_bottom = 382.0
+
+[node name="Icon" type="TextureRect" parent="ResultUI/Content/Rows/RowB" unique_id=477400134]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 7.0
+offset_right = 299.0
+offset_bottom = 82.0
+texture = ExtResource("26_npc_b")
+expand_mode = 1
+
+[node name="Bubble" type="TextureRect" parent="ResultUI/Content/Rows/RowB" unique_id=663055420]
+layout_mode = 0
+offset_left = 314.0
+offset_right = 929.0
+offset_bottom = 88.0
+texture = ExtResource("29_review_b")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="ResultUI/Content/Rows/RowB" unique_id=719556358]
+visible = false
+layout_mode = 0
+offset_left = 369.0
+offset_top = 10.0
+offset_right = 420.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(0.25, 0.2, 0.28, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 16
+text = "赵工"
+
+[node name="ScoreBadge" type="Panel" parent="ResultUI/Content/Rows/RowB" unique_id=1866336833]
+layout_mode = 0
+offset_left = 826.0
+offset_top = 8.0
+offset_right = 915.0
+offset_bottom = 38.0
+theme_override_styles/panel = SubResource("Style_score_badge")
+
+[node name="Label" type="Label" parent="ResultUI/Content/Rows/RowB/ScoreBadge" unique_id=671795979]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.72, 0.25, 0.52, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 13
+text = "协作分 00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Review" type="Label" parent="ResultUI/Content/Rows/RowB" unique_id=864273271]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 10.0
+offset_right = 821.0
+offset_bottom = 69.0
+theme_override_colors/font_color = Color(0.32, 0.28, 0.35, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 14
+text = "正在生成同事评价…"
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="RowC" type="Control" parent="ResultUI/Content/Rows" unique_id=507781612]
+anchors_preset = 0
+offset_top = 394.0
+offset_right = 1152.0
+offset_bottom = 484.0
+
+[node name="Icon" type="TextureRect" parent="ResultUI/Content/Rows/RowC" unique_id=1952492625]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 7.0
+offset_right = 299.0
+offset_bottom = 81.0
+texture = ExtResource("27_npc_c")
+expand_mode = 1
+
+[node name="Bubble" type="TextureRect" parent="ResultUI/Content/Rows/RowC" unique_id=671646606]
+layout_mode = 0
+offset_left = 314.0
+offset_right = 929.0
+offset_bottom = 88.0
+texture = ExtResource("30_review_c")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="ResultUI/Content/Rows/RowC" unique_id=1632662581]
+visible = false
+layout_mode = 0
+offset_left = 371.0
+offset_top = 9.0
+offset_right = 541.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.25, 0.2, 0.28, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 16
+text = "孙孙"
+
+[node name="ScoreBadge" type="Panel" parent="ResultUI/Content/Rows/RowC" unique_id=2063373923]
+layout_mode = 0
+offset_left = 826.0
+offset_top = 10.0
+offset_right = 915.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("Style_score_badge")
+
+[node name="Label" type="Label" parent="ResultUI/Content/Rows/RowC/ScoreBadge" unique_id=1094268284]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.72, 0.25, 0.52, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 13
+text = "协作分 00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Review" type="Label" parent="ResultUI/Content/Rows/RowC" unique_id=1268032918]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 9.0
+offset_right = 822.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0.32, 0.28, 0.35, 1)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 14
+text = "正在生成同事评价…"
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="Loading" type="Label" parent="ResultUI/Content" unique_id=129881443]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 501.0
+offset_right = 776.0
+offset_bottom = 528.0
+theme_override_colors/font_color = Color(0.91, 0.7, 0.81, 0.92)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 13
+text = "同事对你有什么印象呢..."
+horizontal_alignment = 1
+
+[node name="Confirm" type="TextureButton" parent="ResultUI/Content" unique_id=1207991873]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 542.0
+offset_right = 632.0
+offset_bottom = 592.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("31_confirm")
+texture_pressed = ExtResource("31_confirm")
+texture_hover = ExtResource("31_confirm")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Footer" type="Label" parent="ResultUI/Content" unique_id=1055398796]
+visible = false
+layout_mode = 0
+offset_left = 376.0
+offset_top = 603.0
+offset_right = 776.0
+offset_bottom = 626.0
+theme_override_colors/font_color = Color(0.75, 0.75, 0.8, 0.52)
+theme_override_fonts/font = ExtResource("23_s7o0s")
+theme_override_font_sizes/font_size = 11
+text = "评价已存入今日工作记录"
+horizontal_alignment = 1
+
+[node name="RequestA" type="HTTPRequest" parent="ResultUI" unique_id=42906677]
+process_mode = 3
+timeout = 10.0
+
+[node name="RequestB" type="HTTPRequest" parent="ResultUI" unique_id=649819745]
+process_mode = 3
+timeout = 10.0
+
+[node name="RequestC" type="HTTPRequest" parent="ResultUI" unique_id=132918280]
+process_mode = 3
+timeout = 10.0
+
+[node name="GameStartSfx" type="AudioStreamPlayer" parent="." unique_id=218133193]
+stream = ExtResource("32_game_start")
+volume_db = -7.0
+
+[node name="GameOverSfx" type="AudioStreamPlayer" parent="." unique_id=427346491]
+stream = ExtResource("33_game_over")
+volume_db = -6.0
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="StartGuide/Root/GuideCard_01_F/ContinueButton" to="." method="_on_start_continue_pressed"]
+[connection signal="pressed" from="StartGuide/Root/GuideCard_02_T/ContinueButton" to="." method="_on_start_continue_pressed"]
+[connection signal="pressed" from="StartGuide/Root/GuideCard_03_Shift/ContinueButton" to="." method="_on_start_continue_pressed"]
+[connection signal="pressed" from="ResultUI/Content/Confirm" to="." method="_on_result_confirm_pressed"]

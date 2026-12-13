@@ -1,0 +1,440 @@
+[gd_scene format=3 uid="uid://c3vwps8jb2qcc"]
+
+[ext_resource type="Script" uid="uid://dk50uyemjko3r" path="res://scripts/character_creator.gd" id="1_tatsk"]
+[ext_resource type="Texture2D" uid="uid://b8cqlgn8svkkm" path="res://Asset/UI/开始-背景.png" id="2_wgfpq"]
+[ext_resource type="Script" uid="uid://b2asnhyydmeat" path="res://scripts/face.gd" id="3_3t581"]
+[ext_resource type="Texture2D" uid="uid://dup0yyv4hxt18" path="res://Asset/UI/换装/外框.png" id="4_ajewh"]
+[ext_resource type="Texture2D" uid="uid://t23cqlpv8e03" path="res://Asset/主控/face1.png" id="4_wgfpq"]
+[ext_resource type="Script" uid="uid://jegioaptypro" path="res://scripts/body.gd" id="5_ajewh"]
+[ext_resource type="Texture2D" uid="uid://ddytkw7cyivmx" path="res://Asset/UI/换装/展示框.png" id="5_ty3kb"]
+[ext_resource type="Texture2D" uid="uid://ck1qqftd873vg" path="res://Asset/UI/换装/按钮框.png" id="6_jkrvl"]
+[ext_resource type="Texture2D" uid="uid://cc8xbsrfb6itp" path="res://Asset/主控/素体.png" id="6_ty3kb"]
+[ext_resource type="Script" uid="uid://dowebteoxjnqf" path="res://scripts/short.gd" id="7_jkrvl"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="7_kbl6l"]
+[ext_resource type="Texture2D" uid="uid://m7oejtmfsr4j" path="res://Asset/UI/换装/按键右.png" id="8_cp7p1"]
+[ext_resource type="Texture2D" uid="uid://dg27ejs5y6rk2" path="res://Asset/主控/short1.png" id="8_kbl6l"]
+[ext_resource type="Script" uid="uid://k0i6r7xvhuar" path="res://scripts/top.gd" id="9_cp7p1"]
+[ext_resource type="Texture2D" uid="uid://1nqlrpjg7ll0" path="res://Asset/UI/换装/按键左.png" id="9_p5v6u"]
+[ext_resource type="Texture2D" uid="uid://diap1k4rw58cg" path="res://Asset/UI/换装/继续按键.png" id="10_ajewh"]
+[ext_resource type="Texture2D" uid="uid://bnjmr6fkosyf0" path="res://Asset/主控/top1.png" id="10_p5v6u"]
+[ext_resource type="Script" uid="uid://boyt3ytqwr2we" path="res://scripts/hair.gd" id="11_221pa"]
+[ext_resource type="Texture2D" uid="uid://bw66a0hhurrxc" path="res://Asset/主控/hair1.png" id="12_dwklo"]
+[ext_resource type="Script" uid="uid://bc00qrqdho76b" path="res://scripts/decoration.gd" id="13_l1bj3"]
+[ext_resource type="Texture2D" uid="uid://ce0kfrtihr66r" path="res://Asset/主控/dec1.png" id="14_30wse"]
+[ext_resource type="Texture2D" uid="uid://dt2vdpjaip8n" path="res://Asset/UI/超级经纪人标题.png" id="15_c2n3i"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_wgfpq"]
+load_path = "res://.godot/imported/按键右_按下.png-fb18b9c38256634db9535aaf66220f5e.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ajewh"]
+load_path = "res://.godot/imported/按键左_按下.png-c519ad0cc1a7e2ca1902f3c3b3781c9e.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ty3kb"]
+load_path = "res://.godot/imported/按键右_按下.png-fb18b9c38256634db9535aaf66220f5e.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jkrvl"]
+load_path = "res://.godot/imported/按键左_按下.png-c519ad0cc1a7e2ca1902f3c3b3781c9e.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kbl6l"]
+load_path = "res://.godot/imported/按键右_按下.png-fb18b9c38256634db9535aaf66220f5e.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cp7p1"]
+load_path = "res://.godot/imported/按键左_按下.png-c519ad0cc1a7e2ca1902f3c3b3781c9e.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_p5v6u"]
+load_path = "res://.godot/imported/按键右_按下.png-fb18b9c38256634db9535aaf66220f5e.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_221pa"]
+load_path = "res://.godot/imported/按键左_按下.png-c519ad0cc1a7e2ca1902f3c3b3781c9e.ctex"
+
+[node name="CharacterCreator" type="Node2D" unique_id=91918499]
+script = ExtResource("1_tatsk")
+
+[node name="background" type="Sprite2D" parent="." unique_id=559043140]
+scale = Vector2(1.001, 1)
+texture = ExtResource("2_wgfpq")
+centered = false
+
+[node name="CreatorScreen" type="CanvasLayer" parent="." unique_id=1924996702]
+
+[node name="ColorRect2" type="ColorRect" parent="CreatorScreen" unique_id=461764790]
+offset_left = 130.0
+offset_top = 85.0
+offset_right = 1246.0
+offset_bottom = 700.0
+color = Color(1, 1, 1, 0)
+
+[node name="UI" type="ColorRect" parent="CreatorScreen/ColorRect2" unique_id=1987891736]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 1, 1, 0)
+
+[node name="标题" type="TextureRect" parent="CreatorScreen/ColorRect2/UI" unique_id=644948558]
+visible = false
+layout_mode = 0
+offset_left = -7.0000005
+offset_top = -255.0
+offset_right = 4583.0
+offset_bottom = 2759.9998
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("15_c2n3i")
+
+[node name="外框" type="TextureRect" parent="CreatorScreen/ColorRect2/UI" unique_id=899879312]
+layout_mode = 0
+offset_left = -130.0
+offset_top = -85.0
+offset_right = 1024.0
+offset_bottom = 563.0
+texture = ExtResource("4_ajewh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="展示框" type="TextureRect" parent="CreatorScreen/ColorRect2/UI" unique_id=1530479722]
+layout_mode = 0
+offset_left = -130.0
+offset_top = -85.0
+offset_right = 1024.0
+offset_bottom = 563.0
+texture = ExtResource("5_ty3kb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="按钮框-头发" type="TextureRect" parent="CreatorScreen/ColorRect2/UI" unique_id=699407949]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="头发" type="Label" parent="CreatorScreen/ColorRect2/UI/按钮框-头发" unique_id=1026580958]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="按钮框-衣服" type="TextureRect" parent="CreatorScreen/ColorRect2/UI" unique_id=320442018]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="衣服" type="Label" parent="CreatorScreen/ColorRect2/UI/按钮框-衣服" unique_id=1026829954]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="按钮框-裤子" type="TextureRect" parent="CreatorScreen/ColorRect2/UI" unique_id=764133020]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="按钮框-饰品" type="TextureRect" parent="CreatorScreen/ColorRect2/UI/按钮框-裤子" unique_id=831379499]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="饰品" type="Label" parent="CreatorScreen/ColorRect2/UI/按钮框-裤子/按钮框-饰品" unique_id=2026804411]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 22.0
+
+[node name="裤子" type="Label" parent="CreatorScreen/ColorRect2/UI/按钮框-裤子" unique_id=20214072]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="text" type="Label" parent="CreatorScreen/ColorRect2/UI" unique_id=501208966]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 34.0
+offset_right = 359.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.9843137, 0.43137255, 0.7764706, 1)
+theme_override_fonts/font = ExtResource("7_kbl6l")
+theme_override_font_sizes/font_size = 24
+text = "穿点什么好呢..."
+
+[node name="DotTimer" type="Timer" parent="CreatorScreen/ColorRect2/UI" unique_id=2130077521]
+wait_time = 0.4
+autostart = true
+
+[node name="hair" type="ColorRect" parent="CreatorScreen/ColorRect2" unique_id=203396128]
+layout_mode = 0
+offset_left = -60.0
+offset_top = 42.0
+offset_right = 871.0
+offset_bottom = 116.0
+color = Color(1, 1, 1, 0)
+
+[node name="按钮框" type="TextureRect" parent="CreatorScreen/ColorRect2/hair" unique_id=1659291710]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 53.0
+offset_right = 756.0
+offset_bottom = 128.0
+texture = ExtResource("6_jkrvl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CreatorScreen/ColorRect2/hair" unique_id=2058069449]
+layout_mode = 0
+offset_left = 613.0
+offset_top = 82.0
+offset_right = 683.0
+offset_bottom = 109.0
+theme_override_colors/font_color = Color(0.44705883, 0.44313726, 0.44313726, 1)
+theme_override_colors/font_shadow_color = Color(0.7451274, 0.52549446, 0.21614751, 0)
+theme_override_fonts/font = ExtResource("7_kbl6l")
+theme_override_font_sizes/font_size = 20
+text = "头发"
+horizontal_alignment = 1
+
+[node name="rightButton" type="TextureButton" parent="CreatorScreen/ColorRect2/hair" unique_id=561859580]
+layout_mode = 0
+offset_left = 684.0
+offset_top = 71.0
+offset_right = 756.0
+offset_bottom = 119.0
+texture_normal = ExtResource("8_cp7p1")
+texture_pressed = SubResource("CompressedTexture2D_wgfpq")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="leftButoon" type="TextureButton" parent="CreatorScreen/ColorRect2/hair" unique_id=1078771995]
+layout_mode = 0
+offset_left = 564.0
+offset_top = 79.0
+offset_right = 596.0
+offset_bottom = 111.0
+texture_normal = ExtResource("9_p5v6u")
+texture_pressed = SubResource("CompressedTexture2D_ajewh")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="decoration" type="ColorRect" parent="CreatorScreen/ColorRect2" unique_id=305348400]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 55.0
+offset_right = 815.0
+offset_bottom = 109.0
+color = Color(1, 1, 1, 0)
+
+[node name="按钮框" type="TextureRect" parent="CreatorScreen/ColorRect2/decoration" unique_id=1546196447]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 120.0
+offset_right = 502.0
+offset_bottom = 195.0
+texture = ExtResource("6_jkrvl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="rightButton" type="TextureButton" parent="CreatorScreen/ColorRect2/decoration" unique_id=1506707626]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 146.0
+offset_right = 482.0
+offset_bottom = 178.0
+texture_normal = ExtResource("8_cp7p1")
+texture_pressed = SubResource("CompressedTexture2D_ty3kb")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="leftButton" type="TextureButton" parent="CreatorScreen/ColorRect2/decoration" unique_id=2108413203]
+layout_mode = 0
+offset_left = 311.0
+offset_top = 146.0
+offset_right = 343.0
+offset_bottom = 178.0
+texture_normal = ExtResource("9_p5v6u")
+texture_pressed = SubResource("CompressedTexture2D_jkrvl")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="CreatorScreen/ColorRect2/decoration" unique_id=1090498034]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 150.0
+offset_right = 429.0
+offset_bottom = 177.0
+theme_override_colors/font_color = Color(0.44705883, 0.44313726, 0.44313726, 1)
+theme_override_colors/font_shadow_color = Color(0.7451274, 0.52549446, 0.21614751, 0)
+theme_override_fonts/font = ExtResource("7_kbl6l")
+theme_override_font_sizes/font_size = 20
+text = "饰品"
+horizontal_alignment = 1
+
+[node name="top" type="ColorRect" parent="CreatorScreen/ColorRect2" unique_id=2063160661]
+layout_mode = 0
+offset_left = 144.0
+offset_top = 280.0
+offset_right = 672.0
+offset_bottom = 346.0
+color = Color(1, 1, 1, 0.007843138)
+
+[node name="按钮框" type="TextureRect" parent="CreatorScreen/ColorRect2/top" unique_id=1664432086]
+layout_mode = 0
+offset_left = 337.0
+offset_top = -28.0
+offset_right = 553.0
+offset_bottom = 47.0
+texture = ExtResource("6_jkrvl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="rightButton" type="TextureButton" parent="CreatorScreen/ColorRect2/top" unique_id=307396240]
+layout_mode = 0
+offset_left = 480.0
+offset_top = -16.0
+offset_right = 552.0
+offset_bottom = 44.0
+texture_normal = ExtResource("8_cp7p1")
+texture_pressed = SubResource("CompressedTexture2D_kbl6l")
+
+[node name="leftButton" type="TextureButton" parent="CreatorScreen/ColorRect2/top" unique_id=1953577340]
+layout_mode = 0
+offset_left = 341.0
+offset_top = -16.0
+offset_right = 413.0
+offset_bottom = 44.0
+texture_normal = ExtResource("9_p5v6u")
+texture_pressed = SubResource("CompressedTexture2D_cp7p1")
+ignore_texture_size = true
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="CreatorScreen/ColorRect2/top" unique_id=1530203586]
+layout_mode = 0
+offset_left = 409.0
+offset_top = 3.0
+offset_right = 479.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.44705883, 0.44313726, 0.44313726, 1)
+theme_override_colors/font_shadow_color = Color(0.7451274, 0.52549446, 0.21614751, 0)
+theme_override_fonts/font = ExtResource("7_kbl6l")
+theme_override_font_sizes/font_size = 20
+text = "衣服"
+horizontal_alignment = 1
+
+[node name="short" type="ColorRect" parent="CreatorScreen/ColorRect2" unique_id=760096208]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 396.0
+offset_right = 726.0
+offset_bottom = 449.0
+color = Color(1, 1, 1, 0)
+
+[node name="按钮框" type="TextureRect" parent="CreatorScreen/ColorRect2/short" unique_id=1303372190]
+layout_mode = 0
+offset_left = 266.0
+offset_top = -65.0
+offset_right = 482.0
+offset_bottom = 10.0
+texture = ExtResource("6_jkrvl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="rightButton" type="TextureButton" parent="CreatorScreen/ColorRect2/short" unique_id=1353628407]
+layout_mode = 0
+offset_left = 410.0
+offset_top = -53.0
+offset_right = 482.0
+offset_bottom = 7.0
+texture_normal = ExtResource("8_cp7p1")
+texture_pressed = SubResource("CompressedTexture2D_p5v6u")
+
+[node name="leftButton" type="TextureButton" parent="CreatorScreen/ColorRect2/short" unique_id=1478068355]
+layout_mode = 0
+offset_left = 271.0
+offset_top = -53.0
+offset_right = 343.0
+offset_bottom = 7.0
+texture_normal = ExtResource("9_p5v6u")
+texture_pressed = SubResource("CompressedTexture2D_221pa")
+
+[node name="Label" type="Label" parent="CreatorScreen/ColorRect2/short" unique_id=1007005594]
+layout_mode = 0
+offset_left = 339.0
+offset_top = -33.0
+offset_right = 409.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(0.44705883, 0.44313726, 0.44313726, 1)
+theme_override_colors/font_shadow_color = Color(0.7451274, 0.52549446, 0.21614751, 0)
+theme_override_fonts/font = ExtResource("7_kbl6l")
+theme_override_font_sizes/font_size = 20
+text = "裤子
+"
+horizontal_alignment = 1
+
+[node name="confirm" type="ColorRect" parent="CreatorScreen/ColorRect2" unique_id=998601602]
+layout_mode = 0
+offset_left = 333.0
+offset_top = 516.0
+offset_right = 611.0
+offset_bottom = 597.0
+color = Color(1, 1, 1, 0)
+
+[node name="TextureButton" type="TextureButton" parent="CreatorScreen/ColorRect2/confirm" unique_id=106030098]
+layout_mode = 0
+offset_left = 410.0
+offset_top = -127.0
+offset_right = 554.0
+offset_bottom = -65.0
+texture_normal = ExtResource("10_ajewh")
+
+[node name="skeleton" type="Node2D" parent="CreatorScreen" unique_id=1692100781]
+position = Vector2(605, 347)
+scale = Vector2(0.35, 0.35)
+
+[node name="face" type="Node2D" parent="CreatorScreen/skeleton" unique_id=220124563]
+script = ExtResource("3_3t581")
+
+[node name="Sprite2D" type="Sprite2D" parent="CreatorScreen/skeleton/face" unique_id=1682933460]
+position = Vector2(-425, 0)
+texture = ExtResource("4_wgfpq")
+
+[node name="body" type="Node2D" parent="CreatorScreen/skeleton" unique_id=1297341218]
+scale = Vector2(0.99999994, 0.99999994)
+script = ExtResource("5_ajewh")
+
+[node name="Sprite2D" type="Sprite2D" parent="CreatorScreen/skeleton/body" unique_id=487642025]
+position = Vector2(-425, -8)
+texture = ExtResource("6_ty3kb")
+
+[node name="short" type="Node2D" parent="CreatorScreen/skeleton" unique_id=56484819]
+script = ExtResource("7_jkrvl")
+
+[node name="Sprite2D" type="Sprite2D" parent="CreatorScreen/skeleton/short" unique_id=587481550]
+position = Vector2(-425, 0)
+texture = ExtResource("8_kbl6l")
+
+[node name="top" type="Node2D" parent="CreatorScreen/skeleton" unique_id=1242916314]
+position = Vector2(2.8571427, 11.428571)
+script = ExtResource("9_cp7p1")
+
+[node name="Sprite2D" type="Sprite2D" parent="CreatorScreen/skeleton/top" unique_id=2124951118]
+position = Vector2(-425, -14)
+texture = ExtResource("10_p5v6u")
+
+[node name="hair" type="Node2D" parent="CreatorScreen/skeleton" unique_id=1047184443]
+position = Vector2(2.8571777, 2.8571167)
+script = ExtResource("11_221pa")
+
+[node name="Sprite2D" type="Sprite2D" parent="CreatorScreen/skeleton/hair" unique_id=1431887613]
+position = Vector2(-425, -12)
+texture = ExtResource("12_dwklo")
+
+[node name="decoration" type="Node2D" parent="CreatorScreen/skeleton" unique_id=1056081523]
+script = ExtResource("13_l1bj3")
+
+[node name="Sprite2D" type="Sprite2D" parent="CreatorScreen/skeleton/decoration" unique_id=1072944895]
+position = Vector2(-425, -8)
+texture = ExtResource("14_30wse")
+
+[connection signal="timeout" from="CreatorScreen/ColorRect2/UI/DotTimer" to="." method="_on_dot_timer_timeout"]
+[connection signal="pressed" from="CreatorScreen/ColorRect2/hair/rightButton" to="CreatorScreen/skeleton/hair" method="_on_texture_button_pressed"]
+[connection signal="pressed" from="CreatorScreen/ColorRect2/hair/leftButoon" to="CreatorScreen/skeleton/hair" method="_on_left_butoon_pressed"]
+[connection signal="pressed" from="CreatorScreen/ColorRect2/decoration/rightButton" to="CreatorScreen/skeleton/decoration" method="_on_right_button_pressed"]
+[connection signal="pressed" from="CreatorScreen/ColorRect2/decoration/leftButton" to="CreatorScreen/skeleton/decoration" method="_on_left_button_pressed"]
+[connection signal="pressed" from="CreatorScreen/ColorRect2/top/rightButton" to="CreatorScreen/skeleton/top" method="_on_right_button_pressed"]
+[connection signal="pressed" from="CreatorScreen/ColorRect2/top/leftButton" to="CreatorScreen/skeleton/top" method="_on_left_button_pressed"]
+[connection signal="pressed" from="CreatorScreen/ColorRect2/short/rightButton" to="CreatorScreen/skeleton/short" method="_on_right_button_pressed"]
+[connection signal="pressed" from="CreatorScreen/ColorRect2/short/leftButton" to="CreatorScreen/skeleton/short" method="_on_left_button_pressed"]
+[connection signal="pressed" from="CreatorScreen/ColorRect2/confirm/TextureButton" to="." method="_on_texture_button_pressed"]

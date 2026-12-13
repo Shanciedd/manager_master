@@ -1,0 +1,526 @@
+[gd_scene format=3 uid="uid://3ehke66yglvh"]
+
+[ext_resource type="Script" uid="uid://cqan63v4ik4fr" path="res://scripts/onbroading/offer.gd" id="1_dcgul"]
+[ext_resource type="Texture2D" uid="uid://b8cqlgn8svkkm" path="res://Asset/UI/开始-背景.png" id="3_jvty8"]
+[ext_resource type="Texture2D" uid="uid://b1kyon2x0h52r" path="res://Asset/UI/开始-中景.svg" id="3_midground"]
+[ext_resource type="Texture2D" uid="uid://ck1qqftd873vg" path="res://Asset/UI/换装/按钮框.png" id="4_5ps5x"]
+[ext_resource type="Texture2D" uid="uid://bcacc0rx236gq" path="res://Asset/UI/开始-前景.svg" id="4_foreground"]
+[ext_resource type="Texture2D" uid="uid://cw37g5657bucw" path="res://Asset/UI/offer/offer背景.png" id="7_8o3ma"]
+[ext_resource type="AudioStream" uid="uid://bg5mtjtyyj45i" path="res://Asset/audio/typing.mp3" id="7_dcgul"]
+[ext_resource type="Shader" uid="uid://b6nd812adu2hm" path="res://Asset/shaders/ui/offer_reveal.gdshader" id="8_mggpx"]
+[ext_resource type="Texture2D" uid="uid://dhspkw2t8onq" path="res://Asset/UI/offer/offer stamp.png" id="10_t7igq"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="11_76aw2"]
+[ext_resource type="AudioStream" uid="uid://crclhe6hut21d" path="res://Asset/audio/offer/thick-stamp.wav" id="12_5ps5x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qqbg4"]
+bg_color = Color(0.004019165, 0.004019165, 0.004019165, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pomgy"]
+bg_color = Color(0.6, 0.6, 0.6, 0.043137256)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q2ang"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+shadow_color = Color(0, 0, 0, 0.21960784)
+shadow_size = 12
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_offer_text"]
+shader = ExtResource("8_mggpx")
+shader_parameter/reveal = 1.0
+shader_parameter/feather = 0.055
+shader_parameter/reveal_start_y = 0.108
+shader_parameter/reveal_end_y = 0.892
+
+[node name="offer" type="Control" unique_id=641180490]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_dcgul")
+
+[node name="typing" type="AudioStreamPlayer" parent="." unique_id=89788515]
+stream = ExtResource("7_dcgul")
+
+[node name="Background" type="TextureRect" parent="." unique_id=359303062]
+layout_mode = 0
+offset_left = -11.0
+offset_top = -16.0
+offset_right = 1200.0
+offset_bottom = 682.0
+texture = ExtResource("3_jvty8")
+
+[node name="Midground1" type="TextureRect" parent="." unique_id=396413225]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("3_midground")
+
+[node name="Midground2" type="TextureRect" parent="." unique_id=134013041]
+layout_mode = 0
+offset_left = 1152.0
+offset_right = 2304.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("3_midground")
+
+[node name="Foreground1" type="TextureRect" parent="." unique_id=329482172]
+layout_mode = 0
+offset_right = 1255.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("4_foreground")
+
+[node name="Foreground2" type="TextureRect" parent="." unique_id=203521267]
+layout_mode = 0
+offset_left = 1255.0
+offset_right = 2510.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("4_foreground")
+
+[node name="offer_panel" type="Panel" parent="." unique_id=1857578113]
+visible = false
+layout_mode = 0
+offset_left = -21.0
+offset_top = -17.0
+offset_right = 1205.0
+offset_bottom = 685.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qqbg4")
+
+[node name="Date" type="Panel" parent="." unique_id=2002129980]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 73.0
+offset_top = 8.0
+offset_right = 73.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pomgy")
+
+[node name="星期" type="TextureRect" parent="Date" unique_id=889466338]
+layout_mode = 0
+offset_left = 226.0
+offset_top = 183.0
+offset_right = 437.0
+offset_bottom = 258.0
+texture = ExtResource("4_5ps5x")
+expand_mode = 1
+
+[node name="星期" type="Label" parent="Date/星期" unique_id=1051437598]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 11.0
+offset_right = 125.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.44705883, 0.44313726, 0.44313726, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 21
+text = "星期"
+
+[node name="spec" type="Label" parent="Date/星期" unique_id=1753632803]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 23.0
+offset_right = 182.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.44705883, 0.44313726, 0.44313726, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 42
+text = "Mon"
+horizontal_alignment = 1
+
+[node name="月份" type="TextureRect" parent="Date" unique_id=545012555]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 183.0
+offset_right = 589.0
+offset_bottom = 258.0
+texture = ExtResource("4_5ps5x")
+expand_mode = 1
+
+[node name="月份" type="Label" parent="Date/月份" unique_id=635056041]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 11.0
+offset_right = 92.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.44705883, 0.44313726, 0.44313726, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 21
+text = "月份"
+
+[node name="spec" type="Label" parent="Date/月份" unique_id=494159089]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 24.0
+offset_right = 90.0
+offset_bottom = 81.0
+theme_override_colors/font_color = Color(0.44705883, 0.44313726, 0.44313726, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 42
+text = "12"
+horizontal_alignment = 1
+
+[node name="日期" type="TextureRect" parent="Date" unique_id=129900508]
+layout_mode = 0
+offset_left = 603.0
+offset_top = 183.0
+offset_right = 743.0
+offset_bottom = 258.0
+texture = ExtResource("4_5ps5x")
+expand_mode = 1
+
+[node name="日期" type="Label" parent="Date/日期" unique_id=579091241]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 10.0
+offset_right = 90.0
+offset_bottom = 38.0
+theme_override_colors/font_color = Color(0.44705883, 0.44313726, 0.44313726, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 21
+text = "日期"
+
+[node name="spec" type="Label" parent="Date/日期" unique_id=166439759]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 23.0
+offset_right = 91.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.44705883, 0.44313726, 0.44313726, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 42
+text = "21"
+horizontal_alignment = 1
+
+[node name="Dimmer" type="ColorRect" parent="." unique_id=12217255]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08627451, 0.07450981, 0.05490196, 0.32156864)
+
+[node name="OfferStage" type="Control" parent="." unique_id=465500332]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PaperRig" type="Control" parent="OfferStage" unique_id=1616629294]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Shadow" type="Panel" parent="OfferStage/PaperRig" unique_id=1645818633]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(6, 8)
+pivot_offset_ratio = Vector2(6, 8)
+theme_override_styles/panel = SubResource("StyleBoxFlat_q2ang")
+
+[node name="Paper" type="TextureRect" parent="OfferStage/PaperRig" unique_id=434459386]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_8o3ma")
+expand_mode = 1
+
+[node name="NativeText" type="Control" parent="OfferStage/PaperRig" unique_id=150788799]
+texture_filter = 1
+material = SubResource("ShaderMaterial_offer_text")
+anchors_preset = 0
+offset_left = 353.0
+offset_top = 70.0
+offset_right = 798.0
+offset_bottom = 578.0
+mouse_filter = 2
+
+[node name="HelloText" type="Label" parent="OfferStage/PaperRig/NativeText" unique_id=1946578487]
+use_parent_material = true
+layout_mode = 0
+offset_top = 62.0
+offset_right = 445.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 11
+text = "您好！"
+
+[node name="CompanyIntro" type="Label" parent="OfferStage/PaperRig/NativeText" unique_id=2017346556]
+use_parent_material = true
+layout_mode = 0
+offset_top = 91.0
+offset_right = 445.0
+offset_bottom = 106.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 11
+text = "感谢您参与Mimeow Entertainment传媒有限公司艺人经纪助理的面试。"
+
+[node name="OfferDetails" type="Label" parent="OfferStage/PaperRig/NativeText" unique_id=36393363]
+use_parent_material = true
+layout_mode = 0
+offset_top = 119.0
+offset_right = 445.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 11
+text = "经过综合评估，我们很高兴地通知您，您已通过本次招聘流程，正式获得星启娱乐传
+媒有限公司【艺人经纪助理】岗位录用资格。诚挚欢迎您加入我们，与公司共同见证
+更多舞台与梦想的诞生。"
+
+[node name="InfoHeading" type="Label" parent="OfferStage/PaperRig/NativeText" unique_id=662516549]
+use_parent_material = true
+layout_mode = 0
+offset_top = 178.0
+offset_right = 445.0
+offset_bottom = 195.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 11
+text = "以下为本次录用的相关信息："
+
+[node name="InfoList" type="Label" parent="OfferStage/PaperRig/NativeText" unique_id=332936463]
+use_parent_material = true
+layout_mode = 0
+offset_top = 212.0
+offset_right = 445.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_constants/line_spacing = 2
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 11
+text = "职位名称： 艺人随行经纪
+所属部门： 艺人经纪中心
+直属汇报对象： 经纪人 姜恩彩
+入职日期：   年  月  日（周一）09:30
+工作地点： Mimeow Entertainment"
+
+[node name="OnboardingText" type="Label" parent="OfferStage/PaperRig/NativeText" unique_id=1263766245]
+use_parent_material = true
+layout_mode = 0
+offset_top = 309.0
+offset_right = 445.0
+offset_bottom = 339.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_constants/line_spacing = -1
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 11
+text = "请您于入职当天携带本人有效身份证件、学历证明及其他相关材料，前往人力资源部
+办理入职手续。完成手续后，公司将安排岗位介绍、办公系统开通及后续工作对接。"
+
+[node name="ConfirmationText" type="Label" parent="OfferStage/PaperRig/NativeText" unique_id=756555274]
+use_parent_material = true
+layout_mode = 0
+offset_top = 352.0
+offset_right = 445.0
+offset_bottom = 383.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_constants/line_spacing = 0
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 11
+text = "若您确认接受本次录用，请于收到本邮件后三个工作日内点击邮件下方“确认入职”按
+钮，或回复本邮件进行确认。如因个人原因无法按时报到，也请提前与我们联系。"
+
+[node name="WelcomeText" type="Label" parent="OfferStage/PaperRig/NativeText" unique_id=595776951]
+use_parent_material = true
+layout_mode = 0
+offset_top = 395.0
+offset_right = 445.0
+offset_bottom = 412.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 11
+text = "再次欢迎您的加入。期待未来与您并肩工作。"
+
+[node name="ClosingText" type="Label" parent="OfferStage/PaperRig/NativeText" unique_id=512325190]
+use_parent_material = true
+layout_mode = 0
+offset_top = 424.0
+offset_right = 445.0
+offset_bottom = 441.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 11
+text = "祝好！"
+
+[node name="FooterText" type="Label" parent="OfferStage/PaperRig/NativeText" unique_id=4500470]
+use_parent_material = true
+layout_mode = 0
+offset_top = 481.0
+offset_right = 445.0
+offset_bottom = 508.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_constants/line_spacing = -3
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 11
+text = "Mimeow Entertainment
+人力资源部 Human Resources Department"
+
+[node name="Stamp" type="TextureRect" parent="OfferStage/PaperRig" unique_id=396192627]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("10_t7igq")
+
+[node name="NameLabel" type="Label" parent="OfferStage/PaperRig" unique_id=1321350576]
+layout_mode = 0
+offset_left = 353.0
+offset_top = 68.0
+offset_right = 798.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 16
+vertical_alignment = 1
+
+[node name="ContinueHint" type="Label" parent="OfferStage" unique_id=837531585]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -302.0
+offset_top = -78.0
+offset_right = -58.0
+offset_bottom = -51.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.3647059, 0.3529412, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 15
+text = "点击 / space 继续▸"
+horizontal_alignment = 1
+
+[node name="ReportDayStage" type="Control" parent="." unique_id=1926626443]
+visible = false
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Veil" type="ColorRect" parent="ReportDayStage" unique_id=357739019]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.94509804, 0.9647059, 0.9764706, 0.95686275)
+
+[node name="FirstLine" type="Label" parent="ReportDayStage" unique_id=2030490474]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -70.0
+offset_right = 420.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 28
+text = "今天就要正式报到了。"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Accent" type="ColorRect" parent="ReportDayStage" unique_id=69148228]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -7.0
+offset_right = 36.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.9843137, 0.43137255, 0.7764706, 0.72)
+
+[node name="SecondLine" type="Label" parent="ReportDayStage" unique_id=1508177540]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = 18.0
+offset_right = 420.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9843137, 0.43137255, 0.7764706, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 26
+text = "第一印象……应该很重要吧？"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueHint" type="Label" parent="ReportDayStage" unique_id=1886059056]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -302.0
+offset_top = -78.0
+offset_right = -58.0
+offset_bottom = -51.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.3647059, 0.3529412, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("11_76aw2")
+theme_override_font_sizes/font_size = 15
+text = "点击 / space 继续▸"
+horizontal_alignment = 1
+
+[node name="Audio" type="Node" parent="." unique_id=1517391413]
+
+[node name="Stamp" type="AudioStreamPlayer" parent="Audio" unique_id=1544921167]
+stream = ExtResource("12_5ps5x")
+
+[node name="NameType" type="AudioStreamPlayer" parent="Audio" unique_id=1525133329]
+stream = ExtResource("7_dcgul")

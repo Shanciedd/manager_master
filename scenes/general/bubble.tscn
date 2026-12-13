@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://vboc78furxjk"]
+
+[ext_resource type="Script" uid="uid://u1ku17pqv6wm" path="res://scenes/general/bubble.gd" id="1_4ygxr"]
+[ext_resource type="Texture2D" uid="uid://o5q4gfw7jyv1" path="res://Asset/general/bubble2.png" id="2_rt86w"]
+
+[node name="Bubble" type="Node2D" unique_id=1414749378]
+script = ExtResource("1_4ygxr")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=854836172]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_rt86w")
+
+[node name="Label" type="Label" parent="." unique_id=132376741]
+custom_minimum_size = Vector2(200, 0)
+offset_right = 200.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0.055298455, 0.059698336, 0.09519356, 1)
+theme_override_constants/line_spacing = -5
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskData" format=3 uid="uid://bf8p3a28ggc2g"]
+
+[ext_resource type="Script" uid="uid://dro8co4i2rqvw" path="res://scripts/data/task_data.gd" id="1_u3v0d"]
+
+[resource]
+script = ExtResource("1_u3v0d")
+task_id = "get_coffee"
+require_item_id = "coffee"
+task_name = "接咖啡"
+description = "每完成接咖啡任务，可以增加npc好感，以获取更多信息"
+reward_gold = 3
+initial_cooldown = 10.0
+cooldown = 10.0
+is_assign = true
+metadata/_custom_type_script = "uid://dro8co4i2rqvw"

@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://cmhcthdxi4sl1"]
+
+[ext_resource type="Script" uid="uid://my6itn8lrpui" path="res://scripts/check_in.gd" id="1_sl5us"]
+[ext_resource type="Texture2D" uid="uid://b8cqlgn8svkkm" path="res://Asset/UI/开始-背景.png" id="2_fxxgb"]
+[ext_resource type="Texture2D" uid="uid://w7roismjr18" path="res://Asset/UI/airship.png" id="3_mjksr"]
+[ext_resource type="Texture2D" uid="uid://b1kyon2x0h52r" path="res://Asset/UI/开始-中景.svg" id="3_sw14x"]
+[ext_resource type="Texture2D" uid="uid://dt2vdpjaip8n" path="res://Asset/UI/超级经纪人标题.png" id="3_tewvy"]
+[ext_resource type="Texture2D" uid="uid://bcacc0rx236gq" path="res://Asset/UI/开始-前景.svg" id="4_mjksr"]
+[ext_resource type="AudioStream" uid="uid://dekbdcux2332d" path="res://Asset/audio/game_start.mp3" id="4_sl5us"]
+[ext_resource type="Texture2D" uid="uid://beb7ong2172j" path="res://Asset/UI/开始-按键框.png" id="5_glwnu"]
+[ext_resource type="AudioStream" uid="uid://c3hry0dbkf3ir" path="res://Asset/audio/game_over.mp3" id="6_il6e8"]
+[ext_resource type="Texture2D" uid="uid://bymu4so30mhul" path="res://Asset/UI/开始-继续键.png" id="7_hu7m7"]
+[ext_resource type="Texture2D" uid="uid://hea6v2lgwdtx" path="res://Asset/UI/开始-开始键.png" id="8_hr7yw"]
+[ext_resource type="Texture2D" uid="uid://bcyyh7ilte0o8" path="res://Asset/UI/开始-退出键.png" id="10_g3538"]
+[ext_resource type="AudioStream" uid="uid://bns1qmble352j" path="res://Asset/audio/ui_button.mp3" id="11_ui"]
+[ext_resource type="Texture2D" uid="uid://cv4ylnw4mjibc" path="res://Asset/UI/开始-开始键按下.png" id="14_hu7m7"]
+[ext_resource type="Texture2D" uid="uid://c1go33u75pvgv" path="res://Asset/UI/开始-开始建悬浮.png" id="15_hr7yw"]
+[ext_resource type="Texture2D" uid="uid://diosbrq5em8ts" path="res://Asset/UI/开始-继续键按下.png" id="15_wf2sw"]
+[ext_resource type="Texture2D" uid="uid://mjdjf8ebxive" path="res://Asset/UI/开始-继续键悬浮.png" id="16_xggh1"]
+[ext_resource type="Texture2D" uid="uid://3k5ccs5lak3h" path="res://Asset/UI/开始-退出键按下.png" id="18_2i7nh"]
+[ext_resource type="Texture2D" uid="uid://q8sk4dmux406" path="res://Asset/UI/开始-退出键悬浮.png" id="19_gvgpn"]
+
+[node name="CheckIn" type="Control" unique_id=671555420]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sl5us")
+
+[node name="背景" type="TextureRect" parent="." unique_id=121218623]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_fxxgb")
+
+[node name="飞艇" type="TextureRect" parent="." unique_id=2042018275]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_mjksr")
+expand_mode = 1
+
+[node name="中景" type="TextureRect" parent="." unique_id=2042291771]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -324.0
+offset_right = 1152.0
+offset_bottom = 324.0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_sw14x")
+
+[node name="中景2" type="TextureRect" parent="." unique_id=646568982]
+layout_mode = 1
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("3_sw14x")
+
+[node name="前景" type="TextureRect" parent="." unique_id=1407846050]
+layout_mode = 1
+offset_right = 1255.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("4_mjksr")
+
+[node name="前景2" type="TextureRect" parent="." unique_id=897083771]
+layout_mode = 1
+offset_right = 1255.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("4_mjksr")
+
+[node name="标题光晕" type="TextureRect" parent="." unique_id=848103727]
+modulate = Color(1, 0.68, 0.92, 0.22)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -168.0
+offset_right = 2770.6665
+offset_bottom = 1430.6665
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+mouse_filter = 2
+texture = ExtResource("3_tewvy")
+expand_mode = 2
+
+[node name="标题" type="TextureRect" parent="." unique_id=1186664824]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -168.0
+offset_right = 2770.6665
+offset_bottom = 1430.6665
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+mouse_filter = 2
+texture = ExtResource("3_tewvy")
+expand_mode = 2
+
+[node name="按钮" type="Control" parent="." unique_id=1850617692]
+anchors_preset = 0
+offset_left = 6.0
+offset_top = 31.0
+offset_right = 46.0
+offset_bottom = 71.0
+
+[node name="按键框" type="TextureRect" parent="按钮" unique_id=32706441]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1112.0
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_glwnu")
+
+[node name="按键框光晕" type="TextureRect" parent="按钮" unique_id=1491701271]
+modulate = Color(1, 0.66, 0.88, 0.18)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1112.0
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(556, 383)
+mouse_filter = 2
+texture = ExtResource("5_glwnu")
+
+[node name="start2" type="TextureButton" parent="按钮" unique_id=1876295202]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 310.0
+offset_right = 660.0
+offset_bottom = 367.0
+texture_normal = ExtResource("8_hr7yw")
+texture_pressed = ExtResource("14_hu7m7")
+texture_hover = ExtResource("15_hr7yw")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="按钮/start2" unique_id=382778323]
+visible = false
+stream = ExtResource("6_il6e8")
+
+[node name="continue2" type="TextureButton" parent="按钮" unique_id=477132989]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 380.0
+offset_right = 660.0
+offset_bottom = 437.0
+texture_normal = ExtResource("7_hu7m7")
+texture_pressed = ExtResource("15_wf2sw")
+texture_hover = ExtResource("16_xggh1")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="按钮/continue2" unique_id=1243426172]
+visible = false
+position = Vector2(-499, -382)
+stream = ExtResource("4_sl5us")
+
+[node name="quit2" type="TextureButton" parent="按钮" unique_id=673544158]
+layout_mode = 0
+offset_left = 498.0
+offset_top = 450.0
+offset_right = 660.0
+offset_bottom = 507.0
+texture_normal = ExtResource("10_g3538")
+texture_pressed = ExtResource("18_2i7nh")
+texture_hover = ExtResource("19_gvgpn")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="按钮/quit2" unique_id=1598538511]
+visible = false
+stream = ExtResource("6_il6e8")
+
+[node name="UISound" type="AudioStreamPlayer" parent="." unique_id=1778041281]
+stream = ExtResource("11_ui")
+volume_db = -8.0
+max_polyphony = 3
+
+[node name="IntroVeil" type="ColorRect" parent="." unique_id=616368835]
+visible = false
+z_index = 50
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.83, 0.95, 1, 1)
+
+[node name="QuitFade" type="ColorRect" parent="." unique_id=443790731]
+visible = false
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="按钮/start2" to="." method="_on_start_2_pressed"]
+[connection signal="pressed" from="按钮/continue2" to="." method="_on_continue_2_pressed"]
+[connection signal="pressed" from="按钮/quit2" to="." method="_on_quit_2_pressed"]

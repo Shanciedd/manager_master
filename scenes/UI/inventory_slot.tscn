@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cyu73it7fgcu1"]
+
+[ext_resource type="Script" uid="uid://c2x45bjf7njj2" path="res://scenes/UI/inventory_slot.gd" id="1_70t6b"]
+[ext_resource type="Texture2D" uid="uid://j5xsa3tn00xi" path="res://Asset/officeScene/icon_slot.png" id="2_et8er"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_et8er"]
+
+[node name="InventorySlot" type="PanelContainer" unique_id=1778397445]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_et8er")
+script = ExtResource("1_70t6b")
+
+[node name="High" type="ColorRect" parent="." unique_id=545140621]
+layout_mode = 2
+color = Color(0.95686275, 0.8862745, 0.91764706, 1)
+
+[node name="Image" type="TextureRect" parent="." unique_id=1070337486]
+layout_mode = 2
+
+[node name="Number" type="Label" parent="." unique_id=923704456]
+layout_mode = 2
+
+[node name="SlotBack" type="TextureRect" parent="." unique_id=1315459714]
+layout_mode = 2
+texture = ExtResource("2_et8er")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

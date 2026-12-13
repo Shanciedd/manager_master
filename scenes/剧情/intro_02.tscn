@@ -1,0 +1,475 @@
+[gd_scene format=3 uid="uid://5ybmrkmocng7"]
+
+[ext_resource type="Script" uid="uid://bxunar3hcqx7f" path="res://scripts/onbroading/intro_02.gd" id="1_xkxfj"]
+[ext_resource type="Texture2D" uid="uid://bofpdhxomsjr7" path="res://Asset/background/intro_02/走廊.png" id="2_024hu"]
+[ext_resource type="Texture2D" uid="uid://bpgt3wa2ohrbu" path="res://Asset/background/intro_02/休息室.png" id="3_nhabw"]
+[ext_resource type="Texture2D" uid="uid://drixhtt3ueaf6" path="res://Asset/UI/对话框-系统.png" id="4_alq6a"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="5_t7xqt"]
+[ext_resource type="Texture2D" uid="uid://dqow1r82holgm" path="res://Asset/UI/对话框2.png" id="6_rll2k"]
+[ext_resource type="Texture2D" uid="uid://de2x11nniidvr" path="res://Asset/character/老经纪人半身绘1.png" id="7_ac6ij"]
+[ext_resource type="Texture2D" uid="uid://ciscvyu7nsoin" path="res://Asset/character/speaker state/A-s.png" id="8_6hwoh"]
+[ext_resource type="Texture2D" uid="uid://t5kyq0x8inu3" path="res://Asset/character/speaker state/B-s.png" id="9_cbeo5"]
+[ext_resource type="Texture2D" uid="uid://do4bjqb3eh53i" path="res://Asset/character/speaker state/C-s.png" id="10_he24l"]
+[ext_resource type="Texture2D" uid="uid://b1o3efe7162b1" path="res://Asset/character/speaker state/D-s.png" id="11_hmdog"]
+[ext_resource type="Texture2D" uid="uid://c6ej3cg1vwdox" path="res://Asset/character/speaker state/E-s.png" id="12_h3tfe"]
+[ext_resource type="Texture2D" uid="uid://b8xffxydrpqyu" path="res://Asset/character/D.png" id="13_5117b"]
+[ext_resource type="Texture2D" uid="uid://danqvdrjrnoxi" path="res://Asset/character/A.png" id="14_i0o72"]
+[ext_resource type="Texture2D" uid="uid://b2usr4rpwxp61" path="res://Asset/character/B.png" id="15_k7wuv"]
+[ext_resource type="Texture2D" uid="uid://bemem4voivevg" path="res://Asset/character/C.png" id="16_tyu3f"]
+[ext_resource type="Texture2D" uid="uid://cv8j8pq0hy2pt" path="res://Asset/character/E.png" id="17_s3wt6"]
+
+[node name="Intro02V2" type="Control" unique_id=1768520684]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 1.0
+offset_right = 1.0
+script = ExtResource("1_xkxfj")
+
+[node name="World" type="Control" parent="." unique_id=133511388]
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="BackgroundRoot" type="Control" parent="World" unique_id=401930435]
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="CorridorBackground" type="TextureRect" parent="World/BackgroundRoot" unique_id=662474138]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("2_024hu")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LoungeBackground" type="TextureRect" parent="World/BackgroundRoot" unique_id=104850188]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("3_nhabw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DarkOverlay" type="ColorRect" parent="World" unique_id=953825799]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="NarrationBox" type="TextureRect" parent="World" unique_id=570239389]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_alq6a")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Body" type="RichTextLabel" parent="World/NarrationBox" unique_id=152664201]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 439.0
+offset_right = 905.0
+offset_bottom = 596.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_constants/line_separation = 8
+theme_override_fonts/normal_font = ExtResource("5_t7xqt")
+theme_override_font_sizes/normal_font_size = 18
+scroll_active = false
+autowrap_mode = 3
+language = "zh"
+
+[node name="DialogueBox" type="TextureRect" parent="World" unique_id=1624215255]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_rll2k")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Speaker" type="Label" parent="World/DialogueBox" unique_id=784638869]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 386.0
+offset_right = 359.0
+offset_bottom = 424.0
+theme_override_colors/font_color = Color(0.76862746, 0.35686275, 0.5686275, 1)
+theme_override_fonts/font = ExtResource("5_t7xqt")
+theme_override_font_sizes/font_size = 24
+text = "姜恩彩"
+horizontal_alignment = 1
+
+[node name="Body" type="RichTextLabel" parent="World/DialogueBox" unique_id=2022711199]
+layout_mode = 0
+offset_left = 311.0
+offset_top = 440.0
+offset_right = 905.0
+offset_bottom = 596.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_constants/line_separation = 8
+theme_override_fonts/normal_font = ExtResource("5_t7xqt")
+theme_override_font_sizes/normal_font_size = 18
+scroll_active = false
+autowrap_mode = 3
+language = "zh"
+
+[node name="SpeakerPortraitRoot" type="Control" parent="World" unique_id=634873872]
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="姜恩彩" type="TextureRect" parent="World/SpeakerPortraitRoot" unique_id=327318851]
+texture_filter = 1
+layout_mode = 0
+offset_left = -199.0
+offset_top = -23.0
+offset_right = 507.0
+offset_bottom = 923.0
+texture = ExtResource("7_ac6ij")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="A" type="TextureRect" parent="World/SpeakerPortraitRoot" unique_id=1270567142]
+texture_filter = 1
+layout_mode = 0
+offset_left = -271.0
+offset_top = -64.0
+offset_right = 643.0
+offset_bottom = 1004.0
+texture = ExtResource("8_6hwoh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="B" type="TextureRect" parent="World/SpeakerPortraitRoot" unique_id=171211645]
+texture_filter = 1
+layout_mode = 0
+offset_left = -268.0
+offset_top = -89.0
+offset_right = 626.0
+offset_bottom = 1034.0
+texture = ExtResource("9_cbeo5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="C" type="TextureRect" parent="World/SpeakerPortraitRoot" unique_id=115807399]
+texture_filter = 1
+layout_mode = 0
+offset_left = -256.0
+offset_top = -29.0
+offset_right = 617.0
+offset_bottom = 985.0
+texture = ExtResource("10_he24l")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="D" type="TextureRect" parent="World/SpeakerPortraitRoot" unique_id=1256461066]
+texture_filter = 1
+layout_mode = 0
+offset_left = -292.0
+offset_top = -63.0
+offset_right = 641.0
+offset_bottom = 986.0
+texture = ExtResource("11_hmdog")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="E" type="TextureRect" parent="World/SpeakerPortraitRoot" unique_id=1798972893]
+texture_filter = 1
+layout_mode = 0
+offset_left = -279.0
+offset_top = -51.0
+offset_right = 628.0
+offset_bottom = 999.0
+texture = ExtResource("12_h3tfe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RevealStage" type="ColorRect" parent="World" unique_id=537546569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StageBackground" type="ColorRect" parent="World/RevealStage" unique_id=1220541348]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02745098, 0.03137255, 0.047058824, 1)
+
+[node name="FrameRow" type="HBoxContainer" parent="World/RevealStage" unique_id=209292790]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 1128.0
+offset_bottom = 418.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="D" type="Panel" parent="World/RevealStage/FrameRow" unique_id=1246100578]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Portrait" type="TextureRect" parent="World/RevealStage/FrameRow/D" unique_id=2105141912]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_right = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("13_5117b")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="World/RevealStage/FrameRow/D" unique_id=480549909]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Flash" type="ColorRect" parent="World/RevealStage/FrameRow/D" unique_id=864713021]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Border" type="Panel" parent="World/RevealStage/FrameRow/D" unique_id=1767331211]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="A" type="Panel" parent="World/RevealStage/FrameRow" unique_id=777912671]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Portrait" type="TextureRect" parent="World/RevealStage/FrameRow/A" unique_id=1839873747]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("14_i0o72")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="World/RevealStage/FrameRow/A" unique_id=964680331]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="World/RevealStage/FrameRow/A" unique_id=67355761]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Border" type="Panel" parent="World/RevealStage/FrameRow/A" unique_id=978925419]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="B" type="Panel" parent="World/RevealStage/FrameRow" unique_id=170660536]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Portrait" type="TextureRect" parent="World/RevealStage/FrameRow/B" unique_id=1902435983]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("15_k7wuv")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="World/RevealStage/FrameRow/B" unique_id=637516911]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="World/RevealStage/FrameRow/B" unique_id=904081495]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Border" type="Panel" parent="World/RevealStage/FrameRow/B" unique_id=1484306921]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="C" type="Panel" parent="World/RevealStage/FrameRow" unique_id=1039354405]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Portrait" type="TextureRect" parent="World/RevealStage/FrameRow/C" unique_id=368137797]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_tyu3f")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="World/RevealStage/FrameRow/C" unique_id=1399457408]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="World/RevealStage/FrameRow/C" unique_id=1720853759]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Border" type="Panel" parent="World/RevealStage/FrameRow/C" unique_id=1446379715]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="E" type="Panel" parent="World/RevealStage/FrameRow" unique_id=885148789]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Portrait" type="TextureRect" parent="World/RevealStage/FrameRow/E" unique_id=1763064491]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_s3wt6")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="World/RevealStage/FrameRow/E" unique_id=2004482968]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Flash" type="ColorRect" parent="World/RevealStage/FrameRow/E" unique_id=1897511]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Border" type="Panel" parent="World/RevealStage/FrameRow/E" unique_id=729951394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=193519030]
+layer = 10
+visible = false
+
+[node name="Fade" type="ColorRect" parent="UI" unique_id=1203098774]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Hint" type="Label" parent="UI" unique_id=110244348]
+offset_left = 850.0
+offset_top = 613.0
+offset_right = 1094.0
+offset_bottom = 640.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.53333336)
+theme_override_font_sizes/font_size = 15
+text = "点击 / space 继续▸"
+horizontal_alignment = 2

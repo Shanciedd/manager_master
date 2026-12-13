@@ -1,0 +1,527 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/UI/farewell_interact.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/onbroading/farewell_ai.gd" id="2"]
+[ext_resource type="Texture2D" path="res://Asset/UI/对话框-输入.png" id="input"]
+[ext_resource type="Texture2D" path="res://Asset/UI/说话气泡.png" id="bubble"]
+[ext_resource type="Texture2D" path="res://Asset/UI/发送按钮.png" id="send"]
+[ext_resource type="Texture2D" path="res://Asset/UI/聊天框/chacha.png" id="end_conversation"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/ui/选择条/choice_default_art.png" id="choice_normal"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/ui/选择条/choice_hover_art.png" id="choice_hover"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/ui/选择条/choice_selected_art.png" id="choice_selected"]
+[ext_resource type="FontFile" path="res://Asset/front/1.ttf" id="font"]
+
+[ext_resource type="Texture2D" path="res://Asset/character/A像素小人.png" id="A"]
+
+[ext_resource type="Texture2D" path="res://Asset/character/B像素小人.png" id="B"]
+
+[ext_resource type="Texture2D" path="res://Asset/character/C像素小人.png" id="C"]
+
+[ext_resource type="Texture2D" path="res://Asset/character/D像素小人.png" id="D"]
+
+[ext_resource type="Texture2D" path="res://Asset/character/E像素小人.png" id="E"]
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxTexture" id="choice_style_normal"]
+content_margin_left = 92.0
+content_margin_top = 8.0
+content_margin_right = 46.0
+content_margin_bottom = 8.0
+texture = ExtResource("choice_normal")
+
+[sub_resource type="StyleBoxTexture" id="choice_style_hover"]
+content_margin_left = 92.0
+content_margin_top = 8.0
+content_margin_right = 46.0
+content_margin_bottom = 8.0
+texture = ExtResource("choice_hover")
+
+[sub_resource type="StyleBoxTexture" id="choice_style_selected"]
+content_margin_left = 92.0
+content_margin_top = 8.0
+content_margin_right = 46.0
+content_margin_bottom = 8.0
+texture = ExtResource("choice_selected")
+
+[sub_resource type="Theme" id="theme"]
+default_font = ExtResource("font")
+default_font_size = 20
+Button/colors/font_color = Color(0.18, 0.12, 0.2, 1)
+Button/colors/font_hover_color = Color(0.8, 0.27, 0.58, 1)
+Button/colors/font_pressed_color = Color(0.58, 0.17, 0.4, 1)
+Button/styles/normal = SubResource("empty")
+Button/styles/hover = SubResource("empty")
+Button/styles/pressed = SubResource("empty")
+Button/styles/disabled = SubResource("empty")
+Button/styles/focus = SubResource("empty")
+
+[sub_resource type="Shader" id="blur_shader"]
+code = "shader_type canvas_item;
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear_mipmap;
+void fragment() {
+	COLOR = vec4(textureLod(screen_texture, SCREEN_UV, 4.0).rgb, 1.0);
+}"
+
+[sub_resource type="ShaderMaterial" id="blur"]
+shader = SubResource("blur_shader")
+
+[node name="FarewellInteract" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("theme")
+script = ExtResource("1")
+
+[node name="AIService" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="IdleTimer" type="Timer" parent="."]
+wait_time = 60.0
+one_shot = true
+
+[node name="DepartureTimer" type="Timer" parent="."]
+wait_time = 600.0
+one_shot = true
+
+[node name="BackgroundBlur" type="ColorRect" parent="."]
+visible = false
+material = SubResource("blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Roster" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="A" type="Control" parent="Roster"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 246.0
+offset_right = 232.0
+offset_bottom = 436.0
+mouse_filter = 2
+
+[node name="Person" type="TextureButton" parent="Roster/A"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 172.0
+focus_mode = 0
+texture_normal = ExtResource("A")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/A"]
+layout_mode = 0
+offset_top = 178.0
+offset_right = 132.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.79, 0.35, 0.3, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "韩叙言"
+horizontal_alignment = 1
+
+[node name="Bubble" type="TextureButton" parent="Roster/A"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 76.0
+offset_top = -32.0
+offset_right = 126.0
+offset_bottom = 0.0
+focus_mode = 0
+texture_normal = ExtResource("bubble")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="B" type="Control" parent="Roster"]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 220.0
+offset_right = 422.0
+offset_bottom = 410.0
+mouse_filter = 2
+
+[node name="Person" type="TextureButton" parent="Roster/B"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 172.0
+focus_mode = 0
+texture_normal = ExtResource("B")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/B"]
+layout_mode = 0
+offset_top = 178.0
+offset_right = 132.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.46, 0.39, 0.8, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "林夏雨"
+horizontal_alignment = 1
+
+[node name="Bubble" type="TextureButton" parent="Roster/B"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 76.0
+offset_top = -32.0
+offset_right = 126.0
+offset_bottom = 0.0
+focus_mode = 0
+texture_normal = ExtResource("bubble")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="C" type="Control" parent="Roster"]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 246.0
+offset_right = 612.0
+offset_bottom = 436.0
+mouse_filter = 2
+
+[node name="Person" type="TextureButton" parent="Roster/C"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 172.0
+focus_mode = 0
+texture_normal = ExtResource("C")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/C"]
+layout_mode = 0
+offset_top = 178.0
+offset_right = 132.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.2, 0.62, 0.82, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "崔昰昀"
+horizontal_alignment = 1
+
+[node name="Bubble" type="TextureButton" parent="Roster/C"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 76.0
+offset_top = -32.0
+offset_right = 126.0
+offset_bottom = 0.0
+focus_mode = 0
+texture_normal = ExtResource("bubble")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="D" type="Control" parent="Roster"]
+layout_mode = 0
+offset_left = 670.0
+offset_top = 225.0
+offset_right = 802.0
+offset_bottom = 415.0
+mouse_filter = 2
+
+[node name="Person" type="TextureButton" parent="Roster/D"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 172.0
+focus_mode = 0
+texture_normal = ExtResource("D")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/D"]
+layout_mode = 0
+offset_top = 178.0
+offset_right = 132.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.16, 0.66, 0.53, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "达米"
+horizontal_alignment = 1
+
+[node name="Bubble" type="TextureButton" parent="Roster/D"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 76.0
+offset_top = -32.0
+offset_right = 126.0
+offset_bottom = 0.0
+focus_mode = 0
+texture_normal = ExtResource("bubble")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="E" type="Control" parent="Roster"]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 250.0
+offset_right = 992.0
+offset_bottom = 440.0
+mouse_filter = 2
+
+[node name="Person" type="TextureButton" parent="Roster/E"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 132.0
+offset_bottom = 172.0
+focus_mode = 0
+texture_normal = ExtResource("E")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Roster/E"]
+layout_mode = 0
+offset_top = 178.0
+offset_right = 132.0
+offset_bottom = 204.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.83, 0.6, 0.2, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 19
+text = "宋银雨"
+horizontal_alignment = 1
+
+[node name="Bubble" type="TextureButton" parent="Roster/E"]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 76.0
+offset_top = -32.0
+offset_right = 126.0
+offset_bottom = 0.0
+focus_mode = 0
+texture_normal = ExtResource("bubble")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Close" type="Button" parent="."]
+visible = false
+z_index = 170
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -134.0
+offset_top = 24.0
+offset_right = -78.0
+offset_bottom = 80.0
+grow_horizontal = 0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.16, 0.2, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 44
+text = "×"
+flat = true
+
+[node name="EndConversation" type="TextureButton" parent="."]
+visible = false
+texture_filter = 1
+z_index = 180
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -68.0
+offset_top = 22.0
+offset_right = -20.0
+offset_bottom = 70.0
+grow_horizontal = 0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "结束对话"
+texture_normal = ExtResource("end_conversation")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Speak" type="Button" parent="."]
+visible = false
+z_index = 170
+layout_mode = 0
+offset_left = 415.0
+offset_top = 549.0
+offset_right = 735.0
+offset_bottom = 600.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.22, 0.16, 0.2, 1)
+theme_override_constants/outline_size = 4
+text = "我，有些话想说..."
+flat = true
+
+[node name="InputPanel" type="Control" parent="."]
+z_index = 170
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="InputPanel"]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("input")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Choices" type="Control" parent="InputPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="A" type="Button" parent="InputPanel/Choices"]
+layout_mode = 0
+offset_left = 274.0
+offset_top = 460.0
+offset_right = 878.0
+offset_bottom = 538.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
+theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("choice_style_normal")
+theme_override_styles/hover = SubResource("choice_style_hover")
+theme_override_styles/pressed = SubResource("choice_style_selected")
+theme_override_styles/focus = SubResource("empty")
+text = "我有些话想说……"
+alignment = 0
+autowrap_mode = 2
+
+[node name="Number" type="Label" parent="InputPanel/Choices/A"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 21.0
+offset_right = 57.0
+offset_bottom = 55.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72549, 0.2, 0.396078, 1)
+theme_override_font_sizes/font_size = 16
+text = "01"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="B" type="Button" parent="InputPanel/Choices"]
+layout_mode = 0
+offset_left = 274.0
+offset_top = 554.0
+offset_right = 878.0
+offset_bottom = 632.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
+theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("choice_style_normal")
+theme_override_styles/hover = SubResource("choice_style_hover")
+theme_override_styles/pressed = SubResource("choice_style_selected")
+theme_override_styles/focus = SubResource("empty")
+text = "我没什么想说的……"
+alignment = 0
+autowrap_mode = 2
+
+[node name="Number" type="Label" parent="InputPanel/Choices/B"]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 21.0
+offset_right = 57.0
+offset_bottom = 55.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72549, 0.2, 0.396078, 1)
+theme_override_font_sizes/font_size = 16
+text = "02"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InputControls" type="Control" parent="InputPanel"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="InputPanel/InputControls"]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 470.0
+offset_right = 784.0
+offset_bottom = 496.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.72, 0.35, 0.54, 1)
+theme_override_font_sizes/font_size = 18
+text = "你"
+
+[node name="Input" type="TextEdit" parent="InputPanel/InputControls"]
+layout_mode = 0
+offset_left = 352.0
+offset_top = 502.0
+offset_right = 767.0
+offset_bottom = 573.0
+theme_override_colors/font_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_readonly_color = Color(0.07, 0.07, 0.07, 1)
+theme_override_colors/font_placeholder_color = Color(0.4, 0.37, 0.39, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/focus = SubResource("empty")
+theme_override_styles/read_only = SubResource("empty")
+placeholder_text = "写下你想说的话..."
+wrap_mode = 1
+
+[node name="Send" type="TextureButton" parent="InputPanel/InputControls"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 773.0
+offset_top = 543.0
+offset_right = 802.0
+offset_bottom = 576.0
+focus_mode = 0
+texture_normal = ExtResource("send")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Hint" type="Label" parent="InputPanel/InputControls"]
+layout_mode = 0
+offset_left = 351.0
+offset_top = 580.0
+offset_right = 795.0
+offset_bottom = 601.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.4, 0.37, 0.39, 1)
+theme_override_font_sizes/font_size = 13
+text = "Enter 发送 · Shift+Enter 换行 · 最多一框"
+horizontal_alignment = 2

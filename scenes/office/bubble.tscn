@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c05ywxg0nbu2q"]
+
+[ext_resource type="Script" uid="uid://beq1j6lw1mh1j" path="res://scenes/office/bubble.gd" id="1_m7kso"]
+
+[node name="Bubble" type="Node2D" unique_id=233139272]
+script = ExtResource("1_m7kso")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=744839930]

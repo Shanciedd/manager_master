@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bnkmnkvmr4hrx"]
+
+[ext_resource type="Script" uid="uid://df6x2pli071q" path="res://scenes/office/gift.gd" id="1_fqspg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fqspg"]
+size = Vector2(83, 56)
+
+[node name="Gift" type="Area2D" unique_id=1370094709]
+script = ExtResource("1_fqspg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=503893428]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1378961685]
+position = Vector2(11.5, -1)
+shape = SubResource("RectangleShape2D_fqspg")

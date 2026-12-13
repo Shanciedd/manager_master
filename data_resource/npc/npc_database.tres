@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="NpcDatabase" format=3 uid="uid://db1d8527lvkfr"]
+
+[ext_resource type="Script" uid="uid://c4c6gw7tqxwva" path="res://scripts/data/npc_data.gd" id="1_u1mwp"]
+[ext_resource type="Script" uid="uid://4881o3lxg08r" path="res://scripts/data/npc_database.gd" id="2_jkeg4"]
+[ext_resource type="SpriteFrames" uid="uid://dlhc488erjgi2" path="res://sprite_frames/zhao.tres" id="2_ty1h7"]
+[ext_resource type="SpriteFrames" uid="uid://d4kn8n1uua881" path="res://sprite_frames/qian.tres" id="3_21cul"]
+[ext_resource type="SpriteFrames" uid="uid://ljiqr0rvf6gf" path="res://sprite_frames/sun.tres" id="4_tdjjn"]
+
+[sub_resource type="Resource" id="Resource_vdt40"]
+script = ExtResource("1_u1mwp")
+npc_id = "npc_zhao"
+npc_name = "赵"
+default_dialogue = "真的"
+sprite_frames = ExtResource("2_ty1h7")
+metadata/_custom_type_script = "uid://c4c6gw7tqxwva"
+
+[sub_resource type="Resource" id="Resource_jkeg4"]
+script = ExtResource("1_u1mwp")
+npc_id = "npc_qian"
+npc_name = "钱"
+default_dialogue = "不想"
+sprite_frames = ExtResource("3_21cul")
+metadata/_custom_type_script = "uid://c4c6gw7tqxwva"
+
+[sub_resource type="Resource" id="Resource_hcc3c"]
+script = ExtResource("1_u1mwp")
+npc_id = "npc_sun"
+npc_name = "孙"
+default_dialogue = "上班"
+sprite_frames = ExtResource("4_tdjjn")
+metadata/_custom_type_script = "uid://c4c6gw7tqxwva"
+
+[resource]
+script = ExtResource("2_jkeg4")
+npcs = Array[ExtResource("1_u1mwp")]([SubResource("Resource_vdt40"), SubResource("Resource_jkeg4"), SubResource("Resource_hcc3c")])
+metadata/_custom_type_script = "uid://4881o3lxg08r"

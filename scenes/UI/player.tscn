@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://6rwghnj7jfky"]
+
+[ext_resource type="Script" uid="uid://rxmmodcpw2f2" path="res://scripts/player.gd" id="1_8erm5"]
+[ext_resource type="Texture2D" uid="uid://bgl7b7dsay0b3" path="res://Asset/player/body/素体1.png" id="2_8erm5"]
+[ext_resource type="Texture2D" uid="uid://bccr5mdskuar5" path="res://Asset/player/shoes/鞋子1.png" id="3_f1ek2"]
+[ext_resource type="Texture2D" uid="uid://3cf7iw0ni6hp" path="res://Asset/player/short/下装1.png" id="4_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://qurfust1bxwu" path="res://Asset/player/face/面部1.png" id="5_gymyn"]
+[ext_resource type="Texture2D" uid="uid://dq6i8gjr1xl1d" path="res://Asset/player/top/上衣1.png" id="6_pu2lt"]
+[ext_resource type="Texture2D" uid="uid://d23mcvlu73b7e" path="res://Asset/player/decoration/饰品1.png" id="7_ukyrk"]
+[ext_resource type="Texture2D" uid="uid://da64236kpt682" path="res://Asset/player/hair/发型1.png" id="8_7dp3o"]
+[ext_resource type="FontFile" uid="uid://cpeepereey7wq" path="res://Asset/front/RuanMengKeAiShouXieZi-2.ttf" id="9_f1ek2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7dp3o"]
+
+[node name="player" type="CharacterBody2D" unique_id=920638311]
+script = ExtResource("1_8erm5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=124219523]
+shape = SubResource("CircleShape2D_7dp3o")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2112609217]
+scale = Vector2(-899.585, 0.49495074)
+zoom = Vector2(3, 3)
+
+[node name="skeleton" type="Node2D" parent="." unique_id=1876842112]
+position = Vector2(64, -3)
+scale = Vector2(0.15, 0.15)
+
+[node name="body" type="Sprite2D" parent="skeleton" unique_id=330107265]
+position = Vector2(-427, -44)
+texture = ExtResource("2_8erm5")
+
+[node name="shoes" type="Sprite2D" parent="skeleton" unique_id=526576560]
+position = Vector2(-425, -35)
+texture = ExtResource("3_f1ek2")
+
+[node name="short" type="Sprite2D" parent="skeleton" unique_id=304985988]
+position = Vector2(-425, -43)
+texture = ExtResource("4_tx1dd")
+
+[node name="face" type="Sprite2D" parent="skeleton" unique_id=738982747]
+position = Vector2(-425, -24)
+texture = ExtResource("5_gymyn")
+
+[node name="top" type="Sprite2D" parent="skeleton" unique_id=1480717347]
+position = Vector2(-425, -44)
+texture = ExtResource("6_pu2lt")
+
+[node name="decoration" type="Sprite2D" parent="skeleton" unique_id=845132583]
+position = Vector2(-425, -39)
+texture = ExtResource("7_ukyrk")
+
+[node name="hair" type="Sprite2D" parent="skeleton" unique_id=1938011033]
+position = Vector2(-440, -53.333332)
+texture = ExtResource("8_7dp3o")
+
+[node name="name" type="Label" parent="skeleton" unique_id=309035051]
+offset_left = -700.0
+offset_top = 553.3333
+offset_right = -160.0
+offset_bottom = 720.0
+theme_override_fonts/font = ExtResource("9_f1ek2")
+theme_override_font_sizes/font_size = 120
+horizontal_alignment = 1
+vertical_alignment = 1

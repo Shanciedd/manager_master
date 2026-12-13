@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c8tki50bq2yid"]
+
+[ext_resource type="PackedScene" uid="uid://fjme5677gelb" path="res://scenes/剧情/day_01_interact.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://cdklvhqkgwhda" path="res://scripts/正式剧情/day_01_interact_d.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://b1o3efe7162b1" path="res://Asset/character/speaker state/D-s.png" id="3_portrait"]
+[ext_resource type="Texture2D" uid="uid://d07g6kdvay5di" path="res://Asset/character/D像素小人.png" id="4_avatar"]
+[ext_resource type="Texture2D" uid="uid://c5y67iychip7b" path="res://Asset/对话框-ldr/D-1/介绍栏- D.png" id="5_intro_d"]
+[ext_resource type="Texture2D" uid="uid://btq1jquexw223" path="res://Asset/对话框-ldr/D-1/新聊天框-D.png" id="6_window_d"]
+[ext_resource type="Texture2D" uid="uid://bfprau40y35ue" path="res://Asset/对话框-ldr/D-1/聊天-选项D.png" id="7_topic_d"]
+[ext_resource type="Texture2D" uid="uid://dwast7wrqcppb" path="res://Asset/对话框-ldr/D-1/聊天-发送键D.png" id="8_send_d"]
+[ext_resource type="Texture2D" uid="uid://dov6x73m388xs" path="res://Asset/对话框-ldr/D-1/聊天-退出D.png" id="9_exit_d"]
+
+[sub_resource type="AtlasTexture" id="Atlas_d_avatar"]
+atlas = ExtResource("4_avatar")
+region = Rect2(404, 30, 360, 360)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_topic_d"]
+atlas = ExtResource("7_topic_d")
+region = Rect2(5419, 4702, 1459, 539)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_send_d"]
+atlas = ExtResource("8_send_d")
+region = Rect2(11060, 5419, 698, 1100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_exit_d"]
+atlas = ExtResource("9_exit_d")
+region = Rect2(11218, 328, 540, 593)
+filter_clip = true
+
+[node name="day_01_interact_d" unique_id=7418655 instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+
+[node name="AIPortrait" parent="AIInteraction" parent_id_path=PackedInt32Array(1346220751) index="1" unique_id=1354163706]
+texture = ExtResource("3_portrait")
+
+[node name="框" parent="AIInteraction/PortraitCaption" parent_id_path=PackedInt32Array(1010682040) index="0" unique_id=682021755]
+texture = ExtResource("5_intro_d")
+
+[node name="WindowSkin" parent="AIInteraction/ChatPanel" parent_id_path=PackedInt32Array(1766187404) index="0" unique_id=1807084892]
+texture = ExtResource("6_window_d")
+
+[node name="Avatar" parent="AIInteraction/ChatPanel/Header/AvatarFrame" parent_id_path=PackedInt32Array(1559909956) index="1" unique_id=551373670]
+texture = SubResource("Atlas_d_avatar")
+
+[node name="Skin" parent="AIInteraction/ChatPanel/Topics/Persona" parent_id_path=PackedInt32Array(291015761) index="0" unique_id=479390100]
+texture = SubResource("Atlas_topic_d")
+
+[node name="Skin" parent="AIInteraction/ChatPanel/Topics/Styling" parent_id_path=PackedInt32Array(142690445) index="0" unique_id=833256412]
+texture = SubResource("Atlas_topic_d")
+
+[node name="Skin" parent="AIInteraction/ChatPanel/Topics/Future" parent_id_path=PackedInt32Array(604508232) index="0" unique_id=1157653542]
+texture = SubResource("Atlas_topic_d")
+
+[node name="Skin" parent="AIInteraction/ChatPanel/Topics/Music" parent_id_path=PackedInt32Array(822543759) index="0" unique_id=1926400394]
+texture = SubResource("Atlas_topic_d")
+
+[node name="Send" parent="AIInteraction/ChatPanel" parent_id_path=PackedInt32Array(1766187404) index="8" unique_id=754613577]
+texture_normal = SubResource("Atlas_send_d")
+
+[node name="EndConversation" parent="AIInteraction/ChatPanel" parent_id_path=PackedInt32Array(1766187404) index="9" unique_id=1716005000]
+texture_normal = SubResource("Atlas_exit_d")

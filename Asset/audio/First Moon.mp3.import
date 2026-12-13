@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b0jluy5vljrt5"
+path="res://.godot/imported/First Moon.mp3-bc897530b0c2a8c764ef166e5b91968f.mp3str"
+
+[deps]
+
+source_file="res://Asset/audio/First Moon.mp3"
+dest_files=["res://.godot/imported/First Moon.mp3-bc897530b0c2a8c764ef166e5b91968f.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

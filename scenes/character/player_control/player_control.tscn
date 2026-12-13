@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b3fprequugqm7"]
+
+[ext_resource type="Script" uid="uid://7t21wqtq36om" path="res://scenes/character/player_control/player_control.gd" id="1_t256t"]
+[ext_resource type="PackedScene" uid="uid://cahydxk6wmoqw" path="res://scenes/character/player_control/player_body.tscn" id="2_16ejf"]
+[ext_resource type="PackedScene" uid="uid://crtpxtdhlh6av" path="res://scenes/UI/hotbar.tscn" id="3_2xcuu"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ps1n6"]
+radius = 30.0
+height = 86.0
+
+[node name="PlayerControl" type="CharacterBody2D" unique_id=588377538]
+collision_mask = 18
+script = ExtResource("1_t256t")
+
+[node name="PlayerBody" parent="." unique_id=548148519 instance=ExtResource("2_16ejf")]
+position = Vector2(-1, -51)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=438441168]
+position = Vector2(-1, -47)
+shape = SubResource("CapsuleShape2D_ps1n6")
+
+[node name="HeadPoint" type="Marker2D" parent="." unique_id=1133408517]
+position = Vector2(-1, -130)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=40846486]
+follow_viewport_enabled = true
+
+[node name="Hotbar" parent="CanvasLayer" unique_id=1506057354 instance=ExtResource("3_2xcuu")]
+custom_minimum_size = Vector2(128, 128)
+offset_left = -1.0
+offset_top = -51.0
+offset_right = 127.0
+offset_bottom = 77.0
+scale = Vector2(0.6, 0.6)
+metadata/_edit_use_anchors_ = true
+
+[connection signal="move" from="." to="PlayerBody" method="body_state"]

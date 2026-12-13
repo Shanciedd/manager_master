@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://hd3erb5vfvgy"]
+
+[ext_resource type="Texture2D" uid="uid://bnan3k2edss20" path="res://Asset/animation/外卖小哥1.png" id="1_3hfno"]
+[ext_resource type="Texture2D" uid="uid://c4xj81uok2b42" path="res://Asset/animation/外卖小哥3.png" id="1_p0stv"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_p0stv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_3hfno")
+}],
+"loop": true,
+"name": &"ride",
+"speed": 2.0
+}]

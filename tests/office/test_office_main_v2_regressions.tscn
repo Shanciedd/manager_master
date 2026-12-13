@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource path="res://tests/office/test_office_main_v2_regressions.gd" type="Script" id="1"]
+
+[node name="OfficeMainV2RegressionTest" type="Node"]
+script = ExtResource("1")

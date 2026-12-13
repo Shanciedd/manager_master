@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cfhbn5edcknae"]
+
+[ext_resource type="Script" uid="uid://b2ryn632lfb4g" path="res://scenes/character/fellow_npc/fellow.gd" id="1_5uk6o"]
+[ext_resource type="PackedScene" uid="uid://c05ywxg0nbu2q" path="res://scenes/office/bubble.tscn" id="2_iqx2f"]
+[ext_resource type="SpriteFrames" uid="uid://ljiqr0rvf6gf" path="res://sprite_frames/sun.tres" id="3_v5d3d"]
+[ext_resource type="Texture2D" uid="uid://thn8u1iyb7ar" path="res://Asset/officeScene/coffee_two.png" id="4_v5d3d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1cgv3"]
+size = Vector2(55, 15)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_brqos"]
+radius = 30.016663
+
+[node name="Fellow" type="StaticBody2D" unique_id=402462244]
+collision_layer = 2
+input_pickable = true
+script = ExtResource("1_5uk6o")
+bubble_scene = ExtResource("2_iqx2f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1405041333]
+scale = Vector2(0.7, 0.7)
+sprite_frames = ExtResource("3_v5d3d")
+animation = &"work"
+offset = Vector2(0, -65)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=212580557]
+position = Vector2(2.5, -25.5)
+shape = SubResource("RectangleShape2D_1cgv3")
+
+[node name="Task1Icon" type="Sprite2D" parent="." unique_id=1709627730]
+z_index = 1
+position = Vector2(0, -130)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("4_v5d3d")
+offset = Vector2(30, 30)
+
+[node name="Task2Icon" type="Sprite2D" parent="." unique_id=1618625102]
+position = Vector2(0, -130)
+scale = Vector2(0.8, 0.8)
+offset = Vector2(30, 30)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1257383120]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=217723498]
+position = Vector2(0, -66)
+shape = SubResource("CircleShape2D_brqos")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

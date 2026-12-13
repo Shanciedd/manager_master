@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bjjw4vvvp5euw"]
+
+[ext_resource type="Script" uid="uid://d1fk6gj1jf1ev" path="res://scenes/UI/inventory_panel.gd" id="1_ljc6t"]
+[ext_resource type="PackedScene" uid="uid://cyu73it7fgcu1" path="res://scenes/UI/inventory_slot.tscn" id="2_bo0vm"]
+
+[node name="InventoryPanel" type="Control" unique_id=1445519264]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ljc6t")
+inventory_slot_scene = ExtResource("2_bo0vm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=718407312]
+layout_mode = 1
+offset_right = 1151.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 0.58431375)
+
+[node name="Panel" type="Panel" parent="." unique_id=2095051997]
+layout_mode = 0
+offset_left = 350.0
+offset_top = 200.0
+offset_right = 825.0
+offset_bottom = 500.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=221177291]
+custom_minimum_size = Vector2(475, 300)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GridContainer" type="GridContainer" parent="Panel/ScrollContainer" unique_id=1506716182]
+layout_mode = 2
+columns = 7

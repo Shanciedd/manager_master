@@ -1,0 +1,622 @@
+[gd_scene format=3 uid="uid://pnxw5abb5k0t"]
+
+[ext_resource type="Script" uid="uid://dlmcv2tmrf0h0" path="res://scripts/正式剧情/day_01.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://gj6shy6dnfuy" path="res://Asset/background/day_01/通勤.png" id="2_commute"]
+[ext_resource type="Texture2D" uid="uid://drixhtt3ueaf6" path="res://Asset/UI/对话框-系统.png" id="3_narration"]
+[ext_resource type="Texture2D" uid="uid://dqow1r82holgm" path="res://Asset/UI/对话框2.png" id="4_dialogue"]
+[ext_resource type="Texture2D" uid="uid://de2x11nniidvr" path="res://Asset/character/老经纪人半身绘1.png" id="5_manager"]
+[ext_resource type="Texture2D" uid="uid://dmy17r5mnq8wi" path="res://Asset/character/speaker state/黄衬衫女生.png" id="6_yellow"]
+[ext_resource type="Texture2D" uid="uid://ciscvyu7nsoin" path="res://Asset/character/speaker state/A-s.png" id="7_a"]
+[ext_resource type="Texture2D" uid="uid://t5kyq0x8inu3" path="res://Asset/character/speaker state/B-s.png" id="8_b"]
+[ext_resource type="Texture2D" uid="uid://do4bjqb3eh53i" path="res://Asset/character/speaker state/C-s.png" id="9_c"]
+[ext_resource type="Texture2D" uid="uid://b1o3efe7162b1" path="res://Asset/character/speaker state/D-s.png" id="10_d"]
+[ext_resource type="Texture2D" uid="uid://c6ej3cg1vwdox" path="res://Asset/character/speaker state/E-s.png" id="11_e"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="12_font"]
+[ext_resource type="AudioStream" uid="uid://bns1qmble352j" path="res://Asset/audio/ui_button.mp3" id="13_ui_sfx"]
+
+[sub_resource type="StyleBoxFlat" id="Style_location"]
+bg_color = Color(0.086, 0.094, 0.13, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.984, 0.431, 0.776, 0.72)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
+shadow_color = Color(0.04, 0.03, 0.08, 0.28)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="Style_launch_card"]
+bg_color = Color(0.985, 0.978, 0.995, 0.985)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.984, 0.431, 0.776, 0.84)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.04, 0.025, 0.08, 0.38)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="Style_button_normal"]
+bg_color = Color(0.91, 0.33, 0.66, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_button_hover"]
+bg_color = Color(0.98, 0.43, 0.75, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.98, 0.43, 0.75, 0.32)
+shadow_size = 8
+
+[node name="day_01" type="Control" unique_id=1188293823]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="World" type="Control" parent="." unique_id=1746663989]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundCurrent" type="TextureRect" parent="World" unique_id=1616599218]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_commute")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackgroundNext" type="TextureRect" parent="World" unique_id=500410651]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_commute")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MoodOverlay" type="ColorRect" parent="World" unique_id=1436430661]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7, 0.88, 1, 0)
+
+[node name="Portraits" type="Control" parent="World" unique_id=102544043]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="姜恩彩" type="TextureRect" parent="World/Portraits" unique_id=1326151996]
+z_index = 110
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -222.0
+offset_top = 259.0
+offset_right = -610.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_manager")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="崔艺珍" type="TextureRect" parent="World/Portraits" unique_id=524607362]
+z_index = 110
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -216.0
+offset_top = 260.0
+offset_right = -545.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_yellow")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="A" type="TextureRect" parent="World/Portraits" unique_id=1106876471]
+z_index = 110
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -295.0
+offset_top = 185.0
+offset_right = -454.0
+offset_bottom = 83.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_a")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="B" type="TextureRect" parent="World/Portraits" unique_id=1397220608]
+z_index = 110
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 213.0
+offset_right = -854.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_b")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="C" type="TextureRect" parent="World/Portraits" unique_id=293033366]
+z_index = 110
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -148.0
+offset_top = 227.0
+offset_right = -639.0
+offset_bottom = 87.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_c")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="D" type="TextureRect" parent="World/Portraits" unique_id=1204344089]
+z_index = 110
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -295.0
+offset_top = 160.0
+offset_right = -471.0
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_d")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="E" type="TextureRect" parent="World/Portraits" unique_id=1150887569]
+z_index = 110
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -334.0
+offset_top = 182.0
+offset_right = -473.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_e")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="NarrationBox" type="TextureRect" parent="World" unique_id=353386395]
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_narration")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Body" type="RichTextLabel" parent="World/NarrationBox" unique_id=842437589]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 439.0
+offset_right = 905.0
+offset_bottom = 596.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.055, 0.05, 0.06, 1)
+theme_override_constants/line_separation = 8
+theme_override_fonts/normal_font = ExtResource("12_font")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+scroll_active = false
+language = "zh"
+
+[node name="DialogueBox" type="TextureRect" parent="World" unique_id=166916829]
+z_index = 100
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_dialogue")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Speaker" type="Label" parent="World/DialogueBox" unique_id=1203245281]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 387.0
+offset_right = 360.0
+offset_bottom = 425.0
+theme_override_colors/font_color = Color(0.914, 0.518, 0.706, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.56)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 24
+text = "角色名"
+horizontal_alignment = 1
+
+[node name="Body" type="RichTextLabel" parent="World/DialogueBox" unique_id=1318631071]
+layout_mode = 0
+offset_left = 295.0
+offset_top = 440.0
+offset_right = 905.0
+offset_bottom = 596.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.055, 0.05, 0.06, 1)
+theme_override_constants/line_separation = 8
+theme_override_fonts/normal_font = ExtResource("12_font")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "哈哈"
+scroll_active = false
+language = "zh"
+
+[node name="LocationHUD" type="Panel" parent="World" unique_id=1831860840]
+z_index = 120
+layout_mode = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 391.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_location")
+
+[node name="Accent" type="ColorRect" parent="World/LocationHUD" unique_id=1731122500]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 14.0
+offset_right = 19.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.984, 0.431, 0.776, 0.9)
+
+[node name="Location" type="Label" parent="World/LocationHUD" unique_id=1708420038]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 10.0
+offset_right = 257.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.965, 0.97, 1, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 16
+text = "城市地铁"
+vertical_alignment = 1
+
+[node name="Clock" type="Label" parent="World/LocationHUD" unique_id=1037921560]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 10.0
+offset_right = 345.0
+offset_bottom = 51.0
+theme_override_colors/font_color = Color(0.56, 0.87, 0.93, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 18
+text = "08:18"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CenterBeat" type="Label" parent="World" unique_id=1402206821]
+z_index = 170
+layout_mode = 0
+offset_left = 376.0
+offset_top = 230.0
+offset_right = 776.0
+offset_bottom = 350.0
+theme_override_colors/font_color = Color(0.984, 0.431, 0.776, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.92)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 72
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueHint" type="Label" parent="World" unique_id=1702219929]
+z_index = 180
+layout_mode = 0
+offset_left = 636.0
+offset_top = 578.0
+offset_right = 912.0
+offset_bottom = 607.0
+theme_override_colors/font_color = Color(0.3647059, 0.3529412, 0.33333334, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 15
+text = "点击 / space 继续▸"
+horizontal_alignment = 2
+
+[node name="NowTask" type="Control" parent="World" unique_id=1856549462]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TaskLaunch" type="Control" parent="World/NowTask" unique_id=655269471]
+z_index = 800
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="World/NowTask/TaskLaunch" unique_id=27761695]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1113.0
+offset_bottom = 607.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.035, 0.07, 0.58)
+
+[node name="Card" type="Panel" parent="World/NowTask/TaskLaunch" unique_id=1351474114]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 198.0
+offset_right = 830.0
+offset_bottom = 470.0
+theme_override_styles/panel = SubResource("Style_launch_card")
+
+[node name="Eyebrow" type="Label" parent="World/NowTask/TaskLaunch/Card" unique_id=1327643105]
+visible = false
+layout_mode = 0
+offset_left = 42.0
+offset_top = 28.0
+offset_right = 466.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.58, 0.5, 0.64, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 12
+text = "【新任务已解锁】 "
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="World/NowTask/TaskLaunch/Card" unique_id=1236442537]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 27.0
+offset_right = 464.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0.2, 0.16, 0.24, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 30
+text = "「出道预备役观察记录」"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="World/NowTask/TaskLaunch/Card" unique_id=1809652717]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 89.0
+offset_right = 499.0
+offset_bottom = 206.0
+theme_override_colors/font_color = Color(0.34, 0.31, 0.38, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 20
+text = "任务目标： 
+1. 收集能够反映成员性格的事件，留意潜在性格风险 
+2. 了解每位成员对「出道」的真实想法 
+3. 记录以向姜恩彩汇报"
+
+[node name="OfficeLaunch" type="Control" parent="." unique_id=1591487475]
+visible = false
+z_index = 800
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="OfficeLaunch" unique_id=485371971]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.035, 0.07, 0.58)
+
+[node name="Card" type="Panel" parent="OfficeLaunch" unique_id=1255498592]
+layout_mode = 0
+offset_left = 322.0
+offset_top = 198.0
+offset_right = 830.0
+offset_bottom = 470.0
+theme_override_styles/panel = SubResource("Style_launch_card")
+
+[node name="Eyebrow" type="Label" parent="OfficeLaunch/Card" unique_id=800130669]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 28.0
+offset_right = 466.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.58, 0.5, 0.64, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 12
+text = "MiMeow Entertainment  /  入职引导"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="OfficeLaunch/Card" unique_id=298313282]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 63.0
+offset_right = 466.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.2, 0.16, 0.24, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 30
+text = "办公室系统"
+horizontal_alignment = 1
+
+[node name="Description" type="Label" parent="OfficeLaunch/Card" unique_id=1217178153]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 124.0
+offset_right = 454.0
+offset_bottom = 174.0
+theme_override_colors/font_color = Color(0.34, 0.31, 0.38, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 15
+text = "60 秒内处理同事需求
+快速交付可累积评价分与连击"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="OfficeLaunch/Card" unique_id=1172208222]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 198.0
+offset_right = 366.0
+offset_bottom = 248.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("Style_button_normal")
+theme_override_styles/pressed = SubResource("Style_button_normal")
+theme_override_styles/hover = SubResource("Style_button_hover")
+text = "开始工作  ▸"
+
+[node name="EndingStage" type="Control" parent="." unique_id=339361859]
+visible = false
+z_index = 850
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Veil" type="ColorRect" parent="EndingStage" unique_id=1357022271]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.965, 0.97, 0.985, 0.96)
+
+[node name="Eyebrow" type="Label" parent="EndingStage" unique_id=1835447148]
+layout_mode = 0
+offset_left = 326.0
+offset_top = 219.0
+offset_right = 826.0
+offset_bottom = 246.0
+theme_override_colors/font_color = Color(0.42, 0.4, 0.48, 0.64)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 13
+text = "MiMeow Entertainment  /  入职第一天"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="EndingStage" unique_id=1618969546]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 274.0
+offset_right = 976.0
+offset_bottom = 329.0
+theme_override_colors/font_color = Color(0.22, 0.2, 0.25, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 30
+text = "午休，好像也没有真正开始。"
+horizontal_alignment = 1
+
+[node name="Accent" type="ColorRect" parent="EndingStage" unique_id=1749240465]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 354.0
+offset_right = 612.0
+offset_bottom = 356.0
+color = Color(0.984, 0.431, 0.776, 0.78)
+
+[node name="Footer" type="Label" parent="EndingStage" unique_id=1655906818]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 385.0
+offset_right = 876.0
+offset_bottom = 422.0
+theme_override_colors/font_color = Color(0.914, 0.518, 0.706, 1)
+theme_override_fonts/font = ExtResource("12_font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="TransitionVeil" type="ColorRect" parent="." unique_id=1451981448]
+visible = false
+z_index = 1000
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.965, 0.955, 0.98, 1)
+
+[node name="UISfx" type="AudioStreamPlayer" parent="." unique_id=1761182499]
+stream = ExtResource("13_ui_sfx")
+volume_db = -8.0
+
+[connection signal="pressed" from="OfficeLaunch/Card/StartButton" to="." method="_on_office_launch_pressed"]

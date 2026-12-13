@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TaskData" format=3 uid="uid://cjxaqwovngo17"]
+
+[ext_resource type="Script" uid="uid://dro8co4i2rqvw" path="res://scripts/data/task_data.gd" id="1_pt06j"]
+
+[resource]
+script = ExtResource("1_pt06j")
+task_id = "get_print"
+require_item_id = "print"
+task_name = "打印"
+description = "和接咖啡一样"
+reward_gold = 3
+dialogue_accept = "麻烦帮我打印一下文件"
+dialogue_complete = "你真棒"
+initial_cooldown = 15.0
+time_limit = 20.0
+cooldown = 10.0
+is_assign = true
+metadata/_custom_type_script = "uid://dro8co4i2rqvw"

@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://bd235xt6hrx0o"]
+
+[ext_resource type="PackedScene" uid="uid://fjme5677gelb" path="res://scenes/剧情/day_01_interact.tscn" id="1_base"]
+[ext_resource type="Script" uid="uid://beumjbuff6rjr" path="res://scripts/正式剧情/day_01_interact_e.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://cahydxk6wmoqw" path="res://scenes/character/player_control/player_body.tscn" id="3_b4o50"]
+[ext_resource type="Texture2D" uid="uid://c6ej3cg1vwdox" path="res://Asset/character/speaker state/E-s.png" id="3_portrait"]
+[ext_resource type="Texture2D" uid="uid://1mjt04e6bmhk" path="res://Asset/character/E像素小人.png" id="4_avatar"]
+[ext_resource type="Texture2D" uid="uid://bivaw0i3fcdnp" path="res://Asset/对话框-ldr/E-1/介绍栏- E.png" id="5_intro_e"]
+[ext_resource type="Texture2D" uid="uid://dsbkrl0me5qk2" path="res://Asset/对话框-ldr/E-1/新聊天框-E.png" id="6_window_e"]
+[ext_resource type="Texture2D" uid="uid://l0a102cxlcx3" path="res://Asset/对话框-ldr/E-1/聊天-选项E.png" id="7_topic_e"]
+[ext_resource type="Texture2D" uid="uid://cgublwmx7soic" path="res://Asset/对话框-ldr/E-1/聊天-发送键E.png" id="8_send_e"]
+[ext_resource type="Texture2D" uid="uid://m7iid6ed3c1j" path="res://Asset/对话框-ldr/E-1/聊天-退出E.png" id="9_exit_e"]
+
+[sub_resource type="AtlasTexture" id="Atlas_e_avatar"]
+atlas = ExtResource("4_avatar")
+region = Rect2(404, 30, 360, 360)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_e_topic"]
+atlas = ExtResource("7_topic_e")
+region = Rect2(5419, 4702, 1459, 539)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_e_send"]
+atlas = ExtResource("8_send_e")
+region = Rect2(11060, 5419, 698, 1100)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_e_exit"]
+atlas = ExtResource("9_exit_e")
+region = Rect2(11218, 328, 540, 593)
+filter_clip = true
+
+[node name="day_01_interact_e" unique_id=219494863 instance=ExtResource("1_base")]
+script = ExtResource("2_script")
+player_body_scene = ExtResource("3_b4o50")
+jiang_transition_speed = 0.5
+jiang_transition_wait_time = 0.8
+jiang_transition_color = Color(0.9098039, 0.8745098, 0.8117647, 1)
+ending_walk_duration = 5.0
+player_end_start_position = Vector2(43, 567)
+player_end_target_position = Vector2(400, 567)
+song_end_start_position = Vector2(1106, 582)
+song_end_target_position = Vector2(800, 582)
+
+[node name="AIPortrait" parent="AIInteraction" parent_id_path=PackedInt32Array(1346220751) index="1" unique_id=1354163706]
+offset_left = -558.0
+offset_top = -68.0
+offset_right = -105.0
+offset_bottom = 97.0
+texture = ExtResource("3_portrait")
+
+[node name="框" parent="AIInteraction/PortraitCaption" parent_id_path=PackedInt32Array(1010682040) index="0" unique_id=682021755]
+texture = ExtResource("5_intro_e")
+
+[node name="WindowSkin" parent="AIInteraction/ChatPanel" parent_id_path=PackedInt32Array(1766187404) index="0" unique_id=1807084892]
+texture = ExtResource("6_window_e")
+
+[node name="Avatar" parent="AIInteraction/ChatPanel/Header/AvatarFrame" parent_id_path=PackedInt32Array(1559909956) index="1" unique_id=551373670]
+texture = SubResource("Atlas_e_avatar")
+
+[node name="Skin" parent="AIInteraction/ChatPanel/Topics/Persona" parent_id_path=PackedInt32Array(291015761) index="0" unique_id=479390100]
+texture = SubResource("Atlas_e_topic")
+
+[node name="Skin" parent="AIInteraction/ChatPanel/Topics/Styling" parent_id_path=PackedInt32Array(142690445) index="0" unique_id=833256412]
+texture = SubResource("Atlas_e_topic")
+
+[node name="Skin" parent="AIInteraction/ChatPanel/Topics/Future" parent_id_path=PackedInt32Array(604508232) index="0" unique_id=1157653542]
+texture = SubResource("Atlas_e_topic")
+
+[node name="Skin" parent="AIInteraction/ChatPanel/Topics/Music" parent_id_path=PackedInt32Array(822543759) index="0" unique_id=1926400394]
+texture = SubResource("Atlas_e_topic")
+
+[node name="Send" parent="AIInteraction/ChatPanel" parent_id_path=PackedInt32Array(1766187404) index="8" unique_id=754613577]
+texture_normal = SubResource("Atlas_e_send")
+
+[node name="EndConversation" parent="AIInteraction/ChatPanel" parent_id_path=PackedInt32Array(1766187404) index="9" unique_id=1716005000]
+texture_normal = SubResource("Atlas_e_exit")

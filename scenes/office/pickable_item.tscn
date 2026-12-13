@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://byyem0rbvhnea"]
+
+[ext_resource type="Script" uid="uid://yqawttjj3a14" path="res://scenes/office/pickable_item.gd" id="1_5vw82"]
+[ext_resource type="PackedScene" uid="uid://c05ywxg0nbu2q" path="res://scenes/office/bubble.tscn" id="2_3docr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5vw82"]
+size = Vector2(84, 23)
+
+[node name="PickableItem" type="Area2D" unique_id=420612827]
+collision_layer = 0
+script = ExtResource("1_5vw82")
+bubble_scene = ExtResource("2_3docr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1459927330]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1208321761]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_5vw82")
+
+[node name="BubbleSprite2D" type="Sprite2D" parent="." unique_id=1359102179]
+visible = false
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, -80)
+
+[node name="Timer" type="Timer" parent="." unique_id=1778729026]
+wait_time = 10.0
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

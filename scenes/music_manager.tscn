@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dkf53pvdemk07"]
+
+[ext_resource type="Script" uid="uid://c52e5nwv4n3cw" path="res://scenes/music_manager.gd" id="1_tn5dr"]
+
+[node name="MusicManager" type="Node2D" unique_id=636951285]
+script = ExtResource("1_tn5dr")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1084692962]
+process_mode = 3
+
+[node name="ShortMusic" type="AudioStreamPlayer2D" parent="." unique_id=939446247]

@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://47brbriy7s6v"]
+
+[ext_resource type="Script" uid="uid://caj4vo34p1o4d" path="res://scenes/UI/office_end.gd" id="1_d1fna"]
+[ext_resource type="Texture2D" uid="uid://btauuwv1xaknq" path="res://Asset/officeScene/end_back.png" id="1_s6lf1"]
+[ext_resource type="Texture2D" uid="uid://v27p1cxqwsmn" path="res://Asset/officeScene/end_button.png" id="4_d1fna"]
+[ext_resource type="Texture2D" uid="uid://dwri6cbpr5wv6" path="res://Asset/officeScene/close_button.png" id="6_7gbng"]
+[ext_resource type="Texture2D" uid="uid://c20n68hacm2i8" path="res://Asset/officeScene/end_argument.png" id="6_sbdew"]
+[ext_resource type="Texture2D" uid="uid://degtfqxn4nsic" path="res://Asset/officeScene/close_button_hover.png" id="8_ndx3e"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_yk6uq"]
+load_path = "res://.godot/imported/end_button_hover.png-a60194eb3461793390310541e53d5faf.ctex"
+
+[node name="OfficeEnd" type="CanvasLayer" unique_id=1415170348]
+process_mode = 3
+layer = 2
+script = ExtResource("1_d1fna")
+
+[node name="Mask" type="TextureRect" parent="." unique_id=927629463]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_s6lf1")
+
+[node name="End" type="Control" parent="." unique_id=276736333]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Plane" type="TextureRect" parent="End" unique_id=926538492]
+layout_mode = 0
+offset_left = 327.0
+offset_top = 119.0
+offset_right = 888.0
+offset_bottom = 480.0
+
+[node name="ColseTextureButton" type="TextureButton" parent="End" unique_id=681747595]
+layout_mode = 0
+offset_left = 1052.0
+offset_top = 16.0
+offset_right = 1116.0
+offset_bottom = 80.0
+texture_normal = ExtResource("6_7gbng")
+texture_pressed = ExtResource("6_7gbng")
+texture_hover = ExtResource("8_ndx3e")
+
+[node name="EndTextureButton" type="TextureButton" parent="End" unique_id=1459835660]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 427.0
+offset_right = 642.0
+offset_bottom = 492.0
+texture_normal = ExtResource("4_d1fna")
+texture_pressed = ExtResource("4_d1fna")
+texture_hover = SubResource("CompressedTexture2D_yk6uq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="End" unique_id=1359519379]
+layout_mode = 0
+offset_left = 405.0
+offset_top = 223.0
+offset_right = 449.0
+offset_bottom = 371.0
+theme_override_constants/separation = 15
+
+[node name="TextureRect" type="TextureRect" parent="End/VBoxContainer" unique_id=1596578928]
+layout_mode = 2
+expand_mode = 4
+
+[node name="Back" type="TextureRect" parent="End/VBoxContainer/TextureRect" unique_id=376852602]
+layout_mode = 0
+offset_left = 54.0
+offset_top = -11.0
+offset_right = 454.0
+offset_bottom = 39.0
+texture = ExtResource("6_sbdew")
+
+[node name="Label" type="Label" parent="End/VBoxContainer/TextureRect" unique_id=1243491029]
+layout_mode = 0
+offset_left = 86.0
+offset_top = -1.0
+offset_right = 393.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.14406255, 0.14406255, 0.14406255, 1)
+theme_override_font_sizes/font_size = 20
+text = "太棒了！xxxx"
+
+[node name="TextureRect2" type="TextureRect" parent="End/VBoxContainer" unique_id=2126206728]
+visible = false
+layout_mode = 2
+expand_mode = 4
+
+[node name="Back" type="TextureRect" parent="End/VBoxContainer/TextureRect2" unique_id=862390485]
+layout_mode = 0
+offset_left = 54.0
+offset_top = -5.0
+offset_right = 454.0
+offset_bottom = 45.0
+texture = ExtResource("6_sbdew")
+
+[node name="Label" type="Label" parent="End/VBoxContainer/TextureRect2" unique_id=347232645]
+layout_mode = 0
+offset_left = 86.0
+offset_top = -5.0
+offset_right = 394.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+theme_override_font_sizes/font_size = 20
+text = "谢谢你的帮助。xxxxx"
+
+[node name="TextureRect3" type="TextureRect" parent="End/VBoxContainer" unique_id=1200695560]
+visible = false
+layout_mode = 2
+expand_mode = 4
+
+[node name="Back" type="TextureRect" parent="End/VBoxContainer/TextureRect3" unique_id=229198891]
+layout_mode = 0
+offset_left = 54.0
+offset_top = -5.0
+offset_right = 454.0
+offset_bottom = 45.0
+texture = ExtResource("6_sbdew")
+
+[node name="Label" type="Label" parent="End/VBoxContainer/TextureRect3" unique_id=445592994]
+layout_mode = 0
+offset_left = 86.0
+offset_right = 391.0
+offset_bottom = 35.0
+theme_override_colors/font_color = Color(0.14509805, 0.14509805, 0.14509805, 1)
+theme_override_font_sizes/font_size = 20
+text = "xxxxxxx"
+
+[connection signal="pressed" from="End/ColseTextureButton" to="." method="_on_colse_texture_button_pressed"]
+[connection signal="pressed" from="End/EndTextureButton" to="." method="_on_end_texture_button_pressed"]

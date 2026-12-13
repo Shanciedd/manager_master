@@ -1,0 +1,18 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://sud105dv00kh"]
+
+[ext_resource type="Texture2D" uid="uid://byjqedjs0xfch" path="res://Asset/animation/song1.png" id="1_utpas"]
+[ext_resource type="Texture2D" uid="uid://dd5ncsvkqbvis" path="res://Asset/animation/song2.png" id="2_aaw4n"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_utpas")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_aaw4n")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 2.0
+}]

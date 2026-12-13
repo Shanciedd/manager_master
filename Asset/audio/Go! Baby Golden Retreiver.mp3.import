@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bndy01y6c8vdb"
+path="res://.godot/imported/Go! Baby Golden Retreiver.mp3-a9a5fd4e1a0bad5ffef1c13d4055c69f.mp3str"
+
+[deps]
+
+source_file="res://Asset/audio/Go! Baby Golden Retreiver.mp3"
+dest_files=["res://.godot/imported/Go! Baby Golden Retreiver.mp3-a9a5fd4e1a0bad5ffef1c13d4055c69f.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

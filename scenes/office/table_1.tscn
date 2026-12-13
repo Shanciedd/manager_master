@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://drndhopbvol11"]
+
+[ext_resource type="Texture2D" uid="uid://ce03pggge87pm" path="res://Asset/officeScene/table1.png" id="1_8hgad"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ghnen"]
+size = Vector2(256, 39)
+
+[node name="Table1" type="StaticBody2D" unique_id=2103688582]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1540780169]
+scale = Vector2(1, 0.8)
+texture = ExtResource("1_8hgad")
+offset = Vector2(0, -95)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1681756279]
+position = Vector2(-17, -92.5)
+shape = SubResource("RectangleShape2D_ghnen")

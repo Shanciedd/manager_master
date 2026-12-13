@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="ItemDatabase" format=3 uid="uid://bvj1jfnnet286"]
+
+[ext_resource type="Script" uid="uid://b0qktcvi12r3e" path="res://scripts/data/item_data.gd" id="1_cnaib"]
+[ext_resource type="Texture2D" uid="uid://thn8u1iyb7ar" path="res://Asset/officeScene/coffee_two.png" id="2_1y8lf"]
+[ext_resource type="Script" uid="uid://dkenennhtub0v" path="res://scripts/data/item_database.gd" id="2_8e88x"]
+[ext_resource type="Texture2D" uid="uid://dttiisa8312r8" path="res://Asset/officeScene/file.png" id="3_q4cxq"]
+[ext_resource type="Texture2D" uid="uid://c0xinkojrbagg" path="res://Asset/officeScene/v2_art/icon_gift_bear.png" id="4_awh4q"]
+[ext_resource type="Texture2D" uid="uid://cf8ft5qp7gwap" path="res://Asset/officeScene/v2_art/icon_gift_cat.png" id="5_awh4q"]
+[ext_resource type="Texture2D" uid="uid://s0gajgr2algy" path="res://Asset/officeScene/v2_art/icon_gift_rabbit.png" id="6_awh4q"]
+
+[sub_resource type="Resource" id="Resource_awh4q"]
+script = ExtResource("1_cnaib")
+item_id = "coffee"
+item_name = "咖啡"
+icon = ExtResource("2_1y8lf")
+max_stack = 1
+metadata/_custom_type_script = "uid://b0qktcvi12r3e"
+
+[sub_resource type="Resource" id="Resource_faefv"]
+script = ExtResource("1_cnaib")
+item_id = "print"
+item_name = "文件"
+icon = ExtResource("3_q4cxq")
+max_stack = 1
+metadata/_custom_type_script = "uid://b0qktcvi12r3e"
+
+[sub_resource type="Resource" id="Resource_22wjc"]
+script = ExtResource("1_cnaib")
+item_id = "bear"
+item_name = "礼物小熊"
+icon = ExtResource("4_awh4q")
+max_stack = 1
+metadata/_custom_type_script = "uid://b0qktcvi12r3e"
+
+[sub_resource type="Resource" id="Resource_d7ekk"]
+script = ExtResource("1_cnaib")
+item_id = "cat"
+item_name = "礼物小猫"
+icon = ExtResource("5_awh4q")
+max_stack = 1
+metadata/_custom_type_script = "uid://b0qktcvi12r3e"
+
+[sub_resource type="Resource" id="Resource_rump1"]
+script = ExtResource("1_cnaib")
+item_id = "rabbit"
+item_name = "礼物小兔"
+icon = ExtResource("6_awh4q")
+max_stack = 1
+metadata/_custom_type_script = "uid://b0qktcvi12r3e"
+
+[resource]
+script = ExtResource("2_8e88x")
+items = Array[ExtResource("1_cnaib")]([SubResource("Resource_awh4q"), SubResource("Resource_faefv"), SubResource("Resource_22wjc"), SubResource("Resource_d7ekk"), SubResource("Resource_rump1")])
+metadata/_custom_type_script = "uid://dkenennhtub0v"

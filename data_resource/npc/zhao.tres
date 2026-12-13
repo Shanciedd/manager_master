@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NpcData" format=3 uid="uid://dy1khomj8j6gw"]
+
+[ext_resource type="Texture2D" uid="uid://b3kpt5cypsr6a" path="res://Asset/officeScene/npc_zhao_head.png" id="1_7bohh"]
+[ext_resource type="Script" uid="uid://c4c6gw7tqxwva" path="res://scripts/data/npc_data.gd" id="1_rygln"]
+[ext_resource type="SpriteFrames" uid="uid://dlhc488erjgi2" path="res://sprite_frames/zhao.tres" id="2_6762w"]
+
+[resource]
+script = ExtResource("1_rygln")
+npc_id = "npc_zhao"
+npc_name = "赵"
+npc_head = ExtResource("1_7bohh")
+sprite_frames = ExtResource("2_6762w")
+metadata/_custom_type_script = "uid://c4c6gw7tqxwva"

@@ -1,0 +1,428 @@
+[gd_scene format=3 uid="uid://bgtp1p32xd8rv"]
+
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="1_font"]
+[ext_resource type="Texture2D" path="res://Asset/UI/聊天框/chacha.png" id="2_close"]
+
+[sub_resource type="StyleBoxFlat" id="Style_input_panel"]
+bg_color = Color(1, 0.976, 0.922, 0.985)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.36, 0.65, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0.25, 0.16, 0.32, 0.3)
+shadow_size = 7
+shadow_offset = Vector2(4, 5)
+
+[sub_resource type="StyleBoxFlat" id="Style_toolbar"]
+bg_color = Color(1, 0.992, 0.965, 0.96)
+border_width_bottom = 2
+border_color = Color(0.47, 0.68, 0.89, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="Style_mode_normal"]
+bg_color = Color(1, 0.984, 0.945, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.47, 0.68, 0.89, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_mode_pressed"]
+bg_color = Color(0.84, 0.32, 0.61, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56, 0.3, 0.61, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="Style_mode_hover"]
+bg_color = Color(1, 0.91, 0.96, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.38, 0.66, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxEmpty" id="Style_empty"]
+
+[sub_resource type="StyleBoxFlat" id="Style_text_normal"]
+content_margin_left = 18.0
+content_margin_top = 13.0
+content_margin_right = 18.0
+content_margin_bottom = 12.0
+bg_color = Color(0.985, 0.974, 1, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.47, 0.68, 0.89, 0.9)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="Style_text_focus"]
+content_margin_left = 17.0
+content_margin_top = 12.0
+content_margin_right = 17.0
+content_margin_bottom = 11.0
+bg_color = Color(1, 0.985, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.92, 0.36, 0.65, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+
+[sub_resource type="StyleBoxFlat" id="Style_send_normal"]
+bg_color = Color(0.84, 0.32, 0.61, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.29, 0.61, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="Style_send_hover"]
+bg_color = Color(0.93, 0.39, 0.69, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.47, 0.68, 0.89, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="Style_dialogue_panel"]
+bg_color = Color(1, 0.976, 0.922, 0.985)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.47, 0.68, 0.89, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0.25, 0.16, 0.32, 0.34)
+shadow_size = 8
+shadow_offset = Vector2(4, 5)
+
+[sub_resource type="StyleBoxFlat" id="Style_nameplate"]
+bg_color = Color(0.84, 0.32, 0.61, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.89, 0.96, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="Style_close_normal"]
+bg_color = Color(1, 0.98, 0.93, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92, 0.36, 0.65, 0.86)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="Style_close_hover"]
+bg_color = Color(1, 0.88, 0.94, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.29, 0.61, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="Task02NPC互动" type="Control" unique_id=843951398]
+z_index = 200
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="背景轻遮罩" type="ColorRect" parent="." unique_id=312568788]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.055, 0.12, 0.12)
+
+[node name="说话人立绘" type="TextureRect" parent="." unique_id=99516858]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="底部输入区" type="Control" parent="." unique_id=376636795]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="输入面板" type="Panel" parent="底部输入区" unique_id=1086277483]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 402.0
+offset_right = 1042.0
+offset_bottom = 626.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_input_panel")
+
+[node name="交互选择条" type="Panel" parent="底部输入区" unique_id=961452735]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 418.0
+offset_right = 998.0
+offset_bottom = 496.0
+theme_override_styles/panel = SubResource("Style_toolbar")
+
+[node name="对话模式" type="Button" parent="底部输入区/交互选择条" unique_id=1336531895]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 8.0
+offset_right = 108.0
+offset_bottom = 44.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.29, 0.235, 0.37, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.98, 1, 1)
+theme_override_colors/font_hover_color = Color(0.56, 0.22, 0.47, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("Style_mode_normal")
+theme_override_styles/pressed = SubResource("Style_mode_pressed")
+theme_override_styles/hover = SubResource("Style_mode_hover")
+theme_override_styles/hover_pressed = SubResource("Style_mode_pressed")
+theme_override_styles/focus = SubResource("Style_empty")
+toggle_mode = true
+button_pressed = true
+text = "● 对话"
+
+[node name="自由行动模式" type="Button" parent="底部输入区/交互选择条" unique_id=1080893982]
+layout_mode = 0
+offset_left = 116.0
+offset_top = 8.0
+offset_right = 240.0
+offset_bottom = 44.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.29, 0.235, 0.37, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.98, 1, 1)
+theme_override_colors/font_hover_color = Color(0.56, 0.22, 0.47, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("Style_mode_normal")
+theme_override_styles/pressed = SubResource("Style_mode_pressed")
+theme_override_styles/hover = SubResource("Style_mode_hover")
+theme_override_styles/hover_pressed = SubResource("Style_mode_pressed")
+theme_override_styles/focus = SubResource("Style_empty")
+toggle_mode = true
+text = "✎ 自由行动"
+
+[node name="对象提示" type="Label" parent="底部输入区/交互选择条" unique_id=1777242438]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 5.0
+offset_right = 330.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.48, 0.31, 0.52, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 13
+text = "对话对象"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="对象按钮" type="HBoxContainer" parent="底部输入区/交互选择条" unique_id=925596228]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 5.0
+offset_right = 884.0
+offset_bottom = 42.0
+theme_override_constants/separation = 6
+
+[node name="状态提示" type="Label" parent="底部输入区/交互选择条" unique_id=313744150]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 45.0
+offset_right = 884.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(0.43, 0.32, 0.47, 0.92)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 12
+text = "可多选 · 同一段对话"
+vertical_alignment = 1
+
+[node name="消息输入" type="TextEdit" parent="底部输入区" unique_id=813632818]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 508.0
+offset_right = 908.0
+offset_bottom = 608.0
+theme_override_colors/caret_color = Color(0.8, 0.24, 0.45, 1)
+theme_override_colors/font_color = Color(0.25, 0.22, 0.32, 1)
+theme_override_colors/font_placeholder_color = Color(0.48, 0.45, 0.57, 0.7)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_text_normal")
+theme_override_styles/focus = SubResource("Style_text_focus")
+theme_override_styles/read_only = SubResource("Style_text_normal")
+placeholder_text = "输入要对他们说的话……"
+wrap_mode = 1
+caret_blink = true
+caret_blink_interval = 0.5
+
+[node name="发送" type="Button" parent="底部输入区" unique_id=1064486574]
+layout_mode = 0
+offset_left = 920.0
+offset_top = 508.0
+offset_right = 999.0
+offset_bottom = 608.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("Style_send_normal")
+theme_override_styles/pressed = SubResource("Style_mode_pressed")
+theme_override_styles/hover = SubResource("Style_send_hover")
+theme_override_styles/focus = SubResource("Style_empty")
+text = "发送
+↵"
+
+[node name="底部对话框" type="Control" parent="." unique_id=1786821773]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="对话面板" type="Panel" parent="底部对话框" unique_id=484658038]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 438.0
+offset_right = 1042.0
+offset_bottom = 622.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_dialogue_panel")
+
+[node name="说话人牌" type="Panel" parent="底部对话框" unique_id=25533168]
+layout_mode = 0
+offset_left = 238.0
+offset_top = 416.0
+offset_right = 456.0
+offset_bottom = 458.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_nameplate")
+
+[node name="说话人" type="Label" parent="底部对话框" unique_id=1696567633]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 420.0
+offset_right = 446.0
+offset_bottom = 454.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="底部对话框" unique_id=2017149446]
+layout_mode = 0
+offset_left = 256.0
+offset_top = 470.0
+offset_right = 906.0
+offset_bottom = 590.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.15, 0.12, 0.18, 1)
+theme_override_constants/line_separation = 7
+theme_override_fonts/normal_font = ExtResource("1_font")
+theme_override_fonts/bold_font = ExtResource("1_font")
+theme_override_fonts/italics_font = ExtResource("1_font")
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 18
+theme_override_font_sizes/italics_font_size = 16
+bbcode_enabled = true
+scroll_active = false
+language = "zh"
+
+[node name="继续" type="Button" parent="底部对话框" unique_id=1695568532]
+layout_mode = 0
+offset_left = 914.0
+offset_top = 556.0
+offset_right = 1022.0
+offset_bottom = 598.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.98, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("1_font")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Style_send_normal")
+theme_override_styles/pressed = SubResource("Style_mode_pressed")
+theme_override_styles/hover = SubResource("Style_send_hover")
+theme_override_styles/focus = SubResource("Style_empty")
+text = "继续 ▸"
+
+[node name="结束谈话" type="TextureButton" parent="." unique_id=1928148078]
+texture_filter = 1
+layout_mode = 0
+offset_left = 994.0
+offset_top = 450.0
+offset_right = 1026.0
+offset_bottom = 482.0
+tooltip_text = "结束谈话"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_close")
+ignore_texture_size = true
+stretch_mode = 5

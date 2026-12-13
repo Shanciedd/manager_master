@@ -1,0 +1,185 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/phase_02/production_credits.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/credits/01_bobocai.png" id="3_bobocai"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/credits/02_zhao.png" id="4_zhao"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/credits/03_feitou.png" id="5_feitou"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/credits/04_pumpkin_udon.png" id="6_pumpkin"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/credits/05_cyou.png" id="7_cyou"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/credits/06_daidai.png" id="8_daidai"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/credits/credits_final.png" id="9_final"]
+[ext_resource type="FontFile" path="res://Asset/front/3_bold.ttf" id="10_team_font"]
+[ext_resource type="AudioStream" path="res://Asset/phase_02/credits/break_time.mp3" id="11_music"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bobocai"]
+atlas = ExtResource("3_bobocai")
+region = Rect2(13, 681, 730, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_zhao"]
+atlas = ExtResource("4_zhao")
+region = Rect2(792, 692, 676, 475)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_feitou"]
+atlas = ExtResource("5_feitou")
+region = Rect2(25, 91, 714, 401)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pumpkin"]
+atlas = ExtResource("6_pumpkin")
+region = Rect2(776, 78, 697, 433)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyou"]
+atlas = ExtResource("7_cyou")
+region = Rect2(1495, 78, 692, 420)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_daidai"]
+atlas = ExtResource("8_daidai")
+region = Rect2(1495, 711, 689, 467)
+filter_clip = true
+
+[node name="ProductionCredits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ScrollClip" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+clip_contents = true
+mouse_filter = 2
+
+[node name="Roll" type="Control" parent="ScrollClip"]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 1980.0
+mouse_filter = 2
+
+[node name="TeamTitle" type="Label" parent="ScrollClip/Roll"]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_team_font")
+theme_override_font_sizes/font_size = 76
+text = "Team"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="01_菠菠菜" type="TextureRect" parent="ScrollClip/Roll"]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 140.0
+offset_right = 816.0
+offset_bottom = 430.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_bobocai")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="02_赵最聪明" type="TextureRect" parent="ScrollClip/Roll"]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 450.0
+offset_right = 816.0
+offset_bottom = 740.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_zhao")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="03_匪头" type="TextureRect" parent="ScrollClip/Roll"]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 760.0
+offset_right = 816.0
+offset_bottom = 1050.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_feitou")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="04_南瓜乌冬面" type="TextureRect" parent="ScrollClip/Roll"]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 1070.0
+offset_right = 816.0
+offset_bottom = 1360.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_pumpkin")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="05_C柚~" type="TextureRect" parent="ScrollClip/Roll"]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 1380.0
+offset_right = 816.0
+offset_bottom = 1670.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_cyou")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="06_呆呆" type="TextureRect" parent="ScrollClip/Roll"]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 1690.0
+offset_right = 816.0
+offset_bottom = 1980.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_daidai")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FinalLayout" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_final")
+expand_mode = 1
+
+[node name="Blackout" type="ColorRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_music")
+volume_db = -2.0

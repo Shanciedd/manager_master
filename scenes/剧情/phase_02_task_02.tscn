@@ -1,0 +1,911 @@
+[gd_scene format=3 uid="uid://bwvdxkb0qlj2e"]
+
+[ext_resource type="Script" uid="uid://41x2fn3h7oo1" path="res://scripts/phase_02/phase_02_task_02.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="8_font"]
+[ext_resource type="Texture2D" uid="uid://b80qy425rmmeb" path="res://Asset/UI/对话框-输入.png" id="9_input_frame"]
+[ext_resource type="Texture2D" uid="uid://diaw3mkaghcru" path="res://Asset/UI/年龄姓名确认按钮.png" id="10_2eu0b"]
+[ext_resource type="Texture2D" uid="uid://qrncs2i1057g" path="res://Asset/phase_02/ui/场景+时间.png" id="19_hud_location"]
+[ext_resource type="FontFile" uid="uid://b2rdr4yg8beyw" path="res://Asset/front/3.ttf" id="20_bp363"]
+[ext_resource type="FontFile" uid="uid://6n4y4b25vqd5" path="res://Asset/front/3_bold.ttf" id="21_ard85"]
+[ext_resource type="Texture2D" uid="uid://dki83c2n2ye22" path="res://Asset/phase_02/ui/笔记图标.png" id="22_hud_notebook"]
+[ext_resource type="Shader" uid="uid://btnak0uxl37y7" path="res://scripts/phase_02/phone_background_blur.gdshader" id="29_blur_shader"]
+[ext_resource type="Texture2D" uid="uid://b0xwqvlfsekk4" path="res://Asset/UI/手机系统/手机-2.png" id="30_story_phone"]
+[ext_resource type="Texture2D" uid="uid://d0w6pdk2c6f4t" path="res://Asset/UI/手机系统/手机-17.png" id="31_story_call_panel"]
+[ext_resource type="Texture2D" uid="uid://cxmhjrfntf3wq" path="res://Asset/phase_02/character/李智妍像素小人.png" id="32_li_pixel"]
+[ext_resource type="Texture2D" uid="uid://dbbr7iyp4fxe5" path="res://Asset/UI/小气泡.png" id="33_thought_bubble"]
+[ext_resource type="Texture2D" uid="uid://b3l4pys5owlo6" path="res://Asset/UI/手机系统/手机-14.png" id="34_story_reject"]
+[ext_resource type="Texture2D" uid="uid://bptmyl1vcjusk" path="res://Asset/UI/手机系统/手机-15.png" id="35_story_accept"]
+[ext_resource type="Texture2D" uid="uid://mf1jgro8uceg" path="res://Asset/UI/手机系统/手机-18.png" id="36_story_hangup"]
+[ext_resource type="Texture2D" uid="uid://pisct8mbe4s3" path="res://Asset/phase_02/ui/提示红点.png" id="40_hud_notice"]
+[ext_resource type="PackedScene" uid="uid://ccreup1ssi3xc" path="res://scenes/剧情/phase_02_glossary_view.tscn" id="41_glossary"]
+[ext_resource type="PackedScene" uid="uid://boypmdfwx0hvi" path="res://scenes/剧情/phase_02_choice_ui.tscn" id="42_choice_ui"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_story_location_time"]
+atlas = ExtResource("19_hud_location")
+region = Rect2(105, 10, 93, 84)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_story_notebook"]
+atlas = ExtResource("22_hud_notebook")
+region = Rect2(945, 12, 91, 95)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_story_notice"]
+atlas = ExtResource("40_hud_notice")
+region = Rect2(909, 4, 37, 28)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_story_reading_blur"]
+shader = ExtResource("29_blur_shader")
+shader_parameter/blur_lod = 3.6
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_input"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_confirm_button"]
+atlas = ExtResource("10_2eu0b")
+region = Rect2(546, 310, 59, 28)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_story_phone_blur"]
+shader = ExtResource("29_blur_shader")
+shader_parameter/blur_lod = 2.6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_story_phone_avatar"]
+bg_color = Color(0.901961, 0.964706, 0.980392, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0705882, 0.619608, 0.815686, 1)
+corner_radius_top_left = 42
+corner_radius_top_right = 42
+corner_radius_bottom_right = 42
+corner_radius_bottom_left = 42
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_story_li_avatar"]
+atlas = ExtResource("32_li_pixel")
+region = Rect2(392, 58, 330, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_story_thought"]
+atlas = ExtResource("33_thought_bubble")
+region = Rect2(414, 184, 323, 242)
+
+[sub_resource type="FontVariation" id="FontVariation_story_italic"]
+base_font = ExtResource("8_font")
+variation_transform = Transform2D(1, 0, -0.16, 1, 0, 0)
+
+[node name="Phase02Task02" type="Control" unique_id=1768108750]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="剧情UI布局" type="Control" parent="." unique_id=1633285155]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="前段剧情HUD" type="Control" parent="剧情UI布局" unique_id=128893873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="场景时间" type="Control" parent="剧情UI布局/前段剧情HUD" unique_id=2073684158]
+anchors_preset = 0
+offset_left = 9.0
+offset_top = 2.0
+offset_right = 142.0
+offset_bottom = 122.0
+mouse_filter = 2
+
+[node name="底图" type="TextureRect" parent="剧情UI布局/前段剧情HUD/场景时间" unique_id=201040348]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_story_location_time")
+expand_mode = 1
+
+[node name="地点文字" type="Label" parent="剧情UI布局/前段剧情HUD/场景时间" unique_id=2145530822]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 30.0
+offset_right = 115.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(1, 0.976471, 0.996078, 1)
+theme_override_fonts/font = ExtResource("20_bp363")
+theme_override_font_sizes/font_size = 18
+text = "公司卫生间"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="时间文字" type="Label" parent="剧情UI布局/前段剧情HUD/场景时间" unique_id=664405413]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 88.0
+offset_right = 103.0
+offset_bottom = 111.0
+theme_override_colors/font_color = Color(1, 0.976471, 0.996078, 1)
+theme_override_fonts/font = ExtResource("20_bp363")
+theme_override_font_sizes/font_size = 20
+text = "16:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="笔记本入口" type="Button" parent="剧情UI布局/前段剧情HUD" unique_id=1912094132]
+z_index = 155
+layout_mode = 0
+offset_left = 1039.0
+offset_top = 9.0
+offset_right = 1130.0
+offset_bottom = 104.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="图标美术" type="TextureRect" parent="剧情UI布局/前段剧情HUD/笔记本入口" unique_id=431820292]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_story_notebook")
+expand_mode = 1
+
+[node name="提示红点美术" type="TextureRect" parent="剧情UI布局/前段剧情HUD/笔记本入口" unique_id=1632338147]
+z_index = 1
+layout_mode = 0
+offset_left = 64.0
+offset_top = -5.0
+offset_right = 101.0
+offset_bottom = 23.0
+pivot_offset = Vector2(18.5, 14)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_story_notice")
+expand_mode = 1
+
+[node name="可编辑剧情选项UI" parent="剧情UI布局" unique_id=158595811 instance=ExtResource("42_choice_ui")]
+layout_mode = 1
+
+[node name="自定义心声输入UI" type="Control" parent="剧情UI布局" unique_id=2147010675]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="公司卫生间背景虚化" type="ColorRect" parent="剧情UI布局/自定义心声输入UI" unique_id=64182338]
+material = SubResource("ShaderMaterial_story_reading_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="输入框背景" type="TextureRect" parent="剧情UI布局/自定义心声输入UI" unique_id=526869885]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_input_frame")
+expand_mode = 1
+
+[node name="提示文字" type="Label" parent="剧情UI布局/自定义心声输入UI" unique_id=1130154209]
+layout_mode = 0
+offset_left = 364.0
+offset_top = 478.0
+offset_right = 802.0
+offset_bottom = 517.0
+theme_override_colors/font_color = Color(0.313726, 0.329412, 0.431373, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="心声输入框" type="TextEdit" parent="剧情UI布局/自定义心声输入UI" unique_id=212202515]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 498.0
+offset_right = 752.0
+offset_bottom = 570.0
+theme_override_colors/font_color = Color(0.313726, 0.329412, 0.431373, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxEmpty_input")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_input")
+placeholder_text = "输入文本……"
+wrap_mode = 1
+
+[node name="确认按钮" type="Button" parent="剧情UI布局/自定义心声输入UI" unique_id=1970776302]
+layout_mode = 0
+offset_left = 837.0
+offset_top = 579.0
+offset_right = 896.0
+offset_bottom = 607.0
+focus_mode = 0
+icon = SubResource("AtlasTexture_confirm_button")
+flat = true
+
+[node name="手机界面背景虚化" type="ColorRect" parent="剧情UI布局" unique_id=912005585]
+z_index = 106
+material = SubResource("ShaderMaterial_story_phone_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="手机阅读背景虚化" type="ColorRect" parent="剧情UI布局" unique_id=530541389]
+z_index = 109
+material = SubResource("ShaderMaterial_story_reading_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="来电手机UI" type="Control" parent="剧情UI布局" unique_id=853337865]
+visible = false
+z_index = 110
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="手机外框美术" type="TextureRect" parent="剧情UI布局/来电手机UI" unique_id=1351164120]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("30_story_phone")
+expand_mode = 1
+
+[node name="通话面板美术" type="TextureRect" parent="剧情UI布局/来电手机UI" unique_id=1293412794]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("31_story_call_panel")
+expand_mode = 1
+
+[node name="手机屏幕" type="Control" parent="剧情UI布局/来电手机UI" unique_id=1108094787]
+anchors_preset = 0
+offset_left = 406.0
+offset_top = 132.0
+offset_right = 771.0
+offset_bottom = 571.0
+
+[node name="头像框" type="Panel" parent="剧情UI布局/来电手机UI/手机屏幕" unique_id=464161647]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 54.0
+offset_right = 224.0
+offset_bottom = 138.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_story_phone_avatar")
+
+[node name="李智妍头像" type="TextureRect" parent="剧情UI布局/来电手机UI/手机屏幕/头像框" unique_id=262470543]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_story_li_avatar")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="联系人姓名" type="Label" parent="剧情UI布局/来电手机UI/手机屏幕" unique_id=1139806569]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 146.0
+offset_right = 341.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0.490196, 0.862745, 0.980392, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 20
+text = "李智妍"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="通话状态" type="Label" parent="剧情UI布局/来电手机UI/手机屏幕" unique_id=676792172]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 178.0
+offset_right = 341.0
+offset_bottom = 206.0
+theme_override_colors/font_color = Color(0.815686, 0.878431, 0.898039, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 12
+text = "语音来电……"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="通话状态点" type="Label" parent="剧情UI布局/来电手机UI/手机屏幕" unique_id=518399389]
+visible = false
+layout_mode = 0
+offset_left = 300.0
+offset_top = 15.0
+offset_right = 338.0
+offset_bottom = 41.0
+theme_override_colors/font_color = Color(0.3876033, 0.6917197, 0.3304177, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 17
+text = "●"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="通话正文" type="RichTextLabel" parent="剧情UI布局/来电手机UI/手机屏幕" unique_id=318131569]
+visible = false
+layout_mode = 0
+offset_left = 22.0
+offset_top = 98.0
+offset_right = 343.0
+offset_bottom = 282.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.933333, 0.972549, 0.980392, 1)
+theme_override_constants/line_separation = 6
+theme_override_fonts/normal_font = ExtResource("8_font")
+theme_override_fonts/bold_font = ExtResource("8_font")
+theme_override_fonts/italics_font = ExtResource("8_font")
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 3
+language = "zh"
+
+[node name="通话选项" type="VBoxContainer" parent="剧情UI布局/来电手机UI/手机屏幕" unique_id=146175319]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 176.0
+offset_right = 343.0
+offset_bottom = 326.0
+theme_override_constants/separation = 8
+
+[node name="继续提示" type="Label" parent="剧情UI布局/来电手机UI/手机屏幕" unique_id=95225121]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 286.0
+offset_right = 343.0
+offset_bottom = 308.0
+theme_override_colors/font_color = Color(0.815686, 0.878431, 0.898039, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 15
+text = "点击 / space 继续▸"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="休息时间" type="RichTextLabel" parent="剧情UI布局/来电手机UI/手机屏幕" unique_id=2037326247]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 226.0
+offset_right = 333.0
+offset_bottom = 288.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.815686, 0.878431, 0.898039, 1)
+theme_override_fonts/normal_font = ExtResource("8_font")
+theme_override_fonts/bold_font = ExtResource("8_font")
+theme_override_fonts/italics_font = ExtResource("8_font")
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+bbcode_enabled = true
+text = "[center][color=#ED5FA8]组间休息 · 16:00—17:00[/color][/center]"
+scroll_active = false
+
+[node name="来电中提示" type="Label" parent="剧情UI布局/来电手机UI/手机屏幕" unique_id=562832714]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 286.0
+offset_right = 333.0
+offset_bottom = 310.0
+theme_override_colors/font_color = Color(0.815686, 0.878431, 0.898039, 1)
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 11
+text = "来电……"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="拒接内心气泡" type="Control" parent="剧情UI布局/来电手机UI" unique_id=773655133]
+anchors_preset = 0
+offset_left = 244.0
+offset_top = 278.0
+offset_right = 434.0
+offset_bottom = 421.0
+mouse_filter = 2
+
+[node name="气泡美术" type="TextureRect" parent="剧情UI布局/来电手机UI/拒接内心气泡" unique_id=1128661048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_story_thought")
+expand_mode = 1
+flip_h = true
+
+[node name="内心活动" type="Label" parent="剧情UI布局/来电手机UI/拒接内心气泡" unique_id=1670448387]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 27.0
+offset_right = 167.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.290196, 0.27451, 0.329412, 1)
+theme_override_constants/line_spacing = 2
+theme_override_fonts/font = SubResource("FontVariation_story_italic")
+theme_override_font_sizes/font_size = 20
+text = "能不能尊重一下
+我的休息时间啊！"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="接听内心气泡" type="Control" parent="剧情UI布局/来电手机UI" unique_id=1603998883]
+anchors_preset = 0
+offset_left = 718.0
+offset_top = 278.0
+offset_right = 908.0
+offset_bottom = 421.0
+mouse_filter = 2
+
+[node name="气泡美术" type="TextureRect" parent="剧情UI布局/来电手机UI/接听内心气泡" unique_id=49367649]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_story_thought")
+expand_mode = 1
+
+[node name="内心活动" type="Label" parent="剧情UI布局/来电手机UI/接听内心气泡" unique_id=1114380480]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 45.0
+offset_right = 169.0
+offset_bottom = 101.0
+theme_override_colors/font_color = Color(0.290196, 0.27451, 0.329412, 1)
+theme_override_constants/line_spacing = 2
+theme_override_fonts/font = SubResource("FontVariation_story_italic")
+theme_override_font_sizes/font_size = 20
+text = "该不会有什么急事？"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="拒接按钮美术" type="TextureRect" parent="剧情UI布局/来电手机UI" unique_id=1758645040]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("34_story_reject")
+expand_mode = 1
+
+[node name="接听按钮美术" type="TextureRect" parent="剧情UI布局/来电手机UI" unique_id=476949952]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("35_story_accept")
+expand_mode = 1
+
+[node name="挂断按钮美术" type="TextureRect" parent="剧情UI布局/来电手机UI" unique_id=620273388]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("36_story_hangup")
+expand_mode = 1
+
+[node name="拒接热区" type="Button" parent="剧情UI布局/来电手机UI" unique_id=1135006790]
+layout_mode = 0
+offset_left = 434.0
+offset_top = 430.0
+offset_right = 530.0
+offset_bottom = 548.0
+focus_mode = 0
+flat = true
+
+[node name="接听热区" type="Button" parent="剧情UI布局/来电手机UI" unique_id=1420406941]
+layout_mode = 0
+offset_left = 642.0
+offset_top = 430.0
+offset_right = 738.0
+offset_bottom = 548.0
+focus_mode = 0
+flat = true
+
+[node name="共享词条笔记" parent="." unique_id=1970358335 instance=ExtResource("41_glossary")]
+
+[node name="词条叠放区" parent="共享词条笔记" index="1"]
+anchors_preset = 0
+
+[node name="词条_mimeowwork" parent="共享词条笔记/词条叠放区" index="0"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_mimeowwork" index="1"]
+offset_left = 384.48718
+offset_top = 20.512821
+offset_right = 452.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_mimeowwork" index="2"]
+offset_left = 460.1282
+offset_top = 7.6923084
+offset_right = 670.12823
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_mimeowwork" index="4"]
+offset_right = 648.71796
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+text = "[color=#ED5FA8]MimeowWork[/color] 是Mimeow Entertainment推出的一款面向企业和团队的智能办公协同与即时通讯平台。它结合了大家熟悉的 MimeowTalk 聊天界面风格与各种企业管理工具，支持通过互联网数据（Wi-Fi 或蜂窝网络）传输的网络语音通话。
+
+在MimeowWork上，每个人都可以直接看到同事的一系列基础职业信息，[color=#ED5FA8]其中包括工作状态与出勤／工作时间相关信息[/color]。
+[color=#ED5FA8][b]·[/b][/color]系统可以直观显示同事当前是否处于“工作时间”内；如果同事已经打卡下班，其状态会发生相应改变，提醒其他人避免在非工作时间打扰。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_mimeowwork" index="5"]
+visible = false
+text = ""
+
+[node name="词条_ar" parent="共享词条笔记/词条叠放区" index="1"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_ar" index="1"]
+offset_left = 79.48719
+offset_top = 20.512821
+offset_right = 147.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_ar" index="2"]
+offset_left = 155.1282
+offset_top = 7.6923084
+offset_right = 365.12817
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_ar" index="3"]
+offset_left = 58.974342
+offset_top = 111.589745
+offset_right = 678.97437
+offset_bottom = 159.58975
+theme_override_colors/font_color = Color(0.9019608, 0.21176471, 0.20784314, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_ar" index="4"]
+offset_left = 61.538452
+offset_bottom = 446.20514
+theme_override_font_sizes/normal_font_size = 16
+text = "[color=#e63635]A&R 部门[/color]不仅负责传统的歌曲收整，还主导着艺人的音乐概念定位、制作与视觉统筹。
+
+[color=#e63635]A&R 协调专员[/color]是部门的中坚力量，负责执行级别的全流程跟进。除了向海内外版权代理发 Pitching（曲单）、筛选成百上千首 Demo、组织歌词征集这些对外协调的工作，[color=#e63635]还要全程跟进录音室、指导配唱[/color]，并对接后期混音与母带制作。
+
+[color=#e63635]A&R 助理[/color]是部门最基础的职级，通常由实习生担任，处理行政基础事务。如管理音乐版权资料库、整理 Demo 歌词文本、[color=#e63635]协调录音室档期[/color]、为海外制作人处理差旅签证，以及协助完成专辑内页（Credits）的版权信息登记。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_ar" index="5"]
+visible = false
+text = ""
+
+[node name="词条_demo" parent="共享词条笔记/词条叠放区" index="2"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_demo" index="1"]
+offset_left = 384.48718
+offset_top = 20.512821
+offset_right = 452.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_demo" index="2"]
+offset_left = 460.1282
+offset_top = 7.6923084
+offset_right = 670.12823
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+text = "Demo"
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_demo" index="3"]
+theme_override_colors/font_color = Color(0.7352801, 0.1552527, 0.48529792, 1)
+text = "试听样带（Demo）"
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_demo" index="4"]
+offset_right = 644.87177
+theme_override_font_sizes/normal_font_size = 18
+text = "[color=#bb287c][b]Demo（试听样带）[/b][/color]：歌曲正式录制前由作曲家制作的原始音乐雏形，用于向公司及艺人展示歌曲的旋律与基本结构。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_demo" index="5"]
+visible = false
+text = ""
+
+[node name="词条_guide" parent="共享词条笔记/词条叠放区" index="3"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_guide" index="1"]
+offset_left = 79.48719
+offset_top = 20.512821
+offset_right = 147.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_guide" index="2"]
+offset_left = 155.1282
+offset_top = 7.6923084
+offset_right = 365.12817
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_guide" index="3"]
+offset_left = 52.564087
+offset_top = 111.69232
+offset_right = 672.5641
+offset_bottom = 159.69232
+theme_override_colors/font_color = Color(0.16736668, 0.6959332, 0.6105222, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_guide" index="4"]
+offset_left = 62.820496
+offset_top = 265.53848
+offset_right = 665.3846
+offset_bottom = 395.53848
+theme_override_font_sizes/normal_font_size = 18
+text = "[color=#2bb19c][b]指引人声（Guide Vocal）[/b][/color]：由专业和声歌手或制作人提前录制好的“示范演唱版本”。艺人在未分配 Part 前，需要以此为标准精确模仿发音、咬字与呼吸节奏。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_guide" index="5"]
+visible = false
+text = ""
+
+[node name="词条_vocal_training" parent="共享词条笔记/词条叠放区" index="4"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_vocal_training" index="1"]
+offset_left = 384.48718
+offset_top = 20.512821
+offset_right = 452.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_vocal_training" index="2"]
+offset_left = 460.1282
+offset_top = 7.6923084
+offset_right = 678.1282
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+text = "     1:1 
+Vocal Training"
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_vocal_training" index="4"]
+offset_right = 647.436
+theme_override_font_sizes/normal_font_size = 18
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_vocal_training" index="5"]
+visible = false
+text = ""
+
+[node name="词条_target_note" parent="共享词条笔记/词条叠放区" index="5"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_target_note" index="1"]
+offset_left = 79.48719
+offset_top = 20.512821
+offset_right = 147.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_target_note" index="2"]
+offset_left = 155.1282
+offset_top = 7.6923084
+offset_right = 365.12817
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_target_note" index="3"]
+offset_left = 56.41024
+offset_top = 113.076935
+offset_right = 676.4102
+offset_bottom = 161.07693
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_target_note" index="4"]
+offset_left = 67.94873
+offset_top = 219.48721
+theme_override_font_sizes/normal_font_size = 16
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_target_note" index="5"]
+visible = false
+text = ""
+
+[node name="词条_booth" parent="共享词条笔记/词条叠放区" index="6"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_booth" index="1"]
+offset_left = 384.48718
+offset_top = 20.512821
+offset_right = 452.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_booth" index="2"]
+offset_left = 460.1282
+offset_top = 7.6923084
+offset_right = 670.12823
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_booth" index="3"]
+theme_override_colors/font_color = Color(0.88284004, 0.42985865, 0.37642685, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_booth" index="4"]
+offset_right = 650.00006
+theme_override_font_sizes/normal_font_size = 16
+text = "[color=#e16e60][b]Booth（录音间）[/b][/color]：录音棚里与控制室以玻璃和隔音墙隔开的封闭收音空间，成员在里面单独演唱、单独收音。制作人不进 Booth，坐在控制台前透过玻璃和内线对讲实时监听、指挥录音间内的一切——所以走进 Booth 的那一刻，成员与外界之间只剩声音。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_booth" index="5"]
+visible = false
+text = ""
+
+[node name="词条_jayden" parent="共享词条笔记/词条叠放区" index="7"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_jayden" index="1"]
+offset_left = 79.48719
+offset_top = 20.512821
+offset_right = 147.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_jayden" index="2"]
+offset_left = 155.1282
+offset_top = 7.6923084
+offset_right = 365.12817
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_jayden" index="3"]
+offset_left = 60.256393
+offset_top = 109.33331
+offset_right = 497.1795
+offset_bottom = 157.33331
+theme_override_colors/font_color = Color(0.24657089, 0.62231565, 0.9726152, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_jayden" index="4"]
+offset_left = 58.974342
+offset_top = 261.89743
+offset_right = 678.97437
+offset_bottom = 381.89743
+text = "[color=#3f9ff8][b]JAYDEN[/b][/color]，本名车宰亨，男团ELEVEN的韩国籍成员，定位是门面＋ACE，毫无争议的人气top。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_jayden" index="5"]
+visible = false
+
+[node name="词条_eleven" parent="共享词条笔记/词条叠放区" index="8"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_eleven" index="1"]
+offset_left = 384.48718
+offset_top = 20.512821
+offset_right = 452.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_eleven" index="2"]
+offset_left = 460.1282
+offset_top = 7.6923084
+offset_right = 670.12823
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_eleven" index="3"]
+theme_override_colors/font_color = Color(0.96084195, 0.5731081, 0.75506765, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_eleven" index="4"]
+offset_right = 647.436
+text = "[color=#f592c1][b]ELEVEN[/b][/color]，为 Mimeow 娱乐于四年前推出的十一人男子音乐组合，由 JAYDEN 担任总队长。截至目前，ELEVEN 在 K-POP 界处于男女团综合断层顶流、第五代领军者的绝对统治地位，在整个亚洲市场的音源综合数据都是断层级别，毫无疑问的现象级爆曲制造机。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_eleven" index="5"]
+visible = false
+
+[node name="词条_culture" parent="共享词条笔记/词条叠放区" index="9"]
+anchors_preset = 0
+
+[node name="检索编号" parent="共享词条笔记/词条叠放区/词条_culture" index="1"]
+offset_left = 79.48719
+offset_top = 20.512821
+offset_right = 147.48718
+offset_bottom = 44.51282
+theme_override_fonts/font = ExtResource("21_ard85")
+theme_override_font_sizes/font_size = 16
+
+[node name="检索名称" parent="共享词条笔记/词条叠放区/词条_culture" index="2"]
+offset_left = 155.1282
+offset_top = 7.6923084
+offset_right = 365.12817
+offset_bottom = 49.692307
+theme_override_colors/font_color = Color(0.03, 0.011999999, 0.021300005, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="标题" parent="共享词条笔记/词条叠放区/词条_culture" index="3"]
+offset_left = 62.820496
+offset_top = 109.43591
+offset_right = 590.7692
+offset_bottom = 158.71799
+theme_override_colors/font_color = Color(0.22248945, 0.23316395, 0.7176906, 1)
+
+[node name="正文" parent="共享词条笔记/词条叠放区/词条_culture" index="4"]
+offset_left = 58.974342
+offset_top = 182.51288
+offset_right = 674.35895
+offset_bottom = 444.05133
+theme_override_font_sizes/normal_font_size = 13
+text = "[color=#393bb7]职场文化。[/color]在韩国职场文化中，对外沟通（对第三方）的称呼有一套非常严格的“客体敬语”规则。如果不加敬称，会被认为极其失礼，甚至会直接损害自家艺人和公司的形象。在称呼艺人时，最标准的称呼就是［艺人名字］＋님（Nim／先生／女士／老师）的结构——无论艺人年纪多大，这都是最安全、最显尊重的叫法，常用于邮件、正式通知或初次合作。［艺人名字］＋씨（Xi／氏）的结构通常用于平辈或对年纪比自己小的艺人。
+
+地位特别高的艺人（如top团核心、solo巨星、出道多年的资深大前辈）在歌曲制作上拥有极高的话语权，也有可能让A&R工作人员感到非常棘手或被“刁难”。这里的“刁难”在KPOP圈内很少表现为影视剧里那种低级的泼水、骂人——因为这在高度透明的韩国娱乐圈极易被曝光——更多是在专业和工作标准上的“高难度折磨”：一个典型的情况就是顶流艺人对自己的声音和音乐极为挑剔。在录音棚里，艺人可能会因为一个音符的呼吸声不完美，要求 A&R 和录音导演录制几十次，甚至在后期混音阶段，反复让A&R找海外制作人修改十几版。这对A&R的精力和跨国沟通能力是极大的摧残。"
+
+[node name="页脚" parent="共享词条笔记/词条叠放区/词条_culture" index="5"]
+visible = false
+
+[node name="抽出卡片" parent="共享词条笔记/沉浸预览" index="1"]
+anchors_preset = 0
+
+[editable path="共享词条笔记"]

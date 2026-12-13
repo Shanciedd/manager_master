@@ -1,0 +1,1077 @@
+[gd_scene format=3 uid="uid://ccreup1ssi3xc"]
+
+[ext_resource type="Script" path="res://scripts/phase_02/phase_02_glossary_view.gd" id="1_script"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="2_font"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/glossary_cards/001_mimeowwork.png" id="3_mimeowwork"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/glossary_cards/002_ar.png" id="4_ar"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/glossary_cards/003_demo.png" id="5_demo"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/glossary_cards/004_guide_vocal.png" id="6_guide"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/glossary_cards/005_vocal_training.png" id="7_vocal"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/glossary_cards/006_target_note.png" id="8_target"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/glossary_cards/007_booth.png" id="9_booth"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/glossary_cards/008_jayden.png" id="10_jayden"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/glossary_cards/009_eleven.png" id="11_eleven"]
+[ext_resource type="Texture2D" path="res://Asset/phase_02/glossary_cards/010_culture.png" id="12_culture"]
+[ext_resource type="Texture2D" path="res://Asset/UI/聊天框/chacha.png" id="13_close"]
+[ext_resource type="Shader" uid="uid://btnak0uxl37y7" path="res://scripts/phase_02/phone_background_blur.gdshader" id="14_blur"]
+
+[sub_resource type="FontVariation" id="FontVariation_bold"]
+base_font = ExtResource("2_font")
+variation_embolden = 0.75
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_preview_blur"]
+shader = ExtResource("14_blur")
+shader_parameter/blur_lod = 4.2
+
+[node name="共享词条笔记" type="Control"]
+z_index = 600
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_script")
+
+[node name="笔记内页底色" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.964706, 0.94902, 0.901961, 1)
+
+[node name="词条叠放区" type="Control" parent="."]
+layout_mode = 0
+offset_left = 302.0
+offset_top = 9.0
+offset_right = 1005.0
+offset_bottom = 529.0
+scale = Vector2(0.78, 0.78)
+mouse_filter = 2
+
+[node name="词条_mimeowwork" type="Control" parent="词条叠放区"]
+layout_mode = 0
+offset_right = 703.0
+offset_bottom = 520.0
+mouse_filter = 2
+
+[node name="非文字卡片底图" type="TextureRect" parent="词条叠放区/词条_mimeowwork"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_mimeowwork")
+expand_mode = 1
+
+[node name="检索编号" type="Label" parent="词条叠放区/词条_mimeowwork"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = 22.0
+offset_right = 457.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.129412, 0.117647, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "NO. 001"
+
+[node name="检索名称" type="Label" parent="词条叠放区/词条_mimeowwork"]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 10.0
+offset_right = 663.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 18
+text = "MimeowWork"
+vertical_alignment = 1
+
+[node name="标题" type="Label" parent="词条叠放区/词条_mimeowwork"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 25
+text = "MimeowWork"
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="词条叠放区/词条_mimeowwork"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 184.0
+offset_right = 660.0
+offset_bottom = 454.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.141176, 0.133333, 0.12549, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_fonts/bold_font = SubResource("FontVariation_bold")
+theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/bold_font_size = 13
+bbcode_enabled = true
+text = "[color=#ED5FA8][b]MimeowWork[/b][/color] 是韩国 Mimeow 公司推出的一款面向企业和团队的智能办公协同与即时通讯平台。它结合了大家熟悉的 MimeowTalk 聊天界面风格与各种企业管理工具，支持通过互联网数据（Wi-Fi 或蜂窝网络）传输的网络语音通话。\n\n在 MimeowWork 上，每个人都可以直接看到同事的一系列基础职业信息，[color=#ED5FA8][b]其中包括工作状态与出勤／工作时间相关信息[/b][/color]。\n· 系统可以直观显示同事当前是否处于“工作时间”内；如果同事已经打卡下班，其状态会发生相应改变，提醒其他人避免在非工作时间打扰。\n· 通过集成的日历功能，同事之间可以互相查看彼此的日程安排和空闲时段，以便于安排会议和协作。"
+scroll_active = false
+autowrap_mode = 2
+
+[node name="页脚" type="Label" parent="词条叠放区/词条_mimeowwork"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 463.0
+offset_right = 300.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.152941, 0.137255, 0.133333, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 7
+text = "INSPIRING TICKET · ARCHIVE EDITION"
+
+[node name="检索标" type="Button" parent="词条叠放区/词条_mimeowwork"]
+layout_mode = 0
+offset_left = 351.0
+offset_top = 0.0
+offset_right = 657.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="词条_ar" type="Control" parent="词条叠放区"]
+z_index = 1
+layout_mode = 0
+offset_top = 32.0
+offset_right = 703.0
+offset_bottom = 552.0
+mouse_filter = 2
+
+[node name="非文字卡片底图" type="TextureRect" parent="词条叠放区/词条_ar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_ar")
+expand_mode = 1
+
+[node name="检索编号" type="Label" parent="词条叠放区/词条_ar"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 22.0
+offset_right = 152.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.129412, 0.117647, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "NO. 002"
+
+[node name="检索名称" type="Label" parent="词条叠放区/词条_ar"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 10.0
+offset_right = 358.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 18
+text = "A&R"
+vertical_alignment = 1
+
+[node name="标题" type="Label" parent="词条叠放区/词条_ar"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 25
+text = "A&R 部门"
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="词条叠放区/词条_ar"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 184.0
+offset_right = 660.0
+offset_bottom = 454.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.141176, 0.133333, 0.12549, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_fonts/bold_font = SubResource("FontVariation_bold")
+theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/bold_font_size = 13
+bbcode_enabled = true
+text = "[color=#ED5FA8][b]A&R 部门[/b][/color]不仅负责传统的歌曲收整，还主导着艺人的音乐概念定位、制作与视觉统筹。\n\n[color=#ED5FA8][b]A&R 协调专员[/b][/color]是部门的中坚力量，负责执行级别的全流程跟进。除了向海内外版权代理发 Pitching（曲单）、筛选成百上千首 Demo、组织歌词征集这些对外协调的工作，[color=#ED5FA8][b]还要全程跟进录音室、指导配唱[/b][/color]，并对接后期混音与母带制作。\n\n[color=#ED5FA8][b]A&R 助理[/b][/color]是部门最基础的职级，通常由实习生担任，处理行政基础事务。如管理音乐版权资料库、整理 Demo 歌词文本、[color=#ED5FA8][b]协调录音室档期[/b][/color]、为海外制作人处理差旅签证，以及协助完成专辑内页（Credits）的版权信息登记。"
+scroll_active = false
+autowrap_mode = 2
+
+[node name="页脚" type="Label" parent="词条叠放区/词条_ar"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 463.0
+offset_right = 300.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.152941, 0.137255, 0.133333, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 7
+text = "INSPIRING TICKET · ARCHIVE EDITION"
+
+[node name="检索标" type="Button" parent="词条叠放区/词条_ar"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 0.0
+offset_right = 352.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="词条_demo" type="Control" parent="词条叠放区"]
+z_index = 2
+layout_mode = 0
+offset_top = 64.0
+offset_right = 703.0
+offset_bottom = 584.0
+mouse_filter = 2
+
+[node name="非文字卡片底图" type="TextureRect" parent="词条叠放区/词条_demo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_demo")
+expand_mode = 1
+
+[node name="检索编号" type="Label" parent="词条叠放区/词条_demo"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = 22.0
+offset_right = 457.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.129412, 0.117647, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "NO. 003"
+
+[node name="检索名称" type="Label" parent="词条叠放区/词条_demo"]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 10.0
+offset_right = 663.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 18
+text = "demo"
+vertical_alignment = 1
+
+[node name="标题" type="Label" parent="词条叠放区/词条_demo"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 25
+text = "试听样带（demo）"
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="词条叠放区/词条_demo"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 274.0
+offset_right = 660.0
+offset_bottom = 404.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.141176, 0.133333, 0.12549, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_fonts/bold_font = SubResource("FontVariation_bold")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+bbcode_enabled = true
+text = "[color=#ED5FA8][b]demo（试听样带）[/b][/color]：歌曲正式录制前由作曲家制作的原始音乐雏形，用于向公司及艺人展示歌曲的旋律与基本结构。"
+scroll_active = false
+autowrap_mode = 2
+
+[node name="页脚" type="Label" parent="词条叠放区/词条_demo"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 463.0
+offset_right = 300.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.152941, 0.137255, 0.133333, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 7
+text = "INSPIRING TICKET · ARCHIVE EDITION"
+
+[node name="检索标" type="Button" parent="词条叠放区/词条_demo"]
+layout_mode = 0
+offset_left = 351.0
+offset_top = 0.0
+offset_right = 657.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="词条_guide" type="Control" parent="词条叠放区"]
+z_index = 3
+layout_mode = 0
+offset_top = 96.0
+offset_right = 703.0
+offset_bottom = 616.0
+mouse_filter = 2
+
+[node name="非文字卡片底图" type="TextureRect" parent="词条叠放区/词条_guide"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_guide")
+expand_mode = 1
+
+[node name="检索编号" type="Label" parent="词条叠放区/词条_guide"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 22.0
+offset_right = 152.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.129412, 0.117647, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "NO. 004"
+
+[node name="检索名称" type="Label" parent="词条叠放区/词条_guide"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 10.0
+offset_right = 358.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 18
+text = "Guide Vocal"
+vertical_alignment = 1
+
+[node name="标题" type="Label" parent="词条叠放区/词条_guide"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 25
+text = "指引人声（Guide Vocal）"
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="词条叠放区/词条_guide"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 274.0
+offset_right = 660.0
+offset_bottom = 404.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.141176, 0.133333, 0.12549, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_fonts/bold_font = SubResource("FontVariation_bold")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+bbcode_enabled = true
+text = "[color=#ED5FA8][b]指引人声（Guide Vocal）[/b][/color]：由专业和声歌手或制作人提前录制好的“示范演唱版本”。艺人在未分配 Part 前，需要以此为标准精确模仿发音、咬字与呼吸节奏。"
+scroll_active = false
+autowrap_mode = 2
+
+[node name="页脚" type="Label" parent="词条叠放区/词条_guide"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 463.0
+offset_right = 300.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.152941, 0.137255, 0.133333, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 7
+text = "INSPIRING TICKET · ARCHIVE EDITION"
+
+[node name="检索标" type="Button" parent="词条叠放区/词条_guide"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 0.0
+offset_right = 352.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="词条_vocal_training" type="Control" parent="词条叠放区"]
+z_index = 4
+layout_mode = 0
+offset_top = 128.0
+offset_right = 703.0
+offset_bottom = 648.0
+mouse_filter = 2
+
+[node name="非文字卡片底图" type="TextureRect" parent="词条叠放区/词条_vocal_training"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("7_vocal")
+expand_mode = 1
+
+[node name="检索编号" type="Label" parent="词条叠放区/词条_vocal_training"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = 22.0
+offset_right = 457.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.129412, 0.117647, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "NO. 005"
+
+[node name="检索名称" type="Label" parent="词条叠放区/词条_vocal_training"]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 10.0
+offset_right = 663.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 18
+text = "1:1 Vocal Training"
+vertical_alignment = 1
+
+[node name="标题" type="Label" parent="词条叠放区/词条_vocal_training"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 25
+text = "1:1个人声乐课（1:1 Vocal Training）"
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="词条叠放区/词条_vocal_training"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 274.0
+offset_right = 660.0
+offset_bottom = 404.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.141176, 0.133333, 0.12549, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_fonts/bold_font = SubResource("FontVariation_bold")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+bbcode_enabled = true
+text = "[color=#ED5FA8][b]1:1个人声乐课（1:1 Vocal Training）[/b][/color]：出道筹备期针对成员音色特点进行的单人高强度训练。在分 Part 前，每位成员均需独立跟唱并磨合整首歌曲。"
+scroll_active = false
+autowrap_mode = 2
+
+[node name="页脚" type="Label" parent="词条叠放区/词条_vocal_training"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 463.0
+offset_right = 300.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.152941, 0.137255, 0.133333, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 7
+text = "INSPIRING TICKET · ARCHIVE EDITION"
+
+[node name="检索标" type="Button" parent="词条叠放区/词条_vocal_training"]
+layout_mode = 0
+offset_left = 351.0
+offset_top = 0.0
+offset_right = 657.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="词条_target_note" type="Control" parent="词条叠放区"]
+z_index = 5
+layout_mode = 0
+offset_top = 160.0
+offset_right = 703.0
+offset_bottom = 680.0
+mouse_filter = 2
+
+[node name="非文字卡片底图" type="TextureRect" parent="词条叠放区/词条_target_note"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("8_target")
+expand_mode = 1
+
+[node name="检索编号" type="Label" parent="词条叠放区/词条_target_note"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 22.0
+offset_right = 152.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.129412, 0.117647, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "NO. 006"
+
+[node name="检索名称" type="Label" parent="词条叠放区/词条_target_note"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 10.0
+offset_right = 358.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 18
+text = "Target note"
+vertical_alignment = 1
+
+[node name="标题" type="Label" parent="词条叠放区/词条_target_note"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 25
+text = "目标音（Target note）"
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="词条叠放区/词条_target_note"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 250.0
+offset_right = 660.0
+offset_bottom = 418.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.141176, 0.133333, 0.12549, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_fonts/bold_font = SubResource("FontVariation_bold")
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+text = "[color=#ED5FA8][b]Target note（目标音）[/b][/color]：一句旋律中由制作人预先指定、要求演唱者必须标准命中的关键音，通常设在句子起音或最高音处。录音考核时，target note 是检验成员音准控制与旋律走向理解的标尺——音准偏低、咬字习惯性向下滑音解决，都会被判定为失误。"
+scroll_active = false
+autowrap_mode = 2
+
+[node name="页脚" type="Label" parent="词条叠放区/词条_target_note"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 463.0
+offset_right = 300.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.152941, 0.137255, 0.133333, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 7
+text = "INSPIRING TICKET · ARCHIVE EDITION"
+
+[node name="检索标" type="Button" parent="词条叠放区/词条_target_note"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 0.0
+offset_right = 352.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="词条_booth" type="Control" parent="词条叠放区"]
+z_index = 6
+layout_mode = 0
+offset_top = 192.0
+offset_right = 703.0
+offset_bottom = 712.0
+mouse_filter = 2
+
+[node name="非文字卡片底图" type="TextureRect" parent="词条叠放区/词条_booth"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("9_booth")
+expand_mode = 1
+
+[node name="检索编号" type="Label" parent="词条叠放区/词条_booth"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = 22.0
+offset_right = 457.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.129412, 0.117647, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "NO. 007"
+
+[node name="检索名称" type="Label" parent="词条叠放区/词条_booth"]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 10.0
+offset_right = 663.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 18
+text = "Booth"
+vertical_alignment = 1
+
+[node name="标题" type="Label" parent="词条叠放区/词条_booth"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 25
+text = "录音间（Booth）"
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="词条叠放区/词条_booth"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 250.0
+offset_right = 660.0
+offset_bottom = 418.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.141176, 0.133333, 0.12549, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_fonts/bold_font = SubResource("FontVariation_bold")
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+text = "[color=#ED5FA8][b]Booth（录音间）[/b][/color]：录音棚里与控制室以玻璃和隔音墙隔开的封闭收音空间，成员在里面单独演唱、单独收音。制作人不进 Booth，坐在控制台前透过玻璃和内线对讲实时监听、指挥录音间内的一切——所以走进 Booth 的那一刻，成员与外界之间只剩声音。"
+scroll_active = false
+autowrap_mode = 2
+
+[node name="页脚" type="Label" parent="词条叠放区/词条_booth"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 463.0
+offset_right = 300.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.152941, 0.137255, 0.133333, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 7
+text = "INSPIRING TICKET · ARCHIVE EDITION"
+
+[node name="检索标" type="Button" parent="词条叠放区/词条_booth"]
+layout_mode = 0
+offset_left = 351.0
+offset_top = 0.0
+offset_right = 657.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="词条_jayden" type="Control" parent="词条叠放区"]
+z_index = 7
+layout_mode = 0
+offset_top = 224.0
+offset_right = 703.0
+offset_bottom = 744.0
+mouse_filter = 2
+
+[node name="非文字卡片底图" type="TextureRect" parent="词条叠放区/词条_jayden"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_jayden")
+expand_mode = 1
+
+[node name="检索编号" type="Label" parent="词条叠放区/词条_jayden"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 22.0
+offset_right = 152.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.129412, 0.117647, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "NO. 008"
+
+[node name="检索名称" type="Label" parent="词条叠放区/词条_jayden"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 10.0
+offset_right = 358.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 18
+text = "JAYDEN"
+vertical_alignment = 1
+
+[node name="标题" type="Label" parent="词条叠放区/词条_jayden"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 25
+text = "JAYDEN"
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="词条叠放区/词条_jayden"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 274.0
+offset_right = 660.0
+offset_bottom = 394.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.141176, 0.133333, 0.12549, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_fonts/bold_font = SubResource("FontVariation_bold")
+theme_override_font_sizes/normal_font_size = 16
+theme_override_font_sizes/bold_font_size = 16
+bbcode_enabled = true
+text = "[color=#ED5FA8][b]JAYDEN[/b][/color]，本名车宰亨，男团 ELEVEN 的韩国籍成员，定位是门面＋ACE，毫无争议的人气 top。"
+scroll_active = false
+autowrap_mode = 2
+
+[node name="页脚" type="Label" parent="词条叠放区/词条_jayden"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 463.0
+offset_right = 300.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.152941, 0.137255, 0.133333, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 7
+text = "INSPIRING TICKET · ARCHIVE EDITION"
+
+[node name="检索标" type="Button" parent="词条叠放区/词条_jayden"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 0.0
+offset_right = 352.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="词条_eleven" type="Control" parent="词条叠放区"]
+z_index = 8
+layout_mode = 0
+offset_top = 256.0
+offset_right = 703.0
+offset_bottom = 776.0
+mouse_filter = 2
+
+[node name="非文字卡片底图" type="TextureRect" parent="词条叠放区/词条_eleven"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("11_eleven")
+expand_mode = 1
+
+[node name="检索编号" type="Label" parent="词条叠放区/词条_eleven"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = 22.0
+offset_right = 457.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.129412, 0.117647, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "NO. 009"
+
+[node name="检索名称" type="Label" parent="词条叠放区/词条_eleven"]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 10.0
+offset_right = 663.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 18
+text = "ELEVEN"
+vertical_alignment = 1
+
+[node name="标题" type="Label" parent="词条叠放区/词条_eleven"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 25
+text = "ELEVEN"
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="词条叠放区/词条_eleven"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 250.0
+offset_right = 660.0
+offset_bottom = 418.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.141176, 0.133333, 0.12549, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_fonts/bold_font = SubResource("FontVariation_bold")
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+text = "[color=#ED5FA8][b]ELEVEN[/b][/color]，为 Mimeow 娱乐于四年前推出的十一人男子音乐组合，由 JAYDEN 担任总队长。截至目前，ELEVEN 在 K-POP 界处于男女团综合断层顶流、第五代领军者的绝对统治地位，在整个亚洲市场的音源综合数据都是断层级别，毫无疑问的现象级爆曲制造机。"
+scroll_active = false
+autowrap_mode = 2
+
+[node name="页脚" type="Label" parent="词条叠放区/词条_eleven"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 463.0
+offset_right = 300.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.152941, 0.137255, 0.133333, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 7
+text = "INSPIRING TICKET · ARCHIVE EDITION"
+
+[node name="检索标" type="Button" parent="词条叠放区/词条_eleven"]
+layout_mode = 0
+offset_left = 351.0
+offset_top = 0.0
+offset_right = 657.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="词条_culture" type="Control" parent="词条叠放区"]
+z_index = 9
+layout_mode = 0
+offset_top = 288.0
+offset_right = 703.0
+offset_bottom = 808.0
+mouse_filter = 2
+
+[node name="非文字卡片底图" type="TextureRect" parent="词条叠放区/词条_culture"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("12_culture")
+expand_mode = 1
+
+[node name="检索编号" type="Label" parent="词条叠放区/词条_culture"]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 22.0
+offset_right = 152.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.129412, 0.117647, 0.109804, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 10
+text = "NO. 010"
+
+[node name="检索名称" type="Label" parent="词条叠放区/词条_culture"]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 10.0
+offset_right = 358.0
+offset_bottom = 52.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 18
+text = "职场文化"
+vertical_alignment = 1
+
+[node name="标题" type="Label" parent="词条叠放区/词条_culture"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 112.0
+offset_right = 660.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.929412, 0.372549, 0.658824, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 25
+text = "职场文化"
+vertical_alignment = 1
+
+[node name="正文" type="RichTextLabel" parent="词条叠放区/词条_culture"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 198.0
+offset_right = 660.0
+offset_bottom = 470.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.141176, 0.133333, 0.12549, 1)
+theme_override_constants/line_separation = 4
+theme_override_fonts/normal_font = ExtResource("2_font")
+theme_override_fonts/bold_font = SubResource("FontVariation_bold")
+theme_override_font_sizes/normal_font_size = 10
+theme_override_font_sizes/bold_font_size = 10
+bbcode_enabled = true
+text = "[color=#ED5FA8][b]职场文化。[/b][/color]在韩国职场文化中，对外沟通（对第三方）的称呼有一套非常严格的“客体敬语”规则。如果不加敬称，会被认为极其失礼，甚至会直接损害自家艺人和公司的形象。在称呼艺人时，最标准的称呼就是［艺人名字］＋님（Nim／先生／女士／老师）的结构——无论艺人年纪多大，这都是最安全、最显尊重的叫法，常用于邮件、正式通知或初次合作。［艺人名字］＋씨（Xi／氏）的结构通常用于平辈或对年纪比自己小的艺人。\n\n地位特别高的艺人（如 top 团核心、solo 巨星、出道多年的资深大前辈）在歌曲制作上拥有极高的话语权，也有可能让 A&R 工作人员感到非常棘手或被“刁难”。这里的“刁难”在 KPOP 圈内很少表现为影视剧里那种低级的泼水、骂人——因为这在高度透明的韩国娱乐圈极易被曝光——更多是在专业和工作标准上的“高难度折磨”：一个典型的情况就是顶流艺人对自己的声音和音乐极为挑剔。在录音棚里，艺人可能会因为一个音符的呼吸声不完美，要求 A&R 和录音导演录制几十次，甚至在后期混音阶段，反复让 A&R 找海外制作人修改十几版。这对 A&R 的精力和跨国沟通能力是极大的摧残。"
+scroll_active = false
+autowrap_mode = 2
+
+[node name="页脚" type="Label" parent="词条叠放区/词条_culture"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 463.0
+offset_right = 300.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.152941, 0.137255, 0.133333, 1)
+theme_override_fonts/font = SubResource("FontVariation_bold")
+theme_override_font_sizes/font_size = 7
+text = "INSPIRING TICKET · ARCHIVE EDITION"
+
+[node name="检索标" type="Button" parent="词条叠放区/词条_culture"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 0.0
+offset_right = 352.0
+offset_bottom = 52.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="退出笔记" type="TextureButton" parent="."]
+z_index = 100
+layout_mode = 0
+offset_left = 1080.0
+offset_top = 22.0
+offset_right = 1124.0
+offset_bottom = 65.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("13_close")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="沉浸预览" type="Control" parent="."]
+visible = false
+z_index = 200
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="词条堆叠虚化" type="ColorRect" parent="沉浸预览"]
+material = SubResource("ShaderMaterial_preview_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="抽出卡片" type="Control" parent="沉浸预览"]
+layout_mode = 0
+offset_left = 224.5
+offset_top = 64.0
+offset_right = 927.5
+offset_bottom = 584.0
+mouse_filter = 2
+
+[node name="返回词条堆叠" type="TextureButton" parent="沉浸预览"]
+z_index = 10
+layout_mode = 0
+offset_left = 1080.0
+offset_top = 22.0
+offset_right = 1124.0
+offset_bottom = 65.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("13_close")
+ignore_texture_size = true
+stretch_mode = 5

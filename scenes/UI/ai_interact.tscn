@@ -1,0 +1,469 @@
+[gd_scene format=3 uid="uid://dsp0di7po3ke3"]
+
+[ext_resource type="Script" uid="uid://cdnivro7s2kd4" path="res://scenes/UI/ai_interact.gd" id="1_2m7r8"]
+[ext_resource type="Texture2D" uid="uid://dmy17r5mnq8wi" path="res://Asset/character/speaker state/黄衬衫女生.png" id="2_614nm"]
+[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="3_614nm"]
+[ext_resource type="Texture2D" uid="uid://ds1ds457tn2b6" path="res://Asset/character/A像素小人.png" id="4_efw6n"]
+[ext_resource type="FontFile" uid="uid://v3nyqnq4cu45" path="res://Asset/front/2.ttf" id="5_1mvsk"]
+[ext_resource type="AudioStream" uid="uid://bns1qmble352j" path="res://Asset/audio/ui_button.mp3" id="5_614nm"]
+[ext_resource type="Texture2D" uid="uid://dircilfg48s01" path="res://Asset/UI/check_box1.png" id="5_c75ww"]
+[ext_resource type="Texture2D" uid="uid://bj2dgbenupeki" path="res://Asset/UI/check_box4.png" id="6_a5w8c"]
+[ext_resource type="Texture2D" uid="uid://bkktbknowaoox" path="res://Asset/UI/check_box2.png" id="7_f86o8"]
+[ext_resource type="Texture2D" uid="uid://cpird0hs1lr7o" path="res://Asset/UI/check_box3.png" id="8_lms2y"]
+[ext_resource type="Texture2D" uid="uid://d1l4vg2ui4hus" path="res://Asset/UI/check_box5.png" id="9_plxbb"]
+[ext_resource type="Texture2D" uid="uid://bvh2liweiccvu" path="res://Asset/UI/系统提示.png" id="10_story_hint"]
+[ext_resource type="Script" uid="uid://cehg71unk8r7k" path="res://scenes/UI/content_hotspot_texture_button.gd" id="15_hotspot"]
+[ext_resource type="Texture2D" uid="uid://dhvbhk7hdc1mt" path="res://Asset/对话框-ldr/common/新聊天框.png" id="16_chat_window"]
+[ext_resource type="Texture2D" uid="uid://178da4cqhyr" path="res://Asset/对话框-ldr/common/介绍栏-通用.png" id="17_intro_common"]
+[ext_resource type="Texture2D" uid="uid://dqrp7fy8ovjug" path="res://Asset/对话框-ldr/common/对话框-发送按钮.png" id="19_send"]
+[ext_resource type="Texture2D" uid="uid://wm4l124jv0wg" path="res://Asset/对话框-ldr/common/聊天-结束.png" id="23_close"]
+
+[sub_resource type="Shader" id="Shader_backdrop_blur"]
+code = "shader_type canvas_item;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+
+void fragment() {
+	vec4 backdrop = textureLod(screen_texture, SCREEN_UV, 3.0);
+	COLOR = vec4(backdrop.rgb, 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_backdrop_blur"]
+shader = SubResource("Shader_backdrop_blur")
+
+[sub_resource type="Shader" id="Shader_staff_outline"]
+code = "shader_type canvas_item;
+
+uniform vec4 outline_color : source_color = vec4(0.27, 0.92, 0.62, 1.0);
+uniform float outline_alpha : hint_range(0.0, 1.0) = 0.65;
+uniform float outline_width : hint_range(0.0, 8.0) = 2.0;
+uniform float outline_reveal : hint_range(0.0, 1.0) = 1.0;
+
+void fragment() {
+	vec4 base = texture(TEXTURE, UV);
+	float nearby_alpha = 0.0;
+	for (int x = -1; x <= 1; x++) {
+		for (int y = -1; y <= 1; y++) {
+			vec2 offset = vec2(float(x), float(y)) * TEXTURE_PIXEL_SIZE * outline_width;
+			nearby_alpha = max(nearby_alpha, texture(TEXTURE, UV + offset).a);
+		}
+	}
+	float edge = max(nearby_alpha - base.a, 0.0);
+	float sweep = smoothstep(1.0 - outline_reveal - 0.035, 1.0 - outline_reveal + 0.035, UV.y);
+	vec4 outline = vec4(outline_color.rgb, edge * outline_alpha * sweep);
+	COLOR = mix(outline, base, base.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_staff_outline"]
+shader = SubResource("Shader_staff_outline")
+shader_parameter/outline_color = Color(0.27, 0.92, 0.62, 1)
+shader_parameter/outline_alpha = 0.65
+shader_parameter/outline_width = 2.0
+shader_parameter/outline_reveal = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dijyr"]
+bg_color = Color(0.6, 0.6, 0.6, 0.02745098)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.8, 0.8, 0.007843138)
+shadow_color = Color(0.029849999, 0.019799998, 0.06, 0)
+shadow_size = 8
+
+[sub_resource type="AtlasTexture" id="Atlas_intro_common"]
+atlas = ExtResource("17_intro_common")
+region = Rect2(728, 5419, 3709, 1195)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxTexture_avatar_frame"]
+bg_color = Color(0.92549, 0.964706, 0.992157, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.431373, 0.654902, 0.870588, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5w8c"]
+atlas = ExtResource("4_efw6n")
+region = Rect2(404, 30, 360, 360)
+filter_clip = true
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxTexture_message_input"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+
+[sub_resource type="AtlasTexture" id="Atlas_send_common"]
+atlas = ExtResource("19_send")
+region = Rect2(8778, 4812, 1064, 1767)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_close_common"]
+atlas = ExtResource("23_close")
+region = Rect2(11218, 328, 540, 593)
+filter_clip = true
+
+[node name="AI_Interact_Panel" type="Control" unique_id=29696694]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_2m7r8")
+
+[node name="AIInteraction" type="Control" parent="." unique_id=1865225514]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1112.0
+offset_bottom = 608.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="AIInteraction" unique_id=771646179]
+material = SubResource("ShaderMaterial_backdrop_blur")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="AIPortrait" type="TextureRect" parent="AIInteraction" unique_id=1043049433]
+material = SubResource("ShaderMaterial_staff_outline")
+layout_mode = 0
+offset_left = 73.0
+offset_top = -20.0
+offset_right = 492.0
+offset_bottom = 649.0
+mouse_filter = 2
+texture = ExtResource("2_614nm")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StoryHint" type="Control" parent="AIInteraction" unique_id=413070244]
+visible = false
+z_index = 30
+anchors_preset = 0
+offset_left = 360.0
+offset_top = -7.0
+offset_right = 840.0
+offset_bottom = 115.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="AIInteraction/StoryHint" unique_id=1715729521]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 69.0
+offset_top = 20.0
+offset_right = -91.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("10_story_hint")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="AIInteraction/StoryHint" unique_id=208930879]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 31.0
+offset_right = 442.0
+offset_bottom = 55.0
+theme_override_colors/font_color = Color(0.62, 0.18, 0.42, 1)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 20
+text = "温馨提示"
+
+[node name="Body" type="Label" parent="AIInteraction/StoryHint" unique_id=663492561]
+layout_mode = 0
+offset_left = 151.0
+offset_top = 62.0
+offset_right = 449.0
+offset_bottom = 90.0
+theme_override_colors/font_color = Color(0.24, 0.13, 0.22, 1)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 16
+text = "职场发小，就不用勾心斗角了。"
+
+[node name="PortraitCaption" type="Panel" parent="AIInteraction" unique_id=852603332]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 522.0
+offset_right = 445.0
+offset_bottom = 606.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dijyr")
+
+[node name="back" type="TextureRect" parent="AIInteraction/PortraitCaption" unique_id=1076301109]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -10.0
+offset_right = 344.0
+offset_bottom = 103.0
+texture = SubResource("Atlas_intro_common")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="AIInteraction/PortraitCaption" unique_id=1272855313]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 21.0
+offset_right = 279.0
+offset_bottom = 59.0
+theme_override_colors/font_color = Color(0.65882355, 0.47058824, 0, 1)
+theme_override_fonts/font = ExtResource("5_1mvsk")
+theme_override_font_sizes/font_size = 30
+text = "崔艺珍"
+
+[node name="ChatPanel" type="Control" parent="AIInteraction" unique_id=1516191128]
+anchors_preset = 0
+offset_left = 408.0
+offset_top = 24.0
+offset_right = 1136.0
+offset_bottom = 624.0
+
+[node name="Background" type="TextureRect" parent="AIInteraction/ChatPanel" unique_id=118021701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -408.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("16_chat_window")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Header" type="Control" parent="AIInteraction/ChatPanel" unique_id=1700357276]
+anchors_preset = 0
+offset_left = 22.0
+offset_top = -4.0
+offset_right = 750.0
+offset_bottom = 80.0
+mouse_filter = 2
+
+[node name="AvatarFrame" type="Panel" parent="AIInteraction/ChatPanel/Header" unique_id=987866518]
+visible = false
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 76.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_avatar_frame")
+
+[node name="Avatar" type="TextureRect" parent="AIInteraction/ChatPanel/Header" unique_id=118542500]
+visible = false
+texture_filter = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 72.0
+offset_bottom = 66.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_a5w8c")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="AIInteraction/ChatPanel/Header" unique_id=846376655]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 15.0
+offset_right = 359.0
+offset_bottom = 43.0
+theme_override_colors/font_color = Color(0.65882355, 0.47058824, 0, 1)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 20
+text = "崔艺珍"
+
+[node name="Status" type="Label" parent="AIInteraction/ChatPanel/Header" unique_id=784366870]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 49.0
+offset_right = 420.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(0.7647059, 0.22352941, 0.42745098, 0.78)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 12
+text = "又活了一天。。。"
+
+[node name="Transcript" type="ScrollContainer" parent="AIInteraction/ChatPanel" unique_id=1973805381]
+layout_mode = 0
+offset_left = 106.0
+offset_top = 82.0
+offset_right = 688.0
+offset_bottom = 468.0
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+
+[node name="MessageList" type="VBoxContainer" parent="AIInteraction/ChatPanel/Transcript" unique_id=545013314]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="TopicHint" type="Label" parent="AIInteraction/ChatPanel" unique_id=1463982255]
+visible = false
+layout_mode = 0
+offset_left = 21.0
+offset_top = 416.0
+offset_right = 401.0
+offset_bottom = 440.0
+theme_override_colors/font_color = Color(0.39, 0.34, 0.42, 0.82)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 12
+text = "请选择你认为最有可能出道的三位练习生："
+
+[node name="Topics" type="HBoxContainer" parent="AIInteraction/ChatPanel" unique_id=1040064848]
+visible = false
+layout_mode = 0
+offset_left = 55.0
+offset_top = 443.0
+offset_right = 687.0
+offset_bottom = 482.0
+theme_override_constants/separation = 80
+
+[node name="Choice1" type="Label" parent="AIInteraction/ChatPanel/Topics" unique_id=520044614]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 19
+text = "韩叙言"
+
+[node name="CheckBox1" type="CheckBox" parent="AIInteraction/ChatPanel/Topics/Choice1" unique_id=1206429819]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 3.0
+offset_right = -11.0
+offset_bottom = 27.0
+theme_override_icons/unchecked = ExtResource("5_c75ww")
+
+[node name="Choice2" type="Label" parent="AIInteraction/ChatPanel/Topics" unique_id=2095500513]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 19
+text = "达米"
+
+[node name="CheckBox2" type="CheckBox" parent="AIInteraction/ChatPanel/Topics/Choice2" unique_id=531375997]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 2.0
+offset_right = -11.0
+offset_bottom = 26.0
+theme_override_icons/unchecked = ExtResource("6_a5w8c")
+
+[node name="Choice3" type="Label" parent="AIInteraction/ChatPanel/Topics" unique_id=1681985083]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 19
+text = "林夏雨"
+
+[node name="CheckBox3" type="CheckBox" parent="AIInteraction/ChatPanel/Topics/Choice3" unique_id=704279187]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 3.0
+offset_right = -4.0
+offset_bottom = 27.0
+theme_override_icons/unchecked = ExtResource("7_f86o8")
+
+[node name="Choice4" type="Label" parent="AIInteraction/ChatPanel/Topics" unique_id=796302059]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 19
+text = "崔昰昀"
+
+[node name="CheckBox4" type="CheckBox" parent="AIInteraction/ChatPanel/Topics/Choice4" unique_id=2074203120]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 3.0
+offset_right = -4.0
+offset_bottom = 27.0
+theme_override_icons/unchecked = ExtResource("8_lms2y")
+
+[node name="Choice5" type="Label" parent="AIInteraction/ChatPanel/Topics" unique_id=1012988628]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.050980393, 0.050980393, 0.050980393, 1)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 19
+text = "宋银雨"
+
+[node name="CheckBox5" type="CheckBox" parent="AIInteraction/ChatPanel/Topics/Choice5" unique_id=420659901]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 3.0
+offset_right = -4.0
+offset_bottom = 27.0
+theme_override_icons/unchecked = ExtResource("9_plxbb")
+
+[node name="Choice_Dim" type="ColorRect" parent="AIInteraction/ChatPanel" unique_id=82235081]
+visible = false
+layout_mode = 1
+offset_left = 20.0
+offset_top = 412.0
+offset_right = 674.0
+offset_bottom = 494.0
+color = Color(0.16078432, 0.16078432, 0.16078432, 0.31764707)
+
+[node name="Input" type="TextEdit" parent="AIInteraction/ChatPanel" unique_id=1362510553]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 505.0
+offset_right = 615.0
+offset_bottom = 576.0
+theme_override_colors/font_color = Color(0.7647059, 0.22352941, 0.42745098, 1)
+theme_override_colors/font_placeholder_color = Color(0.7647059, 0.22352941, 0.42745098, 0.62)
+theme_override_fonts/font = ExtResource("3_614nm")
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxTexture_message_input")
+theme_override_styles/focus = SubResource("StyleBoxTexture_message_input")
+wrap_mode = 1
+caret_blink = true
+caret_blink_interval = 0.5
+
+[node name="Send" type="TextureButton" parent="AIInteraction/ChatPanel" unique_id=1988887794]
+layout_mode = 0
+offset_left = 633.0
+offset_top = 489.0
+offset_right = 705.0
+offset_bottom = 597.0
+texture_normal = SubResource("Atlas_send_common")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("15_hotspot")
+source_content_rect = Rect2(0, 0, 1064, 1767)
+
+[node name="EndConversation" type="TextureButton" parent="AIInteraction/ChatPanel" unique_id=62439237]
+layout_mode = 0
+offset_left = 652.0
+offset_top = 7.0
+offset_right = 703.0
+offset_bottom = 63.0
+texture_normal = SubResource("Atlas_close_common")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("15_hotspot")
+source_content_rect = Rect2(0, 0, 540, 593)
+
+[node name="UISfx" type="AudioStreamPlayer" parent="." unique_id=1539251288]
+stream = ExtResource("5_614nm")
+volume_db = -7.0
+
+[node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=1786153000]
+timeout = 20.0

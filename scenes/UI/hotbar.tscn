@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://crtpxtdhlh6av"]
+
+[ext_resource type="Script" uid="uid://dx1hv857rrpqd" path="res://scenes/UI/hotbar.gd" id="1_0b0sx"]
+[ext_resource type="PackedScene" uid="uid://cyu73it7fgcu1" path="res://scenes/UI/inventory_slot.tscn" id="2_0b0sx"]
+
+[node name="Hotbar" type="Control" unique_id=1506057354]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_0b0sx")
+slot_scene = ExtResource("2_0b0sx")
+
+[node name="SlotParent" type="HBoxContainer" parent="." unique_id=902338480]
+z_index = 2
+layout_mode = 0
