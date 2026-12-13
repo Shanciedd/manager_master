@@ -314,66 +314,6 @@ text = "哈哈"
 scroll_active = false
 language = "zh"
 
-[node name="LocationHUD" type="Panel" parent="World" unique_id=1831860840]
-z_index = 120
-layout_mode = 0
-offset_left = 30.0
-offset_top = 30.0
-offset_right = 391.0
-offset_bottom = 92.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Style_location")
-
-[node name="Accent" type="ColorRect" parent="World/LocationHUD" unique_id=1731122500]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 14.0
-offset_right = 19.0
-offset_bottom = 48.0
-mouse_filter = 2
-color = Color(0.984, 0.431, 0.776, 0.9)
-
-[node name="Location" type="Label" parent="World/LocationHUD" unique_id=1708420038]
-layout_mode = 0
-offset_left = 31.0
-offset_top = 10.0
-offset_right = 257.0
-offset_bottom = 51.0
-theme_override_colors/font_color = Color(0.965, 0.97, 1, 1)
-theme_override_fonts/font = ExtResource("12_font")
-theme_override_font_sizes/font_size = 16
-text = "城市地铁"
-vertical_alignment = 1
-
-[node name="Clock" type="Label" parent="World/LocationHUD" unique_id=1037921560]
-layout_mode = 0
-offset_left = 272.0
-offset_top = 10.0
-offset_right = 345.0
-offset_bottom = 51.0
-theme_override_colors/font_color = Color(0.56, 0.87, 0.93, 1)
-theme_override_fonts/font = ExtResource("12_font")
-theme_override_font_sizes/font_size = 18
-text = "08:18"
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="CenterBeat" type="Label" parent="World" unique_id=1402206821]
-z_index = 170
-layout_mode = 0
-offset_left = 376.0
-offset_top = 230.0
-offset_right = 776.0
-offset_bottom = 350.0
-theme_override_colors/font_color = Color(0.984, 0.431, 0.776, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 0.92)
-theme_override_constants/outline_size = 8
-theme_override_fonts/font = ExtResource("12_font")
-theme_override_font_sizes/font_size = 72
-text = "3"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="ContinueHint" type="Label" parent="World" unique_id=1702219929]
 z_index = 180
 layout_mode = 0

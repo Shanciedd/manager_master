@@ -120,48 +120,8 @@ func _message_author_color(is_player: bool) -> Color:
 func _message_body_color(is_player: bool) -> Color:
 	return super(is_player) if is_player else Color("#27384C")
 
-func _show_story_choice(beat: Dictionary) -> void:
-	input_locked = true
-	choice_pending = true
-	choice_value = ""
-	var overlay := preload("res://scenes/剧情/phase_02_choice_ui.tscn").instantiate() as Control
-	overlay.name = "StoryChoice"
-	var card := overlay.get_node("选项卡") as Panel
-	card.get_node("单选项布局").hide()
-	card.get_node("三选项布局").hide()
-	var choices := card.get_node("双选项布局") as Control
-	choices.show()
-	var prompt := card.get_node("提示文案") as Label
-	prompt.text = _resolve_text(String(beat.get("prompt", "你打算怎么做？")))
-	var buttons: Array[Button] = [
-		choices.get_node("选项01") as Button,
-		choices.get_node("选项02") as Button,
-	]
-	for index in range(buttons.size()):
-		var key := "a" if index == 0 else "b"
-		buttons[index].text = _resolve_text(String(beat.get("option_%s" % key, "")))
-		buttons[index].pressed.connect(_on_story_choice_selected.bind(key))
-	world.add_child(overlay)
-	overlay.modulate.a = 0.0
-	card.scale = Vector2.ONE * 0.94
-	card.pivot_offset = card.size * 0.5
-	var enter := create_tween().set_parallel(true)
-	enter.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	enter.tween_property(overlay, "modulate:a", 1.0, 0.28)
-	enter.tween_property(card, "scale", Vector2.ONE, 0.36)
-	await enter.finished
-	while choice_pending:
-		await get_tree().process_frame
-	var result_key := "result_%s" % choice_value
-	var result_text := _resolve_text(String(beat.get(result_key, "")))
-	var leave := create_tween()
-	leave.tween_property(overlay, "modulate:a", 0.0, 0.2)
-	await leave.finished
-	overlay.queue_free()
-	input_locked = false
-	if not result_text.is_empty():
-		narration_background = preload("res://Asset/background/day_01_interact_E/E_equipment_02_wake.png")
-		await _show_narration(result_text)
+func _before_choice_response() -> void:
+	narration_background = preload("res://Asset/background/day_01_interact_E/E_equipment_02_wake.png")
 
 func _show_end_stage() -> void:
 	super()

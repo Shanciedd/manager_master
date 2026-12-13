@@ -97,51 +97,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="场景时间" type="Control" parent="剧情UI布局/前段剧情HUD" unique_id=2073684158]
-anchors_preset = 0
-offset_left = 9.0
-offset_top = 2.0
-offset_right = 142.0
-offset_bottom = 122.0
-mouse_filter = 2
-
-[node name="底图" type="TextureRect" parent="剧情UI布局/前段剧情HUD/场景时间" unique_id=201040348]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("AtlasTexture_story_location_time")
-expand_mode = 1
-
-[node name="地点文字" type="Label" parent="剧情UI布局/前段剧情HUD/场景时间" unique_id=2145530822]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 30.0
-offset_right = 115.0
-offset_bottom = 53.0
-theme_override_colors/font_color = Color(1, 0.976471, 0.996078, 1)
-theme_override_fonts/font = ExtResource("20_bp363")
-theme_override_font_sizes/font_size = 18
-text = "公司卫生间"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="时间文字" type="Label" parent="剧情UI布局/前段剧情HUD/场景时间" unique_id=664405413]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 88.0
-offset_right = 103.0
-offset_bottom = 111.0
-theme_override_colors/font_color = Color(1, 0.976471, 0.996078, 1)
-theme_override_fonts/font = ExtResource("20_bp363")
-theme_override_font_sizes/font_size = 20
-text = "16:00"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="笔记本入口" type="Button" parent="剧情UI布局/前段剧情HUD" unique_id=1912094132]
 z_index = 155
 layout_mode = 0

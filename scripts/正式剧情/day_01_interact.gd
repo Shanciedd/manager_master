@@ -140,6 +140,12 @@ var conversation_history: Array[Dictionary] = []
 var ai_panel_scene_position := Vector2.ZERO
 
 func _ready() -> void:
+	preload("res://scripts/ui/story_frame.gd").standalone_hint(opening_continue_hint)
+	preload("res://scripts/ui/story_frame.gd").standalone_hint(end_continue_hint)
+	preload("res://scripts/ui/story_frame.gd").pair(
+		narration_box, narration_body, dialogue_box, dialogue_body, dialogue_speaker, continue_hint,
+		self, func(): continue_requested.emit()
+	)
 	http.timeout = 20.0
 	ai_panel_scene_position = ai_panel.position
 	_apply_character_name_colors()
@@ -347,18 +353,19 @@ func _speaker_color(speaker: String) -> Color:
 
 func _type_into(label: RichTextLabel, text: String) -> void:
 	current_text = text
-	label.text = ""
+	label.text = text
+	label.visible_characters = 0
 	label.modulate.a = 0.74
 	is_typing = true
 	skip_typing = false
 	var fade := create_tween()
 	fade.tween_property(label, "modulate:a", 1.0, 0.14)
-	for index in range(text.length()):
+	for index in range(label.get_total_character_count()):
 		if skip_typing:
 			break
-		label.text = text.substr(0, index + 1)
+		label.visible_characters = index + 1
 		await get_tree().create_timer(type_speed).timeout
-	label.text = text
+	label.visible_characters = -1
 	is_typing = false
 	skip_typing = false
 	current_text = ""

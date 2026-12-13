@@ -356,6 +356,10 @@ var _intro_stage_active := false
 
 
 func _ready() -> void:
+	preload("res://scripts/ui/story_frame.gd").pair(
+		narration_box, narration_body, dialogue_box, dialogue_body, dialogue_speaker, hint,
+		self, func(): next_requested.emit()
+	)
 	_collect_nodes()
 	_prepare_scene()
 	call_deferred("_run_story")

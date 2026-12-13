@@ -118,31 +118,32 @@ const STORY = [
 	{"first_show": "end", "text": "听说她入职时和现在的你一般年纪，却在短短一年内就晋升成了主管经纪人。"},
 	{"thought": true, "text": "别人要三年才能走完的路，她一年就走完了……"},
 	{"thought": true, "text": "听说大势团 ELEVEN 就是她一手带起来的……如今她已经在公司干了三年，按照这个势头发展下去，或许过不了多久，她就要升到室长级了。"},
-	{"text": "一想到要和她这样的人共事，你就……"},
 	{
 		"choice_prompt": "一想到要和姜恩彩这样的人共事，你就……",
 		"options": [
 			{
 				"text": "有点紧张",
+				"impression": "nervous",
 				"branch": [
-					{"thought": true, "text": "她对别人的要求会不会超严格啊……要是我达不到的话，会被骂死的吧……"}
+					{"thought": true, "text": "要是她突然回头，问我五个练习生的名字……"}
 				]
 			},
 			{
 				"text": "感到好奇",
+				"impression": "curious",
 				"branch": [
-					{"thought": true, "text": "晋升那么快，她的实力肯定很强吧……到底是怎样做到的呢？"},
+					{"thought": true, "text": "晋升那么快……她到底是怎么看人的？"},
 					{"thought": true, "text": "一定要好好从她身上学习一下！"}
 				]
 			}
 		]
 	},
-	{"text": "身旁的脚步声将你从胡思乱想中拉了回来。看着姜恩彩利落的背影逐渐与你拉开距离，你赶紧加快脚步。"},
-	{"thought": true, "text": "怎么有人穿着高跟鞋还走得那么快啊！"},
+	{"text": "高跟鞋声忽然远了。你回过神，姜恩彩已经走过第二扇门。"},
+	{"thought": true, "text": "她穿着高跟鞋，怎么还走得这么快？"},
 	{"text": "走廊很长。早晨八点的阳光斜切进落地窗，把打过蜡的地面晃成一条刺眼的白带。中央空调正往下吐着冷气，空气里残留着合成柠檬香精的味道，混着左手边某间练习室门缝里漏出来的、一下又一下的低频鼓点。"},
-	{"text": "这大楼简直像个迷宫。"},
-	{"text": "面试那天，你只去了一间会议室，从大堂到会议室的路线被前台领着走完，没有多余的岔路。今天一早，经纪人在大堂接上你之后就开始往里走，现在已经晕头转向地拐了两个弯。"},
-	{"text": "贴满艺人海报的墙面、亮着顶灯却空无一人的录音室、正被维修工卸了一地零件的打印机……你在脑子里疯狂记路，但前面的背影压根没有放慢脚步的意思。"},
+	{"text": "等等，这台打印机……刚才是不是见过？"},
+	{"text": "你又默背了一遍。海报墙，录音室，左转。"},
+	{"text": "又是那台被拆了一地零件的打印机。"},
 	{"place": "elevator", "text": "从大堂走到现在，姜恩彩的视线几乎没怎么落在你身上。"},
 	{"speaker": "姜恩彩", "text": "公司最近有个新男团的企划。五个候选，最后留三个出道。"},
 	{"text": "她冷不丁地开口。你愣了一瞬，才反应过来她是在跟你说话。"},
@@ -270,6 +271,13 @@ var ambience_fade_tween: Tween
 # =========================
 
 func _ready() -> void:
+	preload("res://scripts/ui/story_frame.gd").pair(
+		narration_box, narration_body, dialogue_box, body_label, speaker_label, hint_label,
+		self, _advance_page
+	)
+	var daylight := ShaderMaterial.new()
+	daylight.shader = preload("res://scripts/ui/morning_light.gdshader")
+	corridor_background.material = daylight
 	MusicManager._play("daytime")
 	current_story = STORY.duplicate(true)
 	get_viewport().size_changed.connect(_layout_reference_ui)
@@ -356,8 +364,7 @@ func _layout_reference_ui() -> void:
 	var scaled_reference_size := REFERENCE_SIZE * reference_scale
 	var reference_origin := (viewport_size - scaled_reference_size) * 0.5
 
-	# 这两个透明整屏 PNG 内含边框。它们和子节点必须共用同一个
-	# 1152×648 坐标系，不能分别按当前窗口尺寸拉伸。
+	# 立绘与叙事控件共用 1152×648 坐标系。
 	_layout_reference_root(dialogue_box, reference_origin, reference_scale)
 	_layout_reference_root(narration_box, reference_origin, reference_scale)
 	_layout_reference_root(speaker_portrait_root, reference_origin, reference_scale)
@@ -480,6 +487,12 @@ func _input(event: InputEvent) -> void:
 			current_text_label.visible_characters = -1
 		return
 
+	_advance_page()
+
+
+func _advance_page() -> void:
+	if input_locked or choice_pending or is_typing:
+		return
 	if current_page_index + 1 < current_pages.size():
 		current_page_index += 1
 		_show_current_page()
@@ -710,6 +723,8 @@ func _on_choice_pressed(choice_index: int) -> void:
 	choice_overlay.hide()
 
 	var selected_option: Dictionary = options[choice_index]
+	if selected_option.has("impression"):
+		GameState.variables["first_impression_jiang"] = selected_option.impression
 	var branch: Array = selected_option.get("branch", [])
 	var insert_index := story_index + 1
 	for branch_item in branch:

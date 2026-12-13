@@ -48,8 +48,6 @@ const PHONE_HANGUP_ART := preload("res://Asset/UI/手机系统/手机-18.png")
 const THOUGHT_BUBBLE_TEXTURE := preload("res://Asset/UI/小气泡.png")
 const PHONE_BLUR_SHADER := preload("res://scripts/phase_02/phone_background_blur.gdshader")
 const PLAYER_BODY_SCENE := preload("res://scenes/character/player_control/player_body.tscn")
-const NARRATION_TEXTURE := preload("res://Asset/UI/对话框-系统.png")
-const DIALOGUE_TEXTURE := preload("res://Asset/UI/对话框2.png")
 const FONT := preload("res://Asset/front/1.ttf")
 const UI_SFX := preload("res://Asset/audio/ui_button.mp3")
 const NPC_INTERACTION_SCENE := preload("res://scenes/剧情/phase_02_task_02_npc_interaction.tscn")
@@ -208,7 +206,6 @@ var story_phone_reject_thought: Control
 var story_phone_accept_thought: Control
 var story_phone_reject_button: Button
 var story_phone_accept_button: Button
-var story_section: Label
 var story_title: Label
 var story_body: RichTextLabel
 var story_choices: Control
@@ -228,15 +225,11 @@ var story_phone_accept: TextureRect
 var story_phone_reject: TextureRect
 var story_phone_hangup: TextureRect
 var story_scene_tint: ColorRect
-var story_location_panel: Control
-var story_location_label: Label
-var story_clock_label: Label
 var story_narration_box: TextureRect
 var story_narration_body: RichTextLabel
 var story_dialogue_box: TextureRect
 var story_dialogue_speaker: Label
 var story_dialogue_body: RichTextLabel
-var protagonist_italic_font: FontVariation
 var story_continue_hint: Label
 var story_continue_button: Button
 var story_choice_overlay: Control
@@ -890,10 +883,6 @@ func _build_intro_overlay() -> void:
 	story_front_hud.reparent(intro_overlay)
 	story_front_hud.z_index = 25
 	story_front_hud.show()
-	story_location_panel = story_front_hud.get_node("场景时间") as Control
-	story_location_label = story_location_panel.get_node("地点文字") as Label
-	story_clock_label = story_location_panel.get_node("时间文字") as Label
-	story_section = story_location_label
 	story_title = _new_label("", 1, Color.TRANSPARENT, HORIZONTAL_ALIGNMENT_LEFT)
 	story_title.hide()
 	intro_overlay.add_child(story_title)
@@ -901,7 +890,6 @@ func _build_intro_overlay() -> void:
 	story_narration_box = TextureRect.new()
 	_full_rect(story_narration_box)
 	story_narration_box.z_index = 110
-	story_narration_box.texture = NARRATION_TEXTURE
 	story_narration_box.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	story_narration_box.stretch_mode = TextureRect.STRETCH_SCALE
 	story_narration_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -915,7 +903,6 @@ func _build_intro_overlay() -> void:
 	story_dialogue_box = TextureRect.new()
 	_full_rect(story_dialogue_box)
 	story_dialogue_box.z_index = 110
-	story_dialogue_box.texture = DIALOGUE_TEXTURE
 	story_dialogue_box.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	story_dialogue_box.stretch_mode = TextureRect.STRETCH_SCALE
 	story_dialogue_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -930,13 +917,6 @@ func _build_intro_overlay() -> void:
 	story_dialogue_body.position = Vector2(279, 440)
 	story_dialogue_body.size = Vector2(626, 141)
 	story_dialogue_body.add_theme_constant_override("line_separation", 8)
-	protagonist_italic_font = FontVariation.new()
-	protagonist_italic_font.base_font = FONT
-	var italic_transform := Transform2D.IDENTITY
-	italic_transform.y = Vector2(-0.16, 1.0)
-	protagonist_italic_font.variation_transform = italic_transform
-	story_narration_body.add_theme_font_override("italics_font", protagonist_italic_font)
-	story_dialogue_body.add_theme_font_override("italics_font", protagonist_italic_font)
 	story_dialogue_box.add_child(story_dialogue_body)
 	story_body = story_narration_body
 
@@ -951,6 +931,10 @@ func _build_intro_overlay() -> void:
 	story_continue_hint.z_index = 120
 	story_continue_hint.hide()
 	intro_overlay.add_child(story_continue_hint)
+	preload("res://scripts/ui/story_frame.gd").pair(
+		story_narration_box, story_narration_body, story_dialogue_box, story_dialogue_body, story_dialogue_speaker, story_continue_hint,
+		self, _on_story_continue_pressed
+	)
 	story_continue_button = Button.new()
 	story_continue_button.position = Vector2(0, 92)
 	story_continue_button.size = Vector2(980, 556)
@@ -1284,7 +1268,6 @@ func _set_story_mode(mode: String) -> void:
 	current_story_mode = mode
 	var phone_visible := mode in ["phone", "incoming_phone"]
 	story_phone_art.visible = phone_visible
-	story_location_panel.visible = mode not in ["phone", "incoming_phone"]
 	story_background.show()
 	# 前置剧情始终发生在同一间卫生间；手机只是叠加层，不替换场景背景。
 	story_background.texture = BATHROOM_BACKGROUND
@@ -1295,20 +1278,12 @@ func _set_story_mode(mode: String) -> void:
 		story_phone_art.position = story_phone_base_position
 	match mode:
 		"bathroom":
-			story_location_label.text = "公司卫生间"
-			story_clock_label.text = "16:00"
 			story_scene_tint.color = Color.TRANSPARENT
 		"incoming_phone":
-			story_location_label.text = "公司卫生间"
-			story_clock_label.text = "16:09"
 			story_scene_tint.color = Color(0.18, 0.20, 0.23, 0.18)
 		"phone":
-			story_location_label.text = "MimeowWork"
-			story_clock_label.text = "网络语音通话"
 			story_scene_tint.color = Color(0.06, 0.08, 0.12, 0.12)
 		_:
-			story_location_label.text = "练习日程"
-			story_clock_label.text = "16:00"
 			story_scene_tint.color = Color(0.08, 0.06, 0.11, 0.18)
 	story_narration_box.hide()
 	story_dialogue_box.hide()
@@ -1422,26 +1397,14 @@ func _on_incoming_phone_pressed(index: int) -> void:
 
 func _story_page(section_text: String, title_text: String, body_text: String, choices: Array[String], mode: String, is_inner_thought := false) -> int:
 	_set_story_mode(mode)
-	story_location_panel.visible = mode != "phone" and not section_text.is_empty()
-	_set_story_section(section_text)
 	story_title.text = title_text
 	var as_dialogue := section_text == "只有你听见"
 	await _present_story_text("你" if as_dialogue else "", body_text, as_dialogue, is_inner_thought)
 	return await _present_story_choices(choices, mode, title_text)
 
 
-func _set_story_section(section_text: String) -> void:
-	if section_text.is_empty():
-		return
-	var section_parts := section_text.split(" · ", false, 1)
-	story_location_label.text = String(section_parts[0])
-	if section_parts.size() > 1:
-		story_clock_label.text = String(section_parts[1])
-
-
 func _present_schedule_table() -> void:
 	_set_story_mode("schedule")
-	story_location_panel.hide()
 	story_narration_box.hide()
 	story_dialogue_box.hide()
 	for ambient in story_schedule_ambient_tweens:
@@ -1516,7 +1479,6 @@ func _present_schedule_table() -> void:
 
 
 func _present_schedule_summary() -> void:
-	story_location_panel.hide()
 	story_dialogue_box.hide()
 	story_choice_overlay.hide()
 	story_input_overlay.hide()
@@ -1615,12 +1577,11 @@ func _close_schedule_sequence() -> void:
 
 
 func _present_mood_choices() -> int:
-	story_location_panel.hide()
 	story_narration_box.hide()
 	story_dialogue_box.hide()
 	story_title.text = "镜子不会向上汇报"
 	return await _present_story_choices(
-		["这种层层压榨的职场游戏真是无聊透顶！", "底层员工真是没人权，我一定要爬上去！", "【请输入文本】"],
+		["受够了，谁都能把活推给我。", "总有一天，我要自己说了算。", "自己写一句"],
 		"bathroom",
 		story_title.text
 	)
@@ -1797,7 +1758,7 @@ func _present_story_choices(choices: Array[String], mode: String, title_text: St
 			phone_button.custom_minimum_size = Vector2(321, 48)
 			phone_button.text = _strip_outer_speech_quotes(choices[index])
 			phone_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			phone_button.add_theme_font_override("font", FONT)
+			phone_button.add_theme_font_override("font", UI.face())
 			phone_button.add_theme_font_size_override("font_size", 13)
 			phone_button.add_theme_color_override("font_color", Color("#315563"))
 			phone_button.add_theme_stylebox_override("normal", _panel_style(Color("#EAF6F8"), Color("#92C8D5"), 9, 1))
@@ -1816,7 +1777,7 @@ func _present_story_choices(choices: Array[String], mode: String, title_text: St
 		return phone_selected
 	story_continue_button.hide()
 	story_continue_hint.hide()
-	story_choice_prompt.text = "✦ 你此刻在想—— ✦" if title_text == "镜子不会向上汇报" else "✦ 你打算怎么做？ ✦"
+	story_choice_prompt.text = "你此刻在想……" if title_text == "镜子不会向上汇报" else "你打算怎么做？"
 	for layout in story_choice_layouts.values():
 		(layout as Control).hide()
 	story_choices = story_choice_layouts.get(mini(choices.size(), 3)) as Control
@@ -1841,6 +1802,7 @@ func _present_story_choices(choices: Array[String], mode: String, title_text: St
 	if enter != null and enter.is_running():
 		enter.kill()
 	story_is_waiting = false
+	await get_tree().create_timer(.16).timeout
 	story_choice_overlay.hide()
 	return selected
 
@@ -1856,11 +1818,8 @@ func _on_story_continue_pressed() -> void:
 func _on_story_choice_pressed(index: int) -> void:
 	if not story_is_waiting or ai_busy:
 		return
-	_play_click()
-	if story_choices != null:
-		for child in story_choices.get_children():
-			if child is Button:
-				(child as Button).disabled = true
+	if not story_choice_overlay.visible:
+		_play_click()
 	for child in story_phone_choices.get_children():
 		(child as Button).disabled = true
 	story_choice_selected.emit(index)
@@ -1868,8 +1827,6 @@ func _on_story_choice_pressed(index: int) -> void:
 
 func _request_custom_monologue() -> String:
 	_set_story_mode("bathroom")
-	story_location_label.text = "公司卫生间"
-	story_clock_label.text = "16:00"
 	story_title.text = "只有镜子听得见"
 	story_narration_box.hide()
 	story_dialogue_box.hide()
@@ -2278,7 +2235,7 @@ func _run_intro_sequence() -> void:
 	var first_reply := await _phone_page(
 		"李智妍",
 		"[b]旁白[/b]\n李智妍的声音在电话那头响起，带着一丝故作亲昵的别扭：\n[b]李智妍[/b]\n小%s呀，我们 %s 的录音能不能提前到七点钟呀？" % [_player_display_name(), Global.get_character_name(focus_member_id)],
-		["可是 %s 原定的录音时间是今晚九点啊？" % Global.get_character_name(focus_member_id), "早点下班我倒是没意见，可我担心舞蹈总监那边对 %s 还有别的安排呢。" % Global.get_character_name(focus_member_id)]
+		["%s 不是约了九点吗？" % Global.get_character_name(focus_member_id), "我得先核对 %s 的排练安排。" % Global.get_character_name(focus_member_id)]
 	)
 	if first_reply == 0:
 		ai_service.record_external_event("主控", "回应李智妍", "追问核心成员原定九点的录音时间。")
@@ -2292,7 +2249,7 @@ func _run_intro_sequence() -> void:
 	var process_choice := await _phone_page(
 		"李智妍",
 		"是这样的，JAYDEN 老师他临时加塞了一个今晚的录音安排，说是九点……我知道，九点是原定的我们 %s 的录音开始时间，但在 JAYDEN 老师那边我也说不上话呀。\n哎，我也跟 JAYDEN 老师提过了，可人家根本不在乎嘛。我也是没办法，只能来麻烦小%s你了。\n咱们大家都是打工人，小%s你就理解一下我吧。这次当我欠你个人情，别说出去啊。" % [Global.get_character_name(focus_member_id), _player_display_name(), _player_display_name()],
-		["不能说出去……难道这个调整没有经过上级部门审批同意吗？", "在非工作时间打电话给我，为了这种不符合流程的事情？你去拿到审批之后再按照正规流程给我发通知吧。"]
+		["这次调整还没批下来吗？", "请先走审批，再发正式通知。"]
 	)
 	if process_choice == 0:
 		ai_service.record_external_event("主控", "质疑口头改期", "先确认调整未经上级审批，再尝试理解李智妍承受的压力。")
@@ -3235,7 +3192,6 @@ func _build_world_narration_overlay() -> void:
 	world_narration_overlay.add_child(dim)
 	var art := TextureRect.new()
 	_full_rect(art)
-	art.texture = NARRATION_TEXTURE
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	art.stretch_mode = TextureRect.STRETCH_SCALE
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -3244,8 +3200,6 @@ func _build_world_narration_overlay() -> void:
 	world_narration_body.position = Vector2(244, 439)
 	world_narration_body.size = Vector2(661, 157)
 	world_narration_body.add_theme_constant_override("line_separation", 8)
-	if protagonist_italic_font != null:
-		world_narration_body.add_theme_font_override("italics_font", protagonist_italic_font)
 	art.add_child(world_narration_body)
 	var hint := _new_label(
 		CONTINUE_HINT_STYLE.TEXT,
@@ -3256,6 +3210,7 @@ func _build_world_narration_overlay() -> void:
 	hint.position = Vector2(736, 582)
 	hint.size = Vector2(174, 28)
 	world_narration_overlay.add_child(hint)
+	preload("res://scripts/ui/story_frame.gd").attach(art, world_narration_body, hint)
 	var continue_button := Button.new()
 	continue_button.position = Vector2(0, 92)
 	continue_button.size = Vector2(1152, 556)

@@ -64,8 +64,6 @@ var immersive_background: Control
 var speaker_state_root: Control
 var speaker_state_nodes: Dictionary = {}
 var transition_fade: ColorRect
-var location_label: Label
-var clock_label: Label
 
 var narration_box: TextureRect
 var narration_body: RichTextLabel
@@ -135,6 +133,10 @@ func _ready() -> void:
 	_build_hud()
 	_build_choice_overlay()
 	_build_modal_overlay()
+	preload("res://scripts/ui/story_frame.gd").pair(
+		narration_box, narration_body, dialogue_box, dialogue_body, dialogue_speaker, continue_hint,
+		self, _on_continue_pressed
+	)
 	_build_notebook()
 	_build_feedback()
 	_build_story_audio()
@@ -312,8 +314,6 @@ func _change_scene(event: Dictionary) -> void:
 	else:
 		background.texture = BACKGROUNDS.get(background_id)
 		background.self_modulate = Color.WHITE
-	location_label.text = String(event.get("location", ""))
-	clock_label.text = String(event.get("clock", ""))
 	studio_meter.visible = background_id == "studio"
 	var reveal := create_tween()
 	reveal.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -368,7 +368,6 @@ func _present_immersive_page(
 	fade_text: bool = false,
 	keep_background_after: bool = false
 ) -> void:
-	(get_node("UILayer/可编辑场景时间UI") as Control).hide()
 	(get_node("UILayer/可编辑笔记本UI") as Control).hide()
 	scene_tint.hide()
 	transition_fade.color.a = 0.0
@@ -390,11 +389,14 @@ func _present_immersive_page(
 		immersive_body.modulate.a = 1.0
 		await _type_into(immersive_body, text_value)
 	is_waiting = true
+	preload("res://scripts/ui/story_frame.gd").standalone_hint(continue_hint)
+	continue_hint.self_modulate.a = 1.0
 	continue_hint.show()
 	continue_button.show()
 	await advance_requested
 	is_waiting = false
 	continue_hint.hide()
+	continue_hint.self_modulate.a = 0.0
 	continue_button.hide()
 	var fade_out := create_tween()
 	fade_out.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
@@ -483,12 +485,12 @@ func _present_choice(prompt: String, options: Array, seen: Array = []) -> int:
 	var tween := create_tween()
 	tween.tween_property(choice_overlay, "modulate:a", 1.0, 0.2)
 	var selected: int = await choice_selected
+	await get_tree().create_timer(.16).timeout
 	choice_overlay.hide()
 	return selected
 
 
 func _on_choice_button_pressed(index: int) -> void:
-	_play_click()
 	choice_selected.emit(index)
 
 
@@ -856,14 +858,13 @@ func _bind_editable_scene_nodes() -> void:
 	narration_body = narration_box.get_node("正文") as RichTextLabel
 	immersive_transition = get_node("UILayer/可编辑文本框UI/沉浸式过渡") as Control
 	immersive_body = immersive_transition.get_node("正文") as RichTextLabel
+	immersive_body.add_theme_font_override("normal_font", preload("res://scripts/ui/mimeow_theme.gd").face(400))
 	dialogue_box = get_node("UILayer/可编辑文本框UI/对话框") as TextureRect
 	dialogue_speaker = dialogue_box.get_node("说话人") as Label
 	dialogue_body = dialogue_box.get_node("正文") as RichTextLabel
 	continue_hint = get_node("UILayer/可编辑文本框UI/继续提示") as Label
 	continue_button = get_node("UILayer/可编辑文本框UI/推进热区") as Button
 	continue_button.pressed.connect(_on_continue_pressed)
-	location_label = get_node("UILayer/可编辑场景时间UI/场景时间/地点文字") as Label
-	clock_label = get_node("UILayer/可编辑场景时间UI/场景时间/时间文字") as Label
 	notebook_button = get_node("UILayer/可编辑笔记本UI/笔记本入口") as Button
 	notebook_dot = notebook_button.get_node("提示红点美术") as TextureRect
 	notebook_button.pressed.connect(_open_notebook)
@@ -953,6 +954,7 @@ func _build_modal_overlay() -> void:
 		HORIZONTAL_ALIGNMENT_RIGHT
 	)
 	modal_phone_hint.name = "收起手机提示"
+	preload("res://scripts/ui/story_frame.gd").standalone_hint(modal_phone_hint)
 	modal_phone_hint.position = Vector2(690, 582)
 	modal_phone_hint.size = Vector2(222, 28)
 	modal_phone_hint.z_index = 20
@@ -1025,6 +1027,9 @@ func _build_memory_phone() -> void:
 	memory_phone_call_body = memory_phone_call_dialogue.get_node("正文") as RichTextLabel
 	memory_phone_call_dialogue.hide()
 	memory_phone_root.add_child(memory_phone_call_dialogue)
+	preload("res://scripts/ui/story_frame.gd").attach(
+		memory_phone_call_dialogue, memory_phone_call_body, null, memory_speaker
+	)
 
 	memory_phone_continue_button = Button.new()
 	memory_phone_continue_button.name = "手机阶段推进热区"

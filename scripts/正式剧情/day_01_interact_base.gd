@@ -503,50 +503,27 @@ func _show_story_choice(beat: Dictionary) -> void:
 	input_locked = true
 	choice_pending = true
 	choice_value = ""
-	var overlay := Control.new()
+	var overlay := preload("res://scenes/剧情/phase_02_choice_ui.tscn").instantiate() as Control
 	overlay.name = "StoryChoice"
-	overlay.z_index = 170
-	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var dim := ColorRect.new()
-	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	dim.color = Color(0.035, 0.025, 0.055, 0.56)
-	dim.mouse_filter = Control.MOUSE_FILTER_STOP
-	overlay.add_child(dim)
-	var card := PanelContainer.new()
-	card.position = Vector2(252, 188)
-	card.size = Vector2(648, 274)
-	card.add_theme_stylebox_override("panel", _make_choice_card_style())
-	overlay.add_child(card)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 16)
-	card.add_child(column)
-	var prompt := Label.new()
+	var card := overlay.get_node("选项卡") as Panel
+	card.get_node("单选项布局").hide()
+	card.get_node("三选项布局").hide()
+	var choices := card.get_node("双选项布局") as Control
+	choices.show()
+	var prompt := card.get_node("提示文案") as Label
 	prompt.text = _resolve_text(String(beat.get("prompt", "你打算怎么做？")))
-	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	prompt.add_theme_font_override("font", preload("res://Asset/front/1.ttf"))
-	prompt.add_theme_font_size_override("font_size", 21)
-	prompt.add_theme_color_override("font_color", Color("#3E2E3E"))
-	column.add_child(prompt)
-	for key in ["a", "b"]:
-		var button := Button.new()
-		button.custom_minimum_size = Vector2(590, 64)
-		button.text = String(beat.get("option_%s" % key, key.to_upper()))
-		button.add_theme_font_override("font", preload("res://Asset/front/1.ttf"))
-		button.add_theme_font_size_override("font_size", 17)
-		button.add_theme_color_override("font_color", Color("#4C3548"))
-		button.add_theme_stylebox_override("normal", _make_choice_button_style(false))
-		button.add_theme_stylebox_override("hover", _make_choice_button_style(true))
-		button.pressed.connect(_on_story_choice_selected.bind(key))
-		column.add_child(button)
+	var buttons: Array[Button] = [
+		choices.get_node("选项01") as Button,
+		choices.get_node("选项02") as Button,
+	]
+	for index in range(buttons.size()):
+		var key := "a" if index == 0 else "b"
+		buttons[index].text = _resolve_text(String(beat.get("option_%s" % key, "")))
+		buttons[index].pressed.connect(_on_story_choice_selected.bind(key))
 	world.add_child(overlay)
 	overlay.modulate.a = 0.0
-	card.scale = Vector2.ONE * 0.94
-	card.pivot_offset = card.size * 0.5
 	var enter := create_tween().set_parallel(true)
-	enter.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	enter.tween_property(overlay, "modulate:a", 1.0, 0.28)
-	enter.tween_property(card, "scale", Vector2.ONE, 0.36)
 	await enter.finished
 	while choice_pending:
 		await get_tree().process_frame
@@ -558,7 +535,12 @@ func _show_story_choice(beat: Dictionary) -> void:
 	overlay.queue_free()
 	input_locked = false
 	if not result_text.is_empty():
+		_before_choice_response()
 		await _show_narration(result_text)
+
+
+func _before_choice_response() -> void:
+	pass
 
 
 func _on_story_choice_selected(value: String) -> void:
@@ -1069,32 +1051,6 @@ func _make_placeholder_texture(first: Color, second: Color) -> GradientTexture2D
 	texture.fill_from = Vector2(0.08, 0.06)
 	texture.fill_to = Vector2(0.94, 0.92)
 	return texture
-
-
-func _make_choice_card_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.99, 0.975, 0.99, 0.985)
-	style.border_color = Color(0.91, 0.48, 0.73, 0.86)
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(20)
-	style.shadow_color = Color(0.04, 0.025, 0.08, 0.48)
-	style.shadow_size = 18
-	style.content_margin_left = 28
-	style.content_margin_right = 28
-	style.content_margin_top = 24
-	style.content_margin_bottom = 24
-	return style
-
-
-func _make_choice_button_style(hovered: bool) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#FFE5F3") if hovered else Color("#F4EEF7")
-	style.border_color = Color("#E966A8") if hovered else Color("#C9A8C3")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(11)
-	style.content_margin_left = 18
-	style.content_margin_right = 18
-	return style
 
 
 func _color_from_profile(key: String, fallback: Color) -> Color:

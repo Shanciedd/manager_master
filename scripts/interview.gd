@@ -94,7 +94,6 @@ var last_valid_answer_text := ""
 var is_restoring_answer := false
 var answer_validation_queued := false
 var choice_box: Control
-var choice_card: PanelContainer
 
 
 func _ready() -> void:
@@ -750,7 +749,6 @@ func _run_interview() -> void:
 			)
 
 	await _say("面试官", "好的，那么我要问的问题到这里就结束了，感谢你的回答。")
-	await _say("面试官", "你还有什么问题吗？")
 
 	var has_question := await _request_question_choice()
 	if has_question:
@@ -998,116 +996,28 @@ func save_reason() -> void:
 # 有 / 没有了：场景原先没有选项节点，运行时创建以保持资源兼容。
 # =========================================================
 func _build_question_choice_box() -> void:
-	choice_box = Control.new()
+	choice_box = preload("res://scenes/剧情/phase_02_choice_ui.tscn").instantiate()
 	choice_box.name = "QuestionChoiceBox"
-	choice_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	choice_box.mouse_filter = Control.MOUSE_FILTER_STOP
 	choice_box.hide()
 	add_child(choice_box)
-
-	var veil := ColorRect.new()
-	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	veil.color = Color(0.035, 0.027, 0.075, 0.26)
-	veil.mouse_filter = Control.MOUSE_FILTER_STOP
-	choice_box.add_child(veil)
-
-	choice_card = PanelContainer.new()
-	choice_card.set_anchors_preset(Control.PRESET_CENTER)
-	choice_card.offset_left = -235.0
-	choice_card.offset_top = -82.0
-	choice_card.offset_right = 235.0
-	choice_card.offset_bottom = 82.0
-	choice_card.pivot_offset = Vector2(235.0, 82.0)
-	var card_style := StyleBoxFlat.new()
-	card_style.bg_color = Color(0.985, 0.965, 0.985, 0.98)
-	card_style.border_width_left = 2
-	card_style.border_width_top = 2
-	card_style.border_width_right = 2
-	card_style.border_width_bottom = 2
-	card_style.border_color = Color(0.82, 0.45, 0.69, 0.86)
-	card_style.corner_radius_top_left = 12
-	card_style.corner_radius_top_right = 12
-	card_style.corner_radius_bottom_left = 12
-	card_style.corner_radius_bottom_right = 12
-	card_style.shadow_color = Color(0.05, 0.025, 0.09, 0.28)
-	card_style.shadow_size = 12
-	choice_card.add_theme_stylebox_override("panel", card_style)
-	choice_box.add_child(choice_card)
-
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 34)
-	margin.add_theme_constant_override("margin_top", 25)
-	margin.add_theme_constant_override("margin_right", 34)
-	margin.add_theme_constant_override("margin_bottom", 25)
-	choice_card.add_child(margin)
-
-	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 18)
-	margin.add_child(content)
-
-	var title := Label.new()
-	title.text = "你还有什么问题吗？"
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_override("font", name_prompt.get_theme_font("font"))
-	title.add_theme_font_size_override("font_size", 21)
-	title.add_theme_color_override("font_color", Color(0.22, 0.2, 0.29, 1.0))
-	content.add_child(title)
-
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 24)
-	content.add_child(row)
-	row.add_child(_create_choice_button("有", true))
-	row.add_child(_create_choice_button("没有了", false))
-
-
-func _create_choice_button(label_text: String, value: bool) -> Button:
-	var button := Button.new()
-	button.text = label_text
-	button.custom_minimum_size = Vector2(150, 48)
-	button.add_theme_font_override("font", name_prompt.get_theme_font("font"))
-	button.add_theme_font_size_override("font_size", 18)
-	button.add_theme_color_override("font_color", Color(0.22, 0.19, 0.27, 1.0))
-	button.add_theme_color_override("font_hover_color", Color.WHITE)
-
-	var normal_style := StyleBoxFlat.new()
-	normal_style.bg_color = Color(0.96, 0.88, 0.94, 1.0)
-	normal_style.corner_radius_top_left = 8
-	normal_style.corner_radius_top_right = 8
-	normal_style.corner_radius_bottom_left = 8
-	normal_style.corner_radius_bottom_right = 8
-	normal_style.border_width_left = 1
-	normal_style.border_width_top = 1
-	normal_style.border_width_right = 1
-	normal_style.border_width_bottom = 1
-	normal_style.border_color = Color(0.78, 0.43, 0.66, 0.72)
-	button.add_theme_stylebox_override("normal", normal_style)
-
-	var hover_style := normal_style.duplicate() as StyleBoxFlat
-	hover_style.bg_color = Color(0.72, 0.32, 0.58, 1.0)
-	button.add_theme_stylebox_override("hover", hover_style)
-	button.add_theme_stylebox_override("pressed", hover_style)
-	button.pressed.connect(_on_question_choice_pressed.bind(value))
-	return button
+	var card := choice_box.get_node("选项卡")
+	card.get_node("提示文案").text = "你还有什么问题吗？"
+	var buttons := card.get_node("双选项布局").get_children()
+	for i in buttons.size():
+		buttons[i].text = "有" if i == 0 else "没有了"
+		buttons[i].pressed.connect(_on_question_choice_pressed.bind(i == 0))
 
 
 func _request_question_choice() -> bool:
 	await get_tree().create_timer(0.18).timeout
 	await _hide_dialogue_box()
+	choice_box.modulate.a = 0
 	choice_box.show()
-	choice_card.modulate.a = 0.0
-	choice_card.scale = Vector2.ONE * 0.94
-	var tween := create_tween().set_parallel(true)
-	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(choice_card, "modulate:a", 1.0, 0.24)
-	tween.tween_property(choice_card, "scale", Vector2.ONE, 0.32)
-	await tween.finished
+	var enter := create_tween()
+	enter.tween_property(choice_box, "modulate:a", 1.0, 0.2)
 	var has_question: bool = await question_choice_confirmed
-	var dismiss := create_tween().set_parallel(true)
-	dismiss.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	dismiss.tween_property(choice_card, "modulate:a", 0.0, 0.16)
-	dismiss.tween_property(choice_card, "scale", Vector2.ONE * 0.97, 0.18)
-	await dismiss.finished
+	enter.kill()
+	await create_tween().tween_property(choice_box, "modulate:a", 0.0, 0.16).finished
 	choice_box.hide()
 	is_busy = false
 	dialogue_text.text = ""

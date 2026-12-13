@@ -65,13 +65,13 @@ func _test_choice_reply_copy() -> void:
 	var glossary_scene := FileAccess.get_file_as_string("res://scenes/剧情/phase_02_glossary_view.tscn")
 	var pairs: Array[Array] = [
 		["[\"“喂，是李专员吗？”\"]", "[b]主控[/b]\\n“喂，是李专员吗？”"],
-		["可是 %s 原定的录音时间是今晚九点啊？", "“可是 %s 原定的录音时间是今晚九点啊？”"],
-		["早点下班我倒是没意见，可我担心舞蹈总监那边对 %s 还有别的安排呢。", "“早点下班我倒是没意见，可我担心舞蹈总监那边对 %s 还有别的安排呢。”"],
-		["不能说出去……难道这个调整没有经过上级部门审批同意吗？", "不能说出去……难道说，李专员刚刚提到的这个时间调整，并没有经过上级部门审批同意吗？"],
+		["%s 不是约了九点吗？", "“可是 %s 原定的录音时间是今晚九点啊？”"],
+		["我得先核对 %s 的排练安排。", "“早点下班我倒是没意见，可我担心舞蹈总监那边对 %s 还有别的安排呢。”"],
+		["这次调整还没批下来吗？", "不能说出去……难道说，李专员刚刚提到的这个时间调整，并没有经过上级部门审批同意吗？"],
 		["那你为什么还要……", "既然是不符合规定的流程，就不是李专员的责任范围了呀，何必还要去担这个风险呢？"],
 		["有这么夸张吗？", "啊…… JAYDEN 老师应该不是那样的人吧……"],
 		["那我自己去跟 JAYDEN 老师谈谈吧……", "哎，实在是为难李专员了。要不这样，你把 JAYDEN 老师的联系方式给我，我去直接跟他商量一下。"],
-		["在非工作时间打电话给我，为了这种不符合流程的事情？", "哦，不能讲？你也知道这种事情讲出去不光彩啊？"],
+		["请先走审批，再发正式通知。", "哦，不能讲？你也知道这种事情讲出去不光彩啊？"],
 		["哦莫，好害怕～", "哦莫哦莫，吓死我了——怎么有人敢这么吹牛的？"],
 		["你这人怎么这么双标？", "我现在也处于休息时间啊！"],
 		["呃……投诉理由是？", "得了吧，连姜组长你都不敢惹，还敢去闹到总监那一层去？"],
@@ -100,12 +100,6 @@ func _build_minimal_story_ui() -> void:
 	add_child(intro_overlay)
 	story_phone_art = Control.new()
 	intro_overlay.add_child(story_phone_art)
-	story_location_panel = Control.new()
-	intro_overlay.add_child(story_location_panel)
-	story_location_label = Label.new()
-	story_location_panel.add_child(story_location_label)
-	story_clock_label = Label.new()
-	story_location_panel.add_child(story_clock_label)
 	story_background = TextureRect.new()
 	intro_overlay.add_child(story_background)
 	story_scene_tint = ColorRect.new()

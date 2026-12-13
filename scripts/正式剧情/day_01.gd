@@ -35,26 +35,25 @@ const BACKGROUNDS := {
 }
 
 const PRE_OFFICE_STORY := [
-	{"kind": "background", "target": "commute", "location": "地铁", "time": "08:18"},
-	{"kind": "narration", "text": "次日，迎着朝阳，涌入地铁的人潮，你来到了公司。"},
-	{"kind": "background", "target": "office", "location": "19层  ·  艺人经纪部", "time": "08:50"},
-	{"kind": "narration", "text": "你提前十分钟来到十九层艺人经纪部。"},
-	{"kind": "narration", "text": "工区已经亮起了灯。电脑陆续开机，打印机吐出一页页文件，电话铃声和键盘敲击声此起彼伏。"},
-	{"kind": "background", "target": "desk", "location": "工位", "time": "08:53"},
+	{"kind": "background", "target": "commute"},
+	{"kind": "narration", "text": "第二天一早，地铁车窗映出你胸前的工牌。挂反了。"},
+	{"kind": "background", "target": "office"},
+	{"kind": "narration", "text": "八点五十。你把工牌翻正，走出十九层的电梯。"},
+	{"kind": "narration", "text": "艺人经纪部的灯已经全亮了。打印机往外吐着纸，隔壁工位的电话响到第三声，才有人接。"},
+	{"kind": "background", "target": "desk"},
 	{"kind": "narration", "text": "你按照人事短信的指引找到自己的工位，把包放下。办公室里的人已经各自投入了工作。"},
 	{"kind": "narration", "text": "你原以为，像姜恩彩这样的资深经纪人，总会姗姗来迟。"},
-	{"kind": "clock", "time": "09:00"},
 	{"kind": "event", "name": "heels"},
-	{"kind": "narration", "text": "[color=#ED5FA8]九点整[/color]，高跟鞋落在地面的声音准时停在工区门口。"},
+	{"kind": "narration", "text": "九点整。那串熟悉的高跟鞋声停在了门口。"},
 	{"kind": "narration", "text": "姜恩彩一身利落的职业装，手里拿着平板，一边翻看当天的行程，一边径直朝你招手。"},	
 	{"kind": "dialogue", "speaker": "姜恩彩", "text": "来。"},
 	
-	{"kind": "background", "target": "office_jiang", "location": "姜恩彩办公室", "time": "09:02"},
+	{"kind": "background", "target": "office_jiang"},
 	{"kind": "narration", "text": "你跟着姜恩彩进入她的办公室。"},
-	{"kind": "narration", "text": "百叶窗开了一半，晨光落在桌角，桌面上累着高高的文件。她示意你关门和落座。"},
+	{"kind": "narration", "text": "她把一沓资料翻扣在桌上，朝对面的椅子点了点头。"},
 	{"kind": "dialogue", "speaker": "姜恩彩", "text": "昨天发你的成员资料，看了吗？"},
-	{"kind": "dialogue", "speaker": "你", "text": "看了"},
-	{"kind": "dialogue", "speaker": "姜恩彩", "text": "嗯。不过从现在开始，我希望你把这些印象都放一放。官方的资料只是能力的基本评估，所谓的初印象也都是表象。"},
+	{"kind": "event", "name": "first_impression"},
+	{"kind": "dialogue", "speaker": "姜恩彩", "text": "今天先把资料收起来。你要看的是镜头关掉以后，他们都在做什么。"},
 	{"kind": "dialogue", "speaker": "姜恩彩", "text": "练习生们，尤其是能走到出道组的，至少都学会了怎么在工作人员面前做个好孩子。"},
 	{"kind": "dialogue", "speaker": "姜恩彩", "text": "他们这批刚被提上来做出道预备役，我之前和他们没有什么私下接触。"},
 	{"kind": "dialogue", "speaker": "你", "text": "好的...所以，您是希望我对他们重新进行一份评估？"},
@@ -72,7 +71,7 @@ const PRE_OFFICE_STORY := [
 	{"kind": "dialogue", "speaker": "姜恩彩", "text": "放聪明点，别把“我要套话”这四个字明晃晃映脑门上。好了，就这件事。你跟我出去吧，我介绍你给大家认识。"},
 	{"kind": "now_task"},
 	
-	{"kind": "background", "target": "office", "location": "19层·艺人经纪部", "time": "09:15"},
+	{"kind": "background", "target": "office"},
 	{"kind": "narration", "text": "你跟着她走到办公区中央。四周的交谈声渐渐停了下来，大家的目光汇集在你们身上。"},
 	{"kind": "dialogue", "speaker": "姜恩彩", "text": "这是{player_name}，新来的经纪助理。以后有事直接找她，她也得尽快把流程摸熟。"},
 	{"kind": "event", "name": "applause"},
@@ -89,37 +88,33 @@ const PRE_OFFICE_STORY := [
 ]
 
 const POST_OFFICE_STORY := [
-	{"kind": "background", "target": "desk", "location": "你的工位", "time": "10:12"},
+	{"kind": "background", "target": "desk"},
 	{"kind": "narration", "text": "等手边最后一份文件提交完成，你长长呼出一口气，下意识瞥了一眼电脑右下角的时间。"},
-	{"kind": "event", "name": "time_alarm"},
-	{"kind": "narration", "text": "10:12。"},
-	{"kind": "narration", "text": "你怔了一下，还没等这口气喘匀，想起了成员们10:30开始的集训。"},
+	{"kind": "narration", "text": "10:12。离集训开始，只剩十八分钟。"},
 	{"kind": "event", "name": "rush_out"},
 	{"kind": "narration", "text": "你抓起桌上的工作平板，快步冲向电梯。"},
-	{"kind": "background", "target": "corridor15", "location": "15层  ·  练习区", "time": "10:24"},
-	{"kind": "narration", "text": "……十五层。"},
+	{"kind": "background", "target": "corridor15"},
+	{"kind": "narration", "text": "电梯门终于打开了。十五层，练习区。"},
 	{"kind": "narration", "text": "你穿过简洁的走廊，循着「练习室」指示牌加快脚步。"},
-	{"kind": "background", "target": "practice", "location": "15层  ·  舞蹈练习室", "time": "10:28"},
+	{"kind": "background", "target": "practice"},
 	{"kind": "narration", "text": "你推开练习室的门。"},
 	{"kind": "narration", "text": "镜墙映出整间训练室，音响里流淌着节奏鲜明的伴奏，成员们正三三两两活动着肩颈和手腕。"},
 	{"kind": "background", "target": "practice_1"},
 	{"kind": "narration", "text": "听见开门声，几个人先后回过头，跟你打招呼。"},
 	{"kind": "narration", "text": "今天早上是舞蹈集训。"},
-	{"kind": "clock", "time": "10:30"},
 	{"kind": "background", "target": "practice_2"},
 	{"kind": "narration", "text": "10:30，音乐准时响起，训练开始。"},
 	{"kind": "narration", "text": "没有妆造，没有灯光，没有剪辑。站在舞台之外观看练习，和隔着屏幕看爱豆演出，是完全不同的感受。"},
 	{"kind": "narration", "text": "身体随着节奏舒展、发力、收束，汗水很快沿着额角滑落，浸深了训练服的布料。镜子里，同一个动作被重复了一遍又一遍。"},
-	{"kind": "clock", "time": "12:00"},
 	{"kind": "background", "target": "practice_3"},
-	{"kind": "narration", "text": "午间12点，上午的训练结束了。"},
+	{"kind": "narration", "text": "正午十二点，最后一拍落下。"},
 	{"kind": "narration", "text": "练习室里只剩下急促的呼吸声。成员们三三两两散开，有人撑着膝盖缓缓调整呼吸，有人拧开水瓶一口气喝掉大半瓶。"},
 	{"kind": "narration", "text": "还有人直接坐在地板上，仰头靠着镜墙，把额前被汗水浸湿的碎发拨到脑后。空调不停送着冷风，空气里却依旧带着运动后的热意。"},
 	{"kind": "narration", "text": "老师低头翻着记录本，不时点出刚才训练里的几个细节。成员们一边听，一边默默把动作重新过上一遍。"},
 	{"kind": "narration", "text": "你低头看了一眼手里的平板。短短一个上午，记录下来的内容已经填满了好几页。"},
 	{"kind": "narration", "text": "训练表现、动作偏差、老师反馈，还有中途穿插处理的消息和电话笔记……"},
 	{"kind": "narration", "text": "总之，午休时间到了。你先去食堂饱餐一顿。"},
-	{"kind": "background", "target": "office", "location": "19层·艺人经纪部", "time": "12:47"},
+	{"kind": "background", "target": "office"},
 	{"kind": "narration", "text": "回到19楼准备小憩，人还没坐下，你突然想起上午还没处理完的快递，便又匆匆下楼。"},
 	{"kind": "ending"}
 ]
@@ -134,11 +129,7 @@ const POST_OFFICE_STORY := [
 @onready var dialogue_box: TextureRect = $World/DialogueBox
 @onready var dialogue_speaker: Label = $World/DialogueBox/Speaker
 @onready var dialogue_body: RichTextLabel = $World/DialogueBox/Body
-@onready var location_hud: Panel = $World/LocationHUD
-@onready var location_label: Label = $World/LocationHUD/Location
-@onready var clock_label: Label = $World/LocationHUD/Clock
 @onready var continue_hint: Label = $World/ContinueHint
-@onready var center_beat: Label = $World/CenterBeat
 @onready var office_launch: Control = $OfficeLaunch
 @onready var task_launch = $World/NowTask/TaskLaunch
 @onready var task_launch_card = $World/NowTask/TaskLaunch/Card
@@ -154,12 +145,18 @@ var waiting_for_continue := false
 var input_locked := true
 var current_text := ""
 var current_background := "commute"
+var train_sound: AudioStreamPlayer
+var daylight := ShaderMaterial.new()
 var current_portrait := ""
 var portrait_rest_positions: Dictionary = {}
 var portrait_rest_scales: Dictionary = {}
 
 
 func _ready() -> void:
+	preload("res://scripts/ui/story_frame.gd").pair(
+		narration_box, narration_body, dialogue_box, dialogue_body, dialogue_speaker, continue_hint,
+		self, func(): continue_requested.emit()
+	)
 	_configure_task_ui()
 	_configure_initial_state()
 	call_deferred("_start_story")
@@ -171,16 +168,21 @@ func _configure_initial_state() -> void:
 	var returning_from_office := get_tree().has_meta(RESUME_META)
 	current_background = "desk" if returning_from_office else "commute"
 	background_current.texture = BACKGROUNDS[current_background]
+	daylight.shader = preload("res://scripts/ui/morning_light.gdshader")
+	daylight.set_shader_parameter("train", not returning_from_office)
+	background_current.material = daylight
+	if not returning_from_office:
+		train_sound = AudioStreamPlayer.new()
+		train_sound.stream = preload("res://Asset/audio/phase_02/metro_arrival_ambience.mp3")
+		train_sound.volume_db = -32
+		add_child(train_sound)
+		train_sound.play()
+		create_tween().tween_property(train_sound, "volume_db", -15, .6)
 	background_current.modulate = Color.WHITE
 	background_next.modulate = Color(1, 1, 1, 0)
-	if returning_from_office:
-		location_label.text = "19层  ·  你的工位"
-		clock_label.text = "10:12"
-	
 	narration_box.hide()
 	dialogue_box.hide()
 	continue_hint.hide()
-	center_beat.hide()
 	office_launch.hide()
 	task_launch.hide()
 	ending_stage.hide()
@@ -269,11 +271,7 @@ func _run_story(story: Array) -> void:
 		var beat = story[beat_index]
 		match String(beat.get("kind", "")):
 			"background":
-				await _switch_background(
-					String(beat.get("target", "office")),
-					String(beat.get("location", "")),
-					String(beat.get("time", ""))
-				)
+				await _switch_background(String(beat.get("target", "office")))
 			"narration":
 				await _show_narration(_resolve_text(String(beat.get("text", ""))))
 			"dialogue":
@@ -290,8 +288,6 @@ func _run_story(story: Array) -> void:
 					_resolve_text(String(beat.get("text", ""))),
 					keep_portrait_for_next
 				)
-			"clock":
-				await _set_clock(String(beat.get("time", "")), true)
 			"event":
 				await _play_event(String(beat.get("name", "")))
 			"now_task":
@@ -304,7 +300,7 @@ func _run_story(story: Array) -> void:
 				return
 
 
-func _switch_background(target: String, location: String, time_text: String) -> void:
+func _switch_background(target: String) -> void:
 	if not BACKGROUNDS.has(target):
 		push_warning("day_01 未知背景：%s" % target)
 		return
@@ -315,7 +311,11 @@ func _switch_background(target: String, location: String, time_text: String) -> 
 	if target != current_background:
 		var source := current_background
 		if source == "commute" and target == "office":
-			_commit_background_swap(target)
+			if train_sound:
+				var fade := create_tween()
+				fade.tween_property(train_sound, "volume_db", -55, .55)
+				fade.tween_callback(train_sound.stop)
+			await _crossfade_background(target)
 		elif _is_practice_background(source) and _is_practice_background(target):
 			await _crossfade_background(target)
 		elif _uses_wipe_location_cut(source, target):
@@ -326,10 +326,6 @@ func _switch_background(target: String, location: String, time_text: String) -> 
 			)
 		else:
 			await _push_background(source, target)
-	if not location.is_empty():
-		await _set_location(location)
-	if not time_text.is_empty():
-		await _set_clock(time_text, false)
 	input_locked = previous_input_lock
 
 
@@ -364,6 +360,7 @@ func _location_wipe_options(source: String, target: String) -> Dictionary:
 
 
 func _commit_background_swap(target: String) -> void:
+	daylight.set_shader_parameter("train", target == "commute")
 	background_current.texture = BACKGROUNDS[target]
 	background_current.position = Vector2.ZERO
 	background_current.scale = Vector2.ONE
@@ -442,32 +439,6 @@ func _push_background(source: String, target: String) -> void:
 	background_next.rotation = 0.0
 	background_next.modulate = Color(1, 1, 1, 0)
 	current_background = target
-
-
-func _set_location(value: String) -> void:
-	location_label.text = value
-	location_hud.show()
-	location_hud.modulate.a = 0.0
-	location_hud.position.y = 22.0
-	var tween := create_tween().set_parallel(true)
-	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(location_hud, "modulate:a", 1.0, 0.34)
-	tween.tween_property(location_hud, "position:y", 30.0, 0.42)
-	await tween.finished
-
-
-func _set_clock(value: String, pulse: bool) -> void:
-	clock_label.text = value
-	if not pulse:
-		return
-	clock_label.pivot_offset = clock_label.size * 0.5
-	clock_label.modulate = Color("#FB6EC6")
-	clock_label.scale = Vector2.ONE * 1.18
-	var tween := create_tween().set_parallel(true)
-	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(clock_label, "scale", Vector2.ONE, 0.34)
-	tween.tween_property(clock_label, "modulate", Color.WHITE, 0.46)
-	await tween.finished
 
 
 func _show_narration(text: String) -> void:
@@ -606,19 +577,39 @@ func _hide_all_portraits() -> void:
 
 func _play_event(name: String) -> void:
 	match name:
+		"first_impression":
+			match GameState.variables.get("first_impression_jiang", ""):
+				"nervous":
+					await _show_dialogue("你", "看了。五个人的名字，按生日还是按进公司顺序背？")
+					await _show_narration("姜恩彩抬起眼。你第一次看见她笑。")
+					await _show_dialogue("姜恩彩", "不用背。等会儿帮我记一下，谁是最后一个离开练习室的。", true)
+				"curious":
+					await _show_dialogue("你", "看了。可我有点好奇，您会先看哪一栏？")
+					await _show_narration("她把资料推了过来。背面只有一行铅笔字。")
+					await _show_dialogue("姜恩彩", "“排练结束，谁留下来把镜子擦干净了？”这栏表上没有。", true)
+				_:
+					await _show_dialogue("你", "看了。")
 		"heels":
 			await _heels_entrance()
 		"applause":
 			await _applause_burst()
-		"time_alarm":
-			await _time_alarm()
 		"rush_out":
 			await _rush_out()
 
 
 func _heels_entrance() -> void:
-	# 姜恩彩在真正开口时才显示立绘。
 	_hide_all_portraits()
+	var steps := AudioStreamPlayer.new()
+	steps.stream = preload("res://Temp_Asset/Sound_intro01/high_heels_tiles2.mp3")
+	steps.volume_db = -16
+	add_child(steps)
+	steps.play()
+	var approach := steps.create_tween()
+	approach.tween_property(steps, "volume_db", -8, .55)
+	approach.tween_interval(.42)
+	approach.tween_property(steps, "volume_db", -52, .16)
+	approach.tween_callback(steps.queue_free)
+	await get_tree().create_timer(.26).timeout
 
 
 func _applause_burst() -> void:
@@ -639,23 +630,6 @@ func _applause_burst() -> void:
 		tween.tween_property(label, "modulate:a", 0.0, 0.62).set_delay(index * 0.025)
 		tween.finished.connect(label.queue_free)
 	await get_tree().create_timer(0.72).timeout
-
-
-func _time_alarm() -> void:
-	await _set_clock("10:12", true)
-	center_beat.text = "10:12"
-	center_beat.show()
-	center_beat.modulate.a = 0.0
-	center_beat.scale = Vector2.ONE * 0.72
-	center_beat.pivot_offset = center_beat.size * 0.5
-	var tween := create_tween().set_parallel(true)
-	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(center_beat, "modulate:a", 1.0, 0.18)
-	tween.tween_property(center_beat, "scale", Vector2.ONE, 0.34)
-	tween.chain().tween_interval(0.32)
-	tween.chain().tween_property(center_beat, "modulate:a", 0.0, 0.22)
-	await tween.finished
-	center_beat.hide()
 
 
 func _rush_out() -> void:

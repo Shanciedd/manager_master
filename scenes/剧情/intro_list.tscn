@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c5xg4xq4rueck"]
 
+[ext_resource type="PackedScene" uid="uid://boypmdfwx0hvi" path="res://scenes/剧情/phase_02_choice_ui.tscn" id="story_choice"]
 [ext_resource type="Script" uid="uid://ck7st4e0gvl21" path="res://scripts/onbroading/intro_list.gd" id="1_cqhl2"]
 [ext_resource type="AudioStream" uid="uid://bg5mtjtyyj45i" path="res://Asset/audio/typing.mp3" id="2_3mtdw"]
 [ext_resource type="Script" uid="uid://cdnivro7s2kd4" path="res://scenes/UI/ai_interact.gd" id="2_avmqo"]
@@ -24,10 +25,6 @@
 [ext_resource type="Script" uid="uid://cehg71unk8r7k" path="res://scenes/UI/content_hotspot_texture_button.gd" id="17_2rfbd"]
 [ext_resource type="Texture2D" uid="uid://wm4l124jv0wg" path="res://Asset/对话框-ldr/common/聊天-结束.png" id="18_o3lsu"]
 [ext_resource type="AudioStream" uid="uid://bns1qmble352j" path="res://Asset/audio/ui_button.mp3" id="19_66yyb"]
-[ext_resource type="Shader" uid="uid://btnak0uxl37y7" path="res://scripts/phase_02/phone_background_blur.gdshader" id="choice_blur"]
-[ext_resource type="Texture2D" uid="uid://dvubljcrl6k01" path="res://Asset/phase_02/ui/选择条/choice_hover_art.png" id="choice_hover"]
-[ext_resource type="Texture2D" uid="uid://ch04n34ss38vp" path="res://Asset/phase_02/ui/选择条/choice_default_art.png" id="choice_normal"]
-[ext_resource type="Texture2D" uid="uid://brbvvph5jvri5" path="res://Asset/phase_02/ui/选择条/choice_selected_art.png" id="choice_selected"]
 [ext_resource type="Texture2D" uid="uid://t5kyq0x8inu3" path="res://Asset/character/speaker state/B-s.png" id="speaker_b"]
 [ext_resource type="Texture2D" uid="uid://do4bjqb3eh53i" path="res://Asset/character/speaker state/C-s.png" id="speaker_c"]
 [ext_resource type="Texture2D" uid="uid://b1o3efe7162b1" path="res://Asset/character/speaker state/D-s.png" id="speaker_d"]
@@ -141,33 +138,6 @@ _bundled = {
 "version": 3
 }
 
-[sub_resource type="ShaderMaterial" id="StoryChoiceBlurMaterial"]
-shader = ExtResource("choice_blur")
-shader_parameter/blur_lod = 3.6
-
-[sub_resource type="StyleBoxTexture" id="StoryChoiceNormal"]
-content_margin_left = 92.0
-content_margin_top = 8.0
-content_margin_right = 46.0
-content_margin_bottom = 8.0
-texture = ExtResource("choice_normal")
-
-[sub_resource type="StyleBoxTexture" id="StoryChoiceSelected"]
-content_margin_left = 92.0
-content_margin_top = 8.0
-content_margin_right = 46.0
-content_margin_bottom = 8.0
-texture = ExtResource("choice_selected")
-
-[sub_resource type="StyleBoxTexture" id="StoryChoiceHover"]
-content_margin_left = 92.0
-content_margin_top = 8.0
-content_margin_right = 46.0
-content_margin_bottom = 8.0
-texture = ExtResource("choice_hover")
-
-[sub_resource type="StyleBoxEmpty" id="StoryChoiceFocusEmpty"]
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yogta"]
 
 [node name="Intro_List" type="Control" unique_id=1324348084]
@@ -193,112 +163,9 @@ stream = ExtResource("2_3mtdw")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1849272142]
 
-[node name="StoryChoice" type="Control" parent="UI" unique_id=722097130]
+[node name="StoryChoice" parent="UI" unique_id=722097130 instance=ExtResource("story_choice")]
 visible = false
 z_index = 170
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="BackgroundBlur" type="ColorRect" parent="UI/StoryChoice" unique_id=318212617]
-material = SubResource("StoryChoiceBlurMaterial")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 1, 1, 0.84)
-
-[node name="ChoiceContent" type="Control" parent="UI/StoryChoice" unique_id=108437065]
-anchors_preset = 0
-offset_left = 274.0
-offset_top = 198.0
-offset_right = 878.0
-offset_bottom = 468.0
-
-[node name="PromptLabel" type="Label" parent="UI/StoryChoice/ChoiceContent" unique_id=2141341148]
-layout_mode = 0
-offset_top = 2.0
-offset_right = 604.0
-offset_bottom = 42.0
-theme_override_colors/font_color = Color(0.243137, 0.180392, 0.243137, 1)
-theme_override_fonts/font = ExtResource("3_3mtdw")
-theme_override_font_sizes/font_size = 21
-text = "请选择"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Option01" type="Button" parent="UI/StoryChoice/ChoiceContent" unique_id=1034689197]
-layout_mode = 0
-offset_top = 56.0
-offset_right = 604.0
-offset_bottom = 134.0
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_focus_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
-theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_fonts/font = ExtResource("3_3mtdw")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StoryChoiceNormal")
-theme_override_styles/pressed = SubResource("StoryChoiceSelected")
-theme_override_styles/hover = SubResource("StoryChoiceHover")
-theme_override_styles/focus = SubResource("StoryChoiceFocusEmpty")
-toggle_mode = true
-text = "第一个选项"
-alignment = 0
-autowrap_mode = 2
-
-[node name="Number" type="Label" parent="UI/StoryChoice/ChoiceContent/Option01" unique_id=795087939]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 21.0
-offset_right = 57.0
-offset_bottom = 55.0
-theme_override_colors/font_color = Color(0.72549, 0.2, 0.396078, 1)
-theme_override_fonts/font = ExtResource("3_3mtdw")
-theme_override_font_sizes/font_size = 16
-text = "01"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Option02" type="Button" parent="UI/StoryChoice/ChoiceContent" unique_id=1937407845]
-layout_mode = 0
-offset_top = 158.0
-offset_right = 604.0
-offset_bottom = 236.0
-mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_focus_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
-theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_fonts/font = ExtResource("3_3mtdw")
-theme_override_font_sizes/font_size = 18
-theme_override_styles/normal = SubResource("StoryChoiceNormal")
-theme_override_styles/pressed = SubResource("StoryChoiceSelected")
-theme_override_styles/hover = SubResource("StoryChoiceHover")
-theme_override_styles/focus = SubResource("StoryChoiceFocusEmpty")
-toggle_mode = true
-text = "第二个选项"
-alignment = 0
-autowrap_mode = 2
-
-[node name="Number" type="Label" parent="UI/StoryChoice/ChoiceContent/Option02" unique_id=2050537778]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 21.0
-offset_right = 57.0
-offset_bottom = 55.0
-theme_override_colors/font_color = Color(0.72549, 0.2, 0.396078, 1)
-theme_override_fonts/font = ExtResource("3_3mtdw")
-theme_override_font_sizes/font_size = 16
-text = "02"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="DialogueBox" type="Panel" parent="UI" unique_id=1176499784]
 self_modulate = Color(1, 1, 1, 0)

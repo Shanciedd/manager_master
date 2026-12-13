@@ -110,9 +110,9 @@ var text_label: RichTextLabel
 @onready var dialogue_background = $UI/DialogueBox/DialogueBackground
 @onready var original_dialogue_z: int = dialogue_box.z_index
 @onready var story_choice_overlay: Control = $UI/StoryChoice
-@onready var story_choice_prompt: Label = $UI/StoryChoice/ChoiceContent/PromptLabel
-@onready var story_choice_a: Button = $UI/StoryChoice/ChoiceContent/Option01
-@onready var story_choice_b: Button = $UI/StoryChoice/ChoiceContent/Option02
+@onready var story_choice_prompt: Label = $"UI/StoryChoice/选项卡/提示文案"
+@onready var story_choice_a: Button = $"UI/StoryChoice/选项卡/双选项布局/选项01"
+@onready var story_choice_b: Button = $"UI/StoryChoice/选项卡/双选项布局/选项02"
 
 # 对话数据
 var is_continue_dialogue:bool = true
@@ -146,6 +146,10 @@ var preference_resolution_running := false
 var story_choice_resolving := false
 # ============ 初始化 ============
 func _ready():
+	preload("res://scripts/ui/story_frame.gd").pair(
+		narration_background, narration_text_label, dialogue_background, dialogue_text_label, name_label, continue_indicator,
+		self, next_dialogue
+	)
 	MusicManager.change_music("daytime",4)
 	character_image = legacy_character_image
 	text_label = dialogue_text_label
@@ -1033,7 +1037,7 @@ func _apply_narration_layout(immersive: bool) -> void:
 	narration_text_label.size = normal_text_size
 	narration_text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	narration_text_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	narration_text_label.add_theme_font_size_override("normal_font_size", 18)
+	narration_text_label.add_theme_font_size_override("normal_font_size", 20)
 	narration_text_label.add_theme_color_override("default_color", Color(0.050980393, 0.050980393, 0.050980393, 1))
 	narration_text_label.remove_theme_color_override("font_outline_color")
 	narration_text_label.remove_theme_constant_override("outline_size")

@@ -277,59 +277,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="可编辑场景时间UI" type="Control" parent="UILayer" unique_id=120872158]
-z_index = 100
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="场景时间" type="Control" parent="UILayer/可编辑场景时间UI" unique_id=836237901]
-anchors_preset = 0
-offset_left = 9.0
-offset_top = 2.0
-offset_right = 142.0
-offset_bottom = 122.0
-mouse_filter = 2
-
-[node name="底图" type="TextureRect" parent="UILayer/可编辑场景时间UI/场景时间" unique_id=1254458329]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("AtlasTexture_location_time")
-expand_mode = 1
-
-[node name="地点文字" type="Label" parent="UILayer/可编辑场景时间UI/场景时间" unique_id=89621132]
-layout_mode = 0
-offset_left = 15.0
-offset_top = 30.0
-offset_right = 115.0
-offset_bottom = 53.0
-theme_override_colors/font_color = Color(1, 0.976471, 0.996078, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 18
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="时间文字" type="Label" parent="UILayer/可编辑场景时间UI/场景时间" unique_id=218017920]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 88.0
-offset_right = 103.0
-offset_bottom = 111.0
-theme_override_colors/font_color = Color(1, 0.976471, 0.996078, 1)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 20
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="可编辑文本框UI" type="Control" parent="UILayer" unique_id=1112128431]
 layout_mode = 1
 anchors_preset = 15

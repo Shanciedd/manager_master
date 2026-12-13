@@ -155,6 +155,8 @@ var report_hint_tween: Tween
 # =========================================================
 
 func _ready() -> void:
+	preload("res://scripts/ui/story_frame.gd").standalone_hint(continue_hint)
+	preload("res://scripts/ui/story_frame.gd").standalone_hint(report_continue_hint)
 	await get_tree().process_frame
 
 	is_hired = _get_interview_hired()

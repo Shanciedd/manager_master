@@ -218,6 +218,10 @@ var _transition_started := false
 
 
 func _ready() -> void:
+	preload("res://scripts/ui/story_frame.gd").pair(
+		narration_box, narration_body, dialogue_box, dialogue_body, dialogue_speaker, hint,
+		self, func(): next_requested.emit()
+	)
 	_build_cards()
 	_collect_speaker_portraits()
 	_prepare_scene()

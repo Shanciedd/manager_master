@@ -1,43 +1,10 @@
 [gd_scene format=3 uid="uid://boypmdfwx0hvi"]
 
-[ext_resource type="FontFile" uid="uid://n1hwnho3uvvr" path="res://Asset/front/1.ttf" id="1_font"]
-[ext_resource type="Texture2D" uid="uid://ch04n34ss38vp" path="res://Asset/phase_02/ui/选择条/choice_default_art.png" id="2_normal"]
-[ext_resource type="Texture2D" uid="uid://dvubljcrl6k01" path="res://Asset/phase_02/ui/选择条/choice_hover_art.png" id="3_hover"]
-[ext_resource type="Texture2D" uid="uid://brbvvph5jvri5" path="res://Asset/phase_02/ui/选择条/choice_selected_art.png" id="4_selected"]
-[ext_resource type="Shader" uid="uid://btnak0uxl37y7" path="res://scripts/phase_02/phone_background_blur.gdshader" id="5_blur"]
+[ext_resource type="Script" path="res://scripts/ui/story_choice.gd" id="1_story"]
+[ext_resource type="Shader" path="res://scripts/ui/story_choice.gdshader" id="2_light"]
 
 [sub_resource type="ShaderMaterial" id="ChoiceBackgroundBlur"]
-shader = ExtResource("5_blur")
-shader_parameter/blur_lod = 3.6
-
-[sub_resource type="StyleBoxFlat" id="StyleChoiceCard"]
-bg_color = Color(0, 0, 0, 0)
-
-[sub_resource type="StyleBoxTexture" id="StyleChoiceNormal"]
-content_margin_left = 72.0
-content_margin_top = 8.0
-content_margin_right = 54.0
-content_margin_bottom = 8.0
-texture = ExtResource("2_normal")
-modulate_color = Color(1, 1, 1, 0.82)
-
-[sub_resource type="StyleBoxTexture" id="StyleChoiceSelected"]
-content_margin_left = 72.0
-content_margin_top = 8.0
-content_margin_right = 54.0
-content_margin_bottom = 8.0
-texture = ExtResource("4_selected")
-modulate_color = Color(1, 1, 1, 0.9)
-
-[sub_resource type="StyleBoxTexture" id="StyleChoiceHover"]
-content_margin_left = 72.0
-content_margin_top = 8.0
-content_margin_right = 54.0
-content_margin_bottom = 8.0
-texture = ExtResource("3_hover")
-modulate_color = Color(1, 1, 1, 0.88)
-
-[sub_resource type="StyleBoxEmpty" id="StyleFocusEmpty"]
+shader = ExtResource("2_light")
 
 [node name="可编辑剧情选项UI" type="Control" unique_id=916364341]
 z_index = 200
@@ -47,6 +14,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_story")
 
 [node name="背景遮罩" type="ColorRect" parent="." unique_id=1777363062]
 material = SubResource("ChoiceBackgroundBlur")
@@ -56,7 +24,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(1, 1, 1, 0.84)
 
 [node name="选项卡" type="Panel" parent="." unique_id=1138584106]
 layout_mode = 0
@@ -64,7 +31,6 @@ offset_left = 226.0
 offset_top = 72.0
 offset_right = 926.0
 offset_bottom = 576.0
-theme_override_styles/panel = SubResource("StyleChoiceCard")
 
 [node name="提示文案" type="Label" parent="选项卡" unique_id=1868439972]
 layout_mode = 0
@@ -72,11 +38,6 @@ offset_left = 73.0
 offset_top = 92.0
 offset_right = 627.0
 offset_bottom = 134.0
-theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_outline_color = Color(1, 0.968627, 0.984314, 0.78)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 20
 text = "你打算怎么做？"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -88,38 +49,16 @@ offset_left = 73.0
 offset_top = 140.0
 offset_right = 627.0
 offset_bottom = 212.0
+visible = false
 
 [node name="选项01" type="Button" parent="选项卡/单选项布局" unique_id=1170662022]
 layout_mode = 0
 offset_right = 554.0
 offset_bottom = 72.0
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_focus_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
-theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleChoiceNormal")
-theme_override_styles/pressed = SubResource("StyleChoiceSelected")
-theme_override_styles/hover = SubResource("StyleChoiceHover")
-theme_override_styles/focus = SubResource("StyleFocusEmpty")
 toggle_mode = true
 text = "单个选项文案"
 autowrap_mode = 2
-
-[node name="编号" type="Label" parent="选项卡/单选项布局/选项01" unique_id=1987782179]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 68.0
-offset_bottom = 52.0
-theme_override_colors/font_color = Color(0.666667, 0.203922, 0.392157, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 15
-text = "01"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="双选项布局" type="Control" parent="选项卡" unique_id=1973012670]
 anchors_preset = 0
@@ -133,31 +72,9 @@ layout_mode = 0
 offset_right = 554.0
 offset_bottom = 72.0
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
-theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleChoiceNormal")
-theme_override_styles/pressed = SubResource("StyleChoiceSelected")
-theme_override_styles/hover = SubResource("StyleChoiceHover")
-theme_override_styles/focus = SubResource("StyleFocusEmpty")
 toggle_mode = true
 text = "第一个选项文案"
 autowrap_mode = 2
-
-[node name="编号" type="Label" parent="选项卡/双选项布局/选项01" unique_id=778503371]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 68.0
-offset_bottom = 52.0
-theme_override_colors/font_color = Color(0.666667, 0.203922, 0.392157, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 15
-text = "01"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="选项02" type="Button" parent="选项卡/双选项布局" unique_id=158829782]
 layout_mode = 0
@@ -165,31 +82,9 @@ offset_top = 92.0
 offset_right = 554.0
 offset_bottom = 164.0
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
-theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleChoiceNormal")
-theme_override_styles/pressed = SubResource("StyleChoiceSelected")
-theme_override_styles/hover = SubResource("StyleChoiceHover")
-theme_override_styles/focus = SubResource("StyleFocusEmpty")
 toggle_mode = true
 text = "第二个选项文案"
 autowrap_mode = 2
-
-[node name="编号" type="Label" parent="选项卡/双选项布局/选项02" unique_id=2057149217]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 68.0
-offset_bottom = 52.0
-theme_override_colors/font_color = Color(0.666667, 0.203922, 0.392157, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 15
-text = "02"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="三选项布局" type="Control" parent="选项卡" unique_id=195604722]
 anchors_preset = 0
@@ -197,37 +92,16 @@ offset_left = 73.0
 offset_top = 140.0
 offset_right = 627.0
 offset_bottom = 396.0
+visible = false
 
 [node name="选项01" type="Button" parent="选项卡/三选项布局" unique_id=39996023]
 layout_mode = 0
 offset_right = 554.0
 offset_bottom = 72.0
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
-theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleChoiceNormal")
-theme_override_styles/pressed = SubResource("StyleChoiceSelected")
-theme_override_styles/hover = SubResource("StyleChoiceHover")
-theme_override_styles/focus = SubResource("StyleFocusEmpty")
 toggle_mode = true
 text = "第一个选项文案"
 autowrap_mode = 2
-
-[node name="编号" type="Label" parent="选项卡/三选项布局/选项01" unique_id=1173437630]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 68.0
-offset_bottom = 52.0
-theme_override_colors/font_color = Color(0.666667, 0.203922, 0.392157, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 15
-text = "01"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="选项02" type="Button" parent="选项卡/三选项布局" unique_id=1578104768]
 layout_mode = 0
@@ -235,31 +109,9 @@ offset_top = 92.0
 offset_right = 554.0
 offset_bottom = 164.0
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
-theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleChoiceNormal")
-theme_override_styles/pressed = SubResource("StyleChoiceSelected")
-theme_override_styles/hover = SubResource("StyleChoiceHover")
-theme_override_styles/focus = SubResource("StyleFocusEmpty")
 toggle_mode = true
 text = "第二个选项文案"
 autowrap_mode = 2
-
-[node name="编号" type="Label" parent="选项卡/三选项布局/选项02" unique_id=1737763288]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 68.0
-offset_bottom = 52.0
-theme_override_colors/font_color = Color(0.666667, 0.203922, 0.392157, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 15
-text = "02"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="选项03" type="Button" parent="选项卡/三选项布局" unique_id=59140477]
 layout_mode = 0
@@ -267,28 +119,6 @@ offset_top = 184.0
 offset_right = 554.0
 offset_bottom = 256.0
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.968627, 0.984314, 1)
-theme_override_colors/font_hover_color = Color(0.286275, 0.231373, 0.301961, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 16
-theme_override_styles/normal = SubResource("StyleChoiceNormal")
-theme_override_styles/pressed = SubResource("StyleChoiceSelected")
-theme_override_styles/hover = SubResource("StyleChoiceHover")
-theme_override_styles/focus = SubResource("StyleFocusEmpty")
 toggle_mode = true
 text = "第三个选项文案"
 autowrap_mode = 2
-
-[node name="编号" type="Label" parent="选项卡/三选项布局/选项03" unique_id=1440636861]
-layout_mode = 0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = 68.0
-offset_bottom = 52.0
-theme_override_colors/font_color = Color(0.666667, 0.203922, 0.392157, 1)
-theme_override_fonts/font = ExtResource("1_font")
-theme_override_font_sizes/font_size = 15
-text = "03"
-horizontal_alignment = 1
-vertical_alignment = 1

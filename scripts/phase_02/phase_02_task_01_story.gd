@@ -21,11 +21,11 @@ static func build() -> Array[Dictionary]:
 	story.append(_line("narration", "'这组的概念也太好看了吧！'"))
 	story.append(_line("narration", "看着这些迅速叠加的期待。某种无形的重量悄悄压在了你的肩膀上。"))
 	story.append(_choice("commute_attitude", "你盯着那张官宣海报，决定——", [
-		_option("share", "（截图发到相亲相爱一家人群）妈！你女儿带的团官宣了！", [
+		_option("share", "发进家族群，“妈，我带的团官宣了！”", [
 			_line("narration", "你把截图甩进了“相亲相爱一家人”的微信群，还配了个放烟花的表情包。"),
 			_line("narration", "没过半分钟，你妈回了一个闪烁着七彩光芒的“为你点赞”中老年表情包。看着那绚烂的特效，你突然觉得肩上的担子更重了。你锁上屏幕，把手机塞回口袋。")
 		]),
-		_option("lock", "（锁上屏幕）深呼吸，继续给资本家卖命。", [
+		_option("lock", "锁屏，深呼吸，继续打工", [
 			_line("narration", "你果断锁上屏幕，把那份不切实际的悸动塞回口袋。"),
 			_line("thought", "清醒点，这可是资本家的事业。你只是个随时能被替换的赛博牛马，还是留着点体力应付接下来的硬仗吧。")
 		])
@@ -33,7 +33,7 @@ static func build() -> Array[Dictionary]:
 	story.append(_line("narration", "不一会儿，你兜里的手机又震了一下。伴随着震动，你的记忆被强行拉回三天前。", "", "", [], "", "metro_fade_and_vibrate"))
 
 	story.append(_scene("practice_night", "公司·练习室", "14:06", "练习文件下发"))
-	story.append(_line("narration", "那天下午，你的MimeowWork也弹出了同样的提示音。", "", "", ["mimeowwork"]))
+	story.append(_line("narration", "三天前，下午两点零六分。你的工作手机也响过同一声。", "", "", ["mimeowwork"]))
 	story.append(_line("narration", "那是A&R部门助理发来的一份主打歌Demo音频。你扫了一眼文件名：CR_OWN_Title_FINAL.mp3。", "", "", ["ar", "demo"]))
 	story.append(_line("thought", "都标了FINAL了，这肯定就是最终版的Guide吧。", "", "", ["guide"]))
 	story.append(_line("narration", "你连一秒钟都没多想，顺手就把文件转发进了CR:OWN的成员群里。"))
@@ -160,7 +160,7 @@ static func build() -> Array[Dictionary]:
 	story.append(_line("narration", "十分钟后，走廊尽头响起一串急促的脚步。跟在组长身后的实习生，你在食堂见过。", "", "intern"))
 
 	story.append(_scene("cafeteria", "公司食堂", "前日午休时分", "短暂回忆"))
-	story.append(_line("narration", "中午的公司食堂人满为患。你好不容易在角落找到位置，坐下来准备开吃，满脑子都是下午的行程。"))
+	story.append(_line("narration", "前天中午，公司的食堂人满为患。你好不容易在角落找到位置，坐下来准备开吃，满脑子都是下午的行程。"))
 	story.append(_line("dialogue", "……抱歉打扰了，前辈。请问这个位置有人坐吗？", "？？", "intern"))
 	story.append(_line("narration", "你抬头，看见一个面容清秀的年轻女生站在桌边，一手托着餐盘，一手指向对面的空位。"))
 	story.append(_line("narration", "她胸前挂着橙色工牌——那是实习生工牌的统一颜色。正式职工的工牌都是蓝白色。"))
