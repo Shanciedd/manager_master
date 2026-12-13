@@ -30,51 +30,31 @@ const AI_FALLBACK_REPLY := "……我听见了。只是一下子不知道该怎�
 const NARRATION_BACKGROUND: Texture2D = preload("res://Asset/background/day_01_interact/A1.png")
 const A_SPEAKING_BACKGROUND: Texture2D = preload("res://Asset/background/day_01_interact/A2.png")
 
+const CLOSE_UP := preload("res://scripts/onbroading/close_up.gd")
 const OPENING_PAGES := [
-	{
-		"first": "你抱着大大小小的快递箱，艰难地用肩膀顶开服装间的门。",
-		"second": "视线几乎被堆叠的快递完全挡住。"
-	},
-	{
-		"first": "你忍不住在心里叹了口气，经纪人助理果然是块砖。",
-		"second": "下一秒，手上一轻，摇摇欲坠的世界忽然恢复了平衡。"
-	},
-	{
-		"first": "有人接过了你怀里大半的快递。",
-		"second": ""
-	},
-	{
-		"first": "你抬起头，是韩叙言。",
-		"second": "",
-		"focus": true
-	}
+	{"first":"最上面的纸箱开始往下滑。","second":"有人从你肩后伸手，稳稳托住了它。"},
+	{"first":"“还好。差一点就要赔我半年的练习费了。”","second":""}
 ]
 
 const STORY := [
-	{"kind": "narration", "text": "韩叙言麻利地把快递放到工作台上，随后熟练地拿起旁边的美工刀。"},
-	{"kind": "dialogue", "speaker": "韩叙言", "text": "要拆吧？"},
-	{"kind": "dialogue", "speaker": "你", "text": "谢谢！"},
-	{"kind": "dialogue", "speaker": "韩叙言", "text": "举手之劳。"},
-	{"kind": "narration", "text": "你也拿起一把美工刀。"},
-	{"kind": "event", "name": "unpacking_start"},
-	{"kind": "narration", "text": "胶带被刀锋干脆地划开。纸箱一件件敞开，里面整齐地摆放着各大品牌新送来的当季单品。"},
-	{"kind": "event", "name": "unpacking_montage"},
-	{"kind": "narration", "text": "衬衫、夹克、配饰……它们未来会出现在机场路透、杂志拍摄和品牌活动里，但大概率不会出现在练习生身上。"},
-	{"kind": "event", "name": "focus_leather"},
-	{"kind": "dialogue", "speaker": "韩叙言", "text": "真好看。"},
-	{"kind": "dialogue", "speaker": "你", "text": "喜欢的话可以试试啊。"},
-	{"kind": "dialogue", "speaker": "韩叙言", "text": "算了，又不是给我的。"},
-	{"kind": "dialogue", "speaker": "你", "text": "试试又不怎样。"},
-	{"kind": "event", "name": "quiet_room"},
-	{"kind": "narration", "text": "韩叙言没有回应。空间中又只剩下美工刀划过胶带、纸板摩擦的细碎声音。"},
-	{"kind": "ai_interaction"}
+	{"kind":"dialogue","speaker":"你","text":"韩叙言？你怎么知道里面是什么？"},
+	{"kind":"event","name":"unpacking_start"},
+	{"kind":"dialogue","speaker":"韩叙言","text":"这批衣服，上个月是我替他们试的尺码。"},
+	{"kind":"narration","text":"箱子里，黑皮夹克的袖口还别着一小截白线。"},
+	{"kind":"event","name":"focus_leather"},
+	{"kind":"dialogue","speaker":"韩叙言","text":"左边短两厘米。造型师说，这样抬手拿麦克风才好看。"},
+	{"kind":"dialogue","speaker":"你","text":"这么合身，穿上给我看看？"},
+	{"kind":"dialogue","speaker":"韩叙言","text":"算了，又不是给我的。"},
+	{"kind":"event","name":"quiet_room"},
+	{"kind":"narration","text":"他把吊牌翻了过去。背面写着另一个人的名字。"},
+	{"kind":"ai_interaction"}
 ]
 
 const TOPIC_PROMPTS := {
-	"persona": "我不觉得你无聊，但你现在的舞台人设确实太强调稳和可靠了。你自己最想打破的是哪一部分？",
-	"styling": "如果从穿搭入手，我想看你试试刚才的黑色皮夹克，再配一两件银色配饰。你抗拒的是这个风格，还是“不该拿不属于自己的东西”？",
-	"future": "这次考核给你的压力是什么？如果依旧没能出道，你真的想过之后要怎么走吗？",
-	"music": "从音乐和成员配置来看，你觉得自己还欠缺哪一种表现力？也想听听你对其他人风格的判断。"
+	"persona":"镜头切走之前，你在做什么？",
+	"styling":"你想穿那件夹克上台吗？",
+	"future":"你看过这次月评的回放了？",
+	"music":"副歌里那条低音，是你吧？"
 }
 
 @onready var world: Control = $World
@@ -150,6 +130,31 @@ func _ready() -> void:
 	ai_panel_scene_position = ai_panel.position
 	_apply_character_name_colors()
 	_configure_initial_state()
+	var ui := preload("res://scripts/ui/green_room.gd")
+	var who: String = ai_panel.get_node("Header/Name").text.strip_edges()
+	ui.install(self,who)
+	if who=="韩叙言":
+		topic_persona.text="问镜头"
+		topic_styling.text="聊那件夹克"
+		topic_future.text="看月评回放"
+		topic_music.text="认出低音"
+		MusicManager.change_music("interaction",.7)
+	elif who in ["宋银雨","姜恩彩"]:
+		MusicManager.change_music("evening",1.2)
+	elif who=="崔昰昀":
+		MusicManager.change_music("daytime",1.2)
+	var location_art: Texture2D=background.texture if who=="韩叙言" else get("narration_background")
+	if location_art:
+		for layer in [opening_stage,end_stage]:
+			if layer.has_node("Veil"):
+				ui.interlude(layer,location_art,who)
+	for line in [opening_first_line,opening_second_line,end_line]:
+		ui.type_label(line,24,Color("#2a2b48"))
+	if background.material==null:
+		var light := ShaderMaterial.new()
+		light.shader=preload("res://scripts/ui/morning_light.gdshader")
+		light.set_shader_parameter("strength",.58)
+		background.material=light
 	_connect_ai_controls()
 	call_deferred("_start_sequence")
 
@@ -252,7 +257,7 @@ func _show_opening_page(first_text: String, second_text: String, animation :=fal
 	var single_line := second_text.is_empty()
 	opening_first_line.text = first_text
 	opening_second_line.text = second_text
-	opening_first_line.add_theme_font_size_override("font_size", 40 if focus else 28)
+	opening_first_line.add_theme_font_size_override("font_size", 32 if focus else 23)
 	opening_first_line.offset_top = -34.0 if single_line else -70.0
 	opening_first_line.offset_bottom = 34.0 if single_line else -28.0
 	opening_first_line.modulate.a = 0.0
@@ -261,7 +266,7 @@ func _show_opening_page(first_text: String, second_text: String, animation :=fal
 		opening_page_animation()
 	var first_in := create_tween().set_parallel(true)
 	first_in.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	first_in.tween_property(opening_first_line, "modulate:a", 1.0, 0.9)
+	first_in.tween_property(opening_first_line, "modulate:a", 1.0, 0.44)
 	await first_in.finished
 	await _wait_for_continue(opening_continue_hint)
 	if single_line:
@@ -269,7 +274,7 @@ func _show_opening_page(first_text: String, second_text: String, animation :=fal
 		return
 	var second_in := create_tween()
 	second_in.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	second_in.tween_property(opening_second_line, "modulate:a", 1.0, 0.9)
+	second_in.tween_property(opening_second_line, "modulate:a", 1.0, 0.44)
 	await second_in.finished
 	await _wait_for_continue(opening_continue_hint)
 	opening_page_animation_stop()
@@ -399,7 +404,8 @@ func _play_event(event_name: String) -> void:
 
 
 func _unpacking_start() -> void:
-	await _spawn_cut_mark(Vector2(197, 344), "咔——")
+	MusicManager.cue("paper")
+	await get_tree().create_timer(.23).timeout
 
 
 func _unpacking_montage() -> void:
@@ -432,6 +438,8 @@ func _focus_leather() -> void:
 
 
 func _quiet_room() -> void:
+	MusicManager.fade_to_db(.43,-32.)
+	MusicManager.cue("take")
 	var breathe := create_tween()
 	breathe.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	breathe.tween_property(background_shade, "color:a", 0.18, 0.46)
@@ -478,19 +486,21 @@ func _enter_ai_interaction() -> void:
 	enter.tween_property(ai_portrait, "modulate:a", 1.0, 0.3).set_delay(0.08)
 	await enter.finished
 
-	var opening_line := "%s，你会觉得我的风格有些无聊吗？说来也挺好笑的，我今天来服装间，是想思考思考自己还能有怎样不同的表现力……" % _player_address()
-	var opening_narration := "这话来得毫无征兆，却不像是一时兴起。也许他在心里反复咀嚼过无数次，才终于轻描淡写地问出来。新的考核期要到了。虽然大家都不把它挂在嘴边，但有谁不在较劲呢？何况是练习时长最久的韩叙言，稳重的外表下不知正经历着怎样的暗潮汹涌。"
+	var opening_line := "%s，你觉得我很无聊吗？" % _player_address()
+	var opening_narration := "他的拇指一直压着暂停键。"
 	conversation_history.append({
 		"role": "assistant",
 		"content": JSON.stringify({"narration": opening_narration, "dialogue": opening_line})
 	})
-	await _add_narration_message("又过了一会儿，他忽然开口。", true)
+	await _add_narration_message("他把手机推过来。月评花絮，三分十七秒。", true)
 	await _add_chat_message("韩叙言", opening_line, false, true)
 	await _add_narration_message(opening_narration, true)
+	await _add_chat_message("韩叙言","他们让我录了八遍。剪完，连一秒都没剩。",false,true)
+	conversation_history.append({"role":"assistant","content":JSON.stringify({"dialogue":"他们让我录了八遍。剪完，连一秒都没剩。"})})
 	_record_day01_memory()
 	ai_busy = false
 	_set_ai_controls_enabled(true)
-	chat_input.placeholder_text = "说说你的判断……（按回车键发送）"
+	chat_input.placeholder_text = "想对他说什么？"
 	chat_input.grab_focus()
 	input_locked = false
 
@@ -545,11 +555,40 @@ func _on_send_pressed() -> void:
 	_submit_chat_message(chat_input.text)
 
 
+func _topic_prompts() -> Dictionary:
+	return TOPIC_PROMPTS
+
+
 func _on_topic_pressed(topic_key: String) -> void:
-	if ai_busy or not ai_mode:
-		return
-	ui_sfx.play()
-	_submit_chat_message(String(TOPIC_PROMPTS.get(topic_key, "")))
+	if ai_busy or not ai_mode or conversation_concluded: return
+	var index:=CLOSE_UP.KEYS.find(topic_key)
+	if index<0: return
+	var lines:=_quick_lines()
+	if index<lines.size():
+		_submit_chat_message(lines[index])
+	elif lines.is_empty():
+		_submit_chat_message(String(_topic_prompts().get(topic_key,"")))
+
+
+func _quick_lines() -> Array:
+	if not ZHIPU_FAILOVER.offline(): return []
+	return CLOSE_UP.options(_day01_memory_member(),ai_turns)
+
+
+func _refresh_quick_lines() -> void:
+	var answers:=_quick_lines()
+	if answers.is_empty(): return
+	var buttons: Array[Button]=[topic_persona,topic_styling,topic_future,topic_music]
+	for i in buttons.size():
+		buttons[i].visible=i<answers.size()
+		if buttons[i].visible: buttons[i].text=answers[i]
+
+
+func _local_reply() -> Dictionary:
+	var member:=_day01_memory_member()
+	var result:=CLOSE_UP.answer(member,ai_turns,conversation_history,_topic_prompts())
+	if not result.is_empty(): return result
+	return preload("res://scripts/onbroading/local_member_lines.gd").reply(member,ai_turns,conversation_history)
 
 
 func _submit_chat_message(raw_text: String) -> void:
@@ -574,16 +613,21 @@ func _submit_chat_message(raw_text: String) -> void:
 	await _add_chat_message("你", player_text, true, false)
 	_record_day01_memory()
 	var reply: Dictionary = await _request_han_reply()
-	ai_busy = false
+	var cue:=String(reply.get("cue",""))
+	if not cue.is_empty(): MusicManager.cue(cue)
+	if ai_turns==1: MusicManager.fade_to_db(1.2,MusicManager.default_db)
 	var reply_dialogue := String(reply.get("dialogue", AI_FALLBACK_REPLY))
 	var reply_narration := String(reply.get("narration", ""))
 	conversation_history.append({"role": "assistant", "content": JSON.stringify(reply)})
 	if not reply_narration.is_empty():
 		await _add_narration_message(reply_narration, true)
 	await _add_chat_message("韩叙言", reply_dialogue, false, true)
+	_refresh_quick_lines()
+	ai_busy=false
 	_record_day01_memory()
 	if ai_turns >= MAX_AI_TURNS:
-		await get_tree().create_timer(1.15).timeout
+		ai_busy=true
+		await get_tree().create_timer(.75).timeout
 		await _conclude_ai_interaction()
 		return
 	_set_ai_controls_enabled(true)
@@ -611,7 +655,7 @@ func _update_turn_indicator(animate_change := false) -> void:
 
 func _make_energy_cell_style(active: bool) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#FF776B") if active else Color("#B7DFEF")
+	style.bg_color = Color("#7374a5") if active else Color("#dddfed")
 	style.corner_radius_top_left = 3
 	style.corner_radius_top_right = 3
 	style.corner_radius_bottom_left = 3
@@ -628,7 +672,7 @@ func _apply_turn_limit_state() -> void:
 
 func _request_han_reply() -> Dictionary:
 	if ZHIPU_FAILOVER.offline():
-		return preload("res://scripts/onbroading/local_member_lines.gd").reply(_day01_memory_member(),ai_turns,conversation_history)
+		return _local_reply()
 	var headers := PackedStringArray([
 		"Content-Type: application/json",
 		"Authorization: Bearer " + ZHIPU_API_KEY
@@ -846,144 +890,12 @@ func _fallback_ai_reply() -> Dictionary:
 
 
 func _add_chat_message(_author: String, text: String, is_player: bool, animate_text: bool) -> void:
-	var row := HBoxContainer.new()
-	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", -4)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var bubble := PanelContainer.new()
-	bubble.custom_minimum_size = Vector2(420.0 if is_player else 470.0, 0.0)
-	bubble.size_flags_horizontal = Control.SIZE_SHRINK_END if is_player else Control.SIZE_SHRINK_BEGIN
-	bubble.add_theme_stylebox_override("panel", _make_bubble_style(is_player))
-	var copy := VBoxContainer.new()
-	copy.add_theme_constant_override("separation", 3)
-	var author := Label.new()
-	author.text = _author
-	author.add_theme_font_override("font", preload("res://Asset/front/1.ttf"))
-	author.add_theme_font_size_override("font_size", 12)
-	author.add_theme_color_override("font_color", _message_author_color(is_player))
-	copy.add_child(author)
-	var body := Label.new()
-	body.text = text
-	body.custom_minimum_size.x = 388.0 if is_player else 438.0
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	# 保持整段文字的排版尺寸不变；否则默认 BEFORE_SHAPING 会让气泡在
-	# 打字过程中不断增高，ScrollContainer 看起来像把当前回复截断了。
-	body.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-	body.add_theme_font_override("font", preload("res://Asset/front/1.ttf"))
-	body.add_theme_font_size_override("font_size", 18)
-	body.add_theme_color_override("font_color", _message_body_color(is_player))
-	body.add_theme_constant_override("line_spacing", 5)
-	copy.add_child(body)
-	bubble.add_child(copy)
-	if is_player:
-		row.add_child(spacer)
-		row.add_child(bubble)
-	else:
-		row.add_child(bubble)
-		row.add_child(spacer)
-	message_list.add_child(row)
-	row.modulate.a = 0.0
-	row.scale = Vector2.ONE * 0.985
-	var appear := create_tween().set_parallel(true)
-	appear.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	appear.tween_property(row, "modulate:a", 1.0, 0.2)
-	appear.tween_property(row, "scale", Vector2.ONE, 0.24)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await _scroll_chat_to_bottom()
-	if animate_text:
-		body.visible_ratio = 0.0
-		var reveal_duration := clampf(float(text.length()) * 0.018, 0.36, 1.8)
-		var reveal := create_tween()
-		reveal.tween_property(body, "visible_ratio", 1.0, reveal_duration)
-		await reveal.finished
-		body.visible_ratio = 1.0
-	else:
-		await appear.finished
-	await _scroll_chat_to_bottom()
+	await ai_interaction.get_node("Spotlight").line(chat_scroll,text,"player" if is_player else "npc",animate_text)
 
 
 func _add_narration_message(text: String, animate_text: bool) -> void:
-	var narration_text := text.strip_edges()
-	if narration_text.is_empty():
-		return
-	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", _make_narration_style())
-	var body := Label.new()
-	body.text = "（%s）" % narration_text
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	body.add_theme_font_override("font", preload("res://Asset/front/1.ttf"))
-	body.add_theme_font_size_override("font_size", 13)
-	body.add_theme_color_override("font_color", Color("#766D75"))
-	body.add_theme_constant_override("line_spacing", 5)
-	card.add_child(body)
-	message_list.add_child(card)
-	card.modulate.a = 0.0
-	var appear := create_tween()
-	appear.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	appear.tween_property(card, "modulate:a", 1.0, 0.78 if animate_text else 0.3)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await _scroll_chat_to_bottom()
-	body.visible_ratio = 1.0
-	await appear.finished
-	await _scroll_chat_to_bottom()
-
-
-func _make_narration_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.96, 0.95, 0.97, 0.72)
-	style.corner_radius_top_left = 9
-	style.corner_radius_top_right = 9
-	style.corner_radius_bottom_left = 9
-	style.corner_radius_bottom_right = 9
-	style.content_margin_left = 18.0
-	style.content_margin_right = 18.0
-	style.content_margin_top = 9.0
-	style.content_margin_bottom = 10.0
-	return style
-
-
-func _chat_author_color(is_player: bool) -> Color:
-	return Color("#C94C91") if is_player else Color("#58A8B7")
-
-
-func _message_author_color(is_player: bool) -> Color:
-	return SPEAKER_NAME_PALETTE.color_for("你" if is_player else "韩叙言")
-
-
-func _message_body_color(is_player: bool) -> Color:
-	return Color("#080405FF") if is_player else Color("#C95A4C")
-
-
-func _make_bubble_style(is_player: bool) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#FFF0F5A7") if is_player else Color("#C95A4C26")
-	style.border_color = Color("#172752FF") if is_player else Color("#C95A4C")
-	style.border_width_left = 2
-	style.border_width_top = 2
-	style.border_width_right = 2
-	style.border_width_bottom = 2
-	style.corner_radius_top_right = 20 if is_player else 0
-	style.corner_radius_top_left = 0 if is_player else 20
-	style.corner_radius_bottom_left = 5 if is_player else 16
-	style.corner_radius_bottom_right = 16 if is_player else 5
-	style.shadow_color = Color(0.31, 0.17, 0.22, 0.13)
-	style.shadow_size = 5
-	style.shadow_offset = Vector2(0, 2)
-	style.content_margin_left = 16.0
-	style.content_margin_right = 16.0
-	style.content_margin_top = 10.0
-	style.content_margin_bottom = 12.0
-	return style
-
-
-func _scroll_chat_to_bottom() -> void:
-	await get_tree().process_frame
-	chat_scroll.scroll_vertical = int(chat_scroll.get_v_scroll_bar().max_value)
+	if not text.strip_edges().is_empty():
+		await ai_interaction.get_node("Spotlight").line(chat_scroll,text,"narration",animate_text)
 
 
 func _set_ai_controls_enabled(enabled: bool) -> void:
@@ -1006,9 +918,9 @@ func _conclude_ai_interaction() -> void:
 		return
 	ai_busy = true
 	_set_ai_controls_enabled(false)
-	var closing_line := "谢谢你愿意认真跟我聊这些。你说的，我会好好想想。"
+	var closing_line := "明天练习室的门，我给你留着。"
 	if ai_turns == 0:
-		closing_line = "没关系，等你想好了再告诉我。我也还需要再想想。"
+		closing_line = "……算了。你忙吧，我把衣服挂回去。"
 	await _add_chat_message("韩叙言", closing_line, false, true)
 	await get_tree().create_timer(1.35).timeout
 	conversation_concluded = true
@@ -1048,16 +960,18 @@ func _show_end_stage() -> void:
 	_record_day01_memory(true)
 	input_locked = true
 	background.texture = NARRATION_BACKGROUND
+	end_line.text="门快合上的时候，你听见了那句低音。" if ai_turns>0 else "走廊尽头，练习室的灯又亮了。"
+	MusicManager.cue("take")
 	end_stage.show()
 	end_stage.modulate.a = 0.0
 	end_line.modulate.a = 0.0
 	var backdrop_in := create_tween()
 	backdrop_in.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	backdrop_in.tween_property(end_stage, "modulate:a", 1.0, 1.15)
+	backdrop_in.tween_property(end_stage, "modulate:a", 1.0, .46)
 	await backdrop_in.finished
 	var line_in := create_tween()
 	line_in.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	line_in.tween_property(end_line, "modulate:a", 1.0, 0.9)
+	line_in.tween_property(end_line, "modulate:a", 1.0, 0.44)
 	await line_in.finished
 	await _wait_for_continue(end_continue_hint)
 	SceneManager.change_scene(

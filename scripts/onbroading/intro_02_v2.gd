@@ -218,6 +218,8 @@ var _transition_started := false
 
 
 func _ready() -> void:
+	preload("res://scripts/ui/location_light.gd").dress(corridor_background)
+	preload("res://scripts/ui/location_light.gd").dress(lounge_background)
 	preload("res://scripts/ui/story_frame.gd").pair(
 		narration_box, narration_body, dialogue_box, dialogue_body, dialogue_speaker, hint,
 		self, func(): next_requested.emit()
@@ -761,6 +763,7 @@ func _focus_card(character_id: String) -> void:
 
 
 func _reveal_card(character_id: String) -> void:
+	MusicManager.cue("mark")
 	var music = preload("res://Asset/audio/rescopicsound.mp3")
 	MusicManager.change_short_music(music)
 	

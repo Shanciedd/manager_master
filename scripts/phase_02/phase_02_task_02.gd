@@ -48,7 +48,7 @@ const PHONE_HANGUP_ART := preload("res://Asset/UI/手机系统/手机-18.png")
 const THOUGHT_BUBBLE_TEXTURE := preload("res://Asset/UI/小气泡.png")
 const PHONE_BLUR_SHADER := preload("res://scripts/phase_02/phone_background_blur.gdshader")
 const PLAYER_BODY_SCENE := preload("res://scenes/character/player_control/player_body.tscn")
-const FONT := preload("res://Asset/front/1.ttf")
+var FONT := preload("res://scripts/ui/mimeow_theme.gd").face(400)
 const UI_SFX := preload("res://Asset/audio/ui_button.mp3")
 const NPC_INTERACTION_SCENE := preload("res://scenes/剧情/phase_02_task_02_npc_interaction.tscn")
 const PRODUCTION_CREDITS_SCENE := preload("res://scenes/剧情/production_credits.tscn")
@@ -1198,6 +1198,7 @@ func _build_story_phone_art() -> Control:
 	story_phone_reject_button.pressed.connect(_on_incoming_phone_pressed.bind(0))
 	story_phone_accept_button = view.get_node("接听热区") as Button
 	story_phone_accept_button.pressed.connect(_on_incoming_phone_pressed.bind(1))
+	preload("res://scripts/ui/handset.gd").incoming(self,view)
 	return view
 
 
@@ -1302,11 +1303,18 @@ func _set_story_mode(mode: String) -> void:
 
 
 func _configure_story_phone_incoming(allow_reject: bool) -> void:
+	story_phone_avatar_panel.position=Vector2(140,54)
+	story_phone_avatar_panel.size=Vector2(84,84)
+	story_phone_avatar.position=Vector2.ZERO
+	story_phone_avatar.size=Vector2(84,84)
+	story_phone_name.position=Vector2(24,146)
+	story_phone_name.size=Vector2(317,34)
+	story_phone_name.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	story_phone_status.position=Vector2(24,178)
+	story_phone_status.size=Vector2(317,28)
+	story_phone_status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	story_phone_name.text = "李智妍"
-	story_phone_name.add_theme_color_override(
-		"font_color",
-		SPEAKER_NAME_PALETTE.color_for("李智妍")
-	)
+	story_phone_name.add_theme_color_override("font_color",Color("#fffaff"))
 	story_phone_status.text = "语音来电……"
 	story_phone_call_icon.hide()
 	story_phone_body.hide()
@@ -1332,10 +1340,7 @@ func _configure_story_phone_connected() -> void:
 	story_phone_name.size = Vector2(215, 30)
 	story_phone_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	story_phone_name.text = "李智妍"
-	story_phone_name.add_theme_color_override(
-		"font_color",
-		SPEAKER_NAME_PALETTE.color_for("李智妍")
-	)
+	story_phone_name.add_theme_color_override("font_color",Color("#fffaff"))
 	story_phone_status.position = Vector2(86, 42)
 	story_phone_status.size = Vector2(215, 24)
 	story_phone_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -1356,6 +1361,8 @@ func _configure_story_phone_connected() -> void:
 
 
 func _await_incoming_phone(allow_reject: bool) -> int:
+	MusicManager.cue("buzz")
+	MusicManager.fade_to_db(.33,-24.)
 	_set_story_mode("incoming_phone")
 	last_phone_counterpart_text = ""
 	_configure_story_phone_incoming(allow_reject)
@@ -1386,6 +1393,8 @@ func _await_incoming_phone(allow_reject: bool) -> int:
 
 
 func _on_incoming_phone_pressed(index: int) -> void:
+	MusicManager.cue("reply" if index==1 else "out")
+	MusicManager.fade_to_db(.7,MusicManager.default_db)
 	if current_story_mode != "incoming_phone" or not story_is_waiting:
 		return
 	story_phone_reject_button.disabled = true
@@ -1404,6 +1413,7 @@ func _story_page(section_text: String, title_text: String, body_text: String, ch
 
 
 func _present_schedule_table() -> void:
+	MusicManager.cue("paper")
 	_set_story_mode("schedule")
 	story_narration_box.hide()
 	story_dialogue_box.hide()
@@ -2130,18 +2140,7 @@ func _choice_bar_style(texture: Texture2D) -> StyleBoxTexture:
 
 func _run_intro_sequence() -> void:
 	await _story_page(
-		"",
-		"练习表忽然变厚了",
-		"出道专辑主打歌的分part定下来之后，成员们肉眼可见地变得更忙了。\n在上周和制作人见面、做指引录音之前的那三天里，他们三个一直分别在独立的声乐训练室，与各自的声乐老师单独练习整首歌，也不需要做任何舞蹈的训练；",
-		["翻到今天的安排"],
-		"schedule"
-	)
-	await _story_page(
-		"",
-		"",
-		"现在part分下来了，团体练习也就提上了日程——",
-		["翻到今天的安排"],
-		"schedule"
+		"", "练习表", "你躲进洗手间，终于有空看一眼今天的通告单。\n三个人的声乐课刚结束，第一场合练已经排到门口。", ["展开通告单"], "schedule"
 	)
 	await _present_schedule_table()
 	await _present_schedule_summary()
@@ -2420,8 +2419,6 @@ func _build_phone_overlay() -> void:
 	blur_material.set_shader_parameter("blur_lod", 3.4)
 	phone_background_blur.material = blur_material
 	phone_overlay.add_child(phone_background_blur)
-	phone_overlay.add_child(_full_phone_art(PHONE_TEXTURE))
-	phone_overlay.add_child(_full_phone_art(PHONE_CALL_PANEL))
 
 	var screen := Control.new()
 	screen.name = "手机屏幕"
@@ -2609,6 +2606,7 @@ func _build_phone_overlay() -> void:
 	phone_nav_home.focus_mode = Control.FOCUS_NONE
 	phone_nav_home.pressed.connect(_phone_to_desktop)
 	phone_overlay.add_child(phone_nav_home)
+	preload("res://scripts/ui/handset.gd").desktop(self,contact_button,mimeow_button)
 
 
 func _add_phone_contact_card(contact_id: String, source_region: Rect2, card_position: Vector2) -> void:
@@ -3430,37 +3428,22 @@ func _build_demo_ending_overlay() -> void:
 	demo_ending_content.size = Vector2(540, 228)
 	demo_ending_content.pivot_offset = demo_ending_content.size * 0.5
 	demo_ending_overlay.add_child(demo_ending_content)
-	var glow := Panel.new()
-	glow.position = Vector2(12, 12)
-	glow.size = Vector2(516, 204)
-	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var glow_style := _panel_style(Color(0.09, 0.055, 0.12, 0.58), Color("#7F557D"), 18, 1)
-	glow_style.shadow_color = Color(0.82, 0.32, 0.60, 0.18)
-	glow_style.shadow_size = 22
-	glow.add_theme_stylebox_override("panel", glow_style)
-	demo_ending_content.add_child(glow)
-	var eyebrow := _new_label("PHASE 02  ·  COMPLETE", 11, Color("#E678AA"), HORIZONTAL_ALIGNMENT_CENTER)
-	eyebrow.position = Vector2(56, 38)
-	eyebrow.size = Vector2(428, 24)
-	demo_ending_content.add_child(eyebrow)
-	var upper_rule := HSeparator.new()
-	upper_rule.position = Vector2(116, 75)
-	upper_rule.size = Vector2(308, 3)
-	demo_ending_content.add_child(upper_rule)
-	var message := _new_label("DEMO 到此结束，感谢游玩。", 27, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
-	message.name = "结束语"
-	message.position = Vector2(34, 84)
-	message.size = Vector2(472, 58)
-	demo_ending_content.add_child(message)
-	var thanks := _new_label("THANK YOU FOR PLAYING", 10, Color("#9C8F9C"), HORIZONTAL_ALIGNMENT_CENTER)
-	thanks.position = Vector2(70, 151)
-	thanks.size = Vector2(400, 22)
-	demo_ending_content.add_child(thanks)
-	for sparkle_data in [[Vector2(52, 58), "✦"], [Vector2(470, 58), "✦"], [Vector2(84, 164), "·"], [Vector2(446, 164), "·"]]:
-		var sparkle := _new_label(String(sparkle_data[1]), 17, Color("#EFC3D9"), HORIZONTAL_ALIGNMENT_CENTER)
-		sparkle.position = sparkle_data[0]
-		sparkle.size = Vector2(24, 24)
-		demo_ending_content.add_child(sparkle)
+	var night:=ShaderMaterial.new()
+	night.shader=preload("res://scripts/ui/studio_dusk.gdshader")
+	black.material=night
+	var ui:=preload("res://scripts/ui/mimeow_theme.gd")
+	var cast:=preload("res://scripts/ui/memory_stage.gd").new()
+	demo_ending_content.add_child(cast)
+	cast.position=Vector2(-102,-86)
+	var message:=ui.label(demo_ending_content,Rect2(-102,138,744,84),"DEMO 到此结束，感谢游玩。",23,ui.PAPER,true)
+	message.name="结束语"
+	var home:=ui.button(demo_ending_content,Rect2(156,235,228,50),"回到标题",func():
+		get_tree().change_scene_to_file("res://scenes/UI/check_in_v_2.tscn")
+	)
+	home.name="Return"
+	demo_ending_content.gui_input.connect(func(event):
+		if event is InputEventMouseButton and event.pressed: cast.tap(get_viewport().get_mouse_position())
+	)
 
 
 func _show_demo_ending() -> void:
@@ -3481,6 +3464,8 @@ func _show_demo_ending() -> void:
 	await production_credits.play()
 	production_credits.hide()
 	demo_ending_content.show()
+	demo_ending_content.get_node("Return").grab_focus()
+	MusicManager.cue("take")
 	demo_ending_content.modulate.a = 0.0
 	demo_ending_content.scale = Vector2.ONE * 0.94
 	var reveal := create_tween().set_parallel(true)
@@ -3491,6 +3476,8 @@ func _show_demo_ending() -> void:
 
 
 func _show_intro() -> void:
+	MusicManager.change_music("evening",.9)
+	preload("res://scripts/ui/location_light.gd").dress(story_background,.42)
 	intro_overlay.show()
 	intro_overlay.modulate.a = 0.0
 	var tween := create_tween()
@@ -4421,6 +4408,7 @@ func _unlock_jayden_contact() -> void:
 
 
 func _open_phone() -> void:
+	MusicManager.cue("pickup")
 	if not task_started or ai_busy or deadline_forced or ending_shown:
 		return
 	_play_click()
@@ -5039,6 +5027,7 @@ func _close_world_narration() -> void:
 
 
 func _open_solution_form(forced: bool) -> void:
+	MusicManager.cue("paper")
 	if not task_started or ai_busy or ending_shown:
 		return
 	if solution_overlay == null:
@@ -5100,6 +5089,7 @@ func _submit_solution() -> void:
 
 
 func _show_ending(ending: Dictionary, solution: Dictionary, state: Dictionary) -> void:
+	MusicManager.cue("mark")
 	# 包括旧存档/本地结局：最后一道显示边界，落盘和屏幕使用同一份已校验文本。
 	ending = ai_service.resolve_display_payload(ending, _task_state_for_ai())
 	ending_shown = true

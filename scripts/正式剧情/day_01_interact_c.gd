@@ -62,25 +62,10 @@ func _interaction_profile() -> Dictionary:
 		"input_placeholder": "接住他递来的话头……",
 		"closing_line": "看来这台机器今天还算有点用，至少没让我们白站这么久。下次它再闹脾气，记得敲左下角——别真的踹。",
 		"closing_line_silent": "没关系，午休本来就该安静一点。饮料趁凉喝，{player_address}。",
-		"closing_narration": "分别以后，你才发现自己几乎没了解多少关于崔昰昀的事；他却已经知道你喜欢喝什么、入职后有没有迷路，以及你对这家公司的第一印象。",
-		"end_body": "他的冰美式融化了几分钟；话题却始终轻巧地落回了你手里。"
+		"closing_narration": "你走到拐角，身后又响起两声轻敲。这次，你听出了节拍。",
+		"end_body": "那段节奏在你脑子里循环了整个午休。"
 	}
 
-
-func _make_bubble_style(is_player: bool) -> StyleBoxFlat:
-	var style := super(is_player)
-	if not is_player:
-		style.bg_color = Color("#EAF4FBEB")
-		style.border_color = Color("#339FD1")
-	return style
-
-
-func _message_author_color(is_player: bool) -> Color:
-	return SPEAKER_NAME_PALETTE.color_for("你" if is_player else "崔昰昀")
-
-
-func _message_body_color(is_player: bool) -> Color:
-	return super(is_player) if is_player else Color("#253746")
 
 func _configure_initial_state() -> void:
 	super()

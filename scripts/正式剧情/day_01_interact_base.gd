@@ -552,6 +552,8 @@ func _on_story_choice_selected(value: String) -> void:
 
 
 func _play_event(event_name: String) -> void:
+	var sounds := {"can_click":"can","fridge_light":"can","vending_knock":"knock","drink_drop":"coin","cat_boxes":"paper","milk_tea":"pickup","wake":"buzz"}
+	if sounds.has(event_name): MusicManager.cue(sounds[event_name])
 	match event_name:
 		"change_music":
 			MusicManager.change_music("interaction_dami",4)
@@ -583,11 +585,11 @@ func _spawn_scene_mark(spawn_position: Vector2, text: String, color: Color) -> v
 	mark.text = text
 	mark.position = spawn_position
 	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	mark.add_theme_font_override("font", preload("res://Asset/front/1.ttf"))
+	mark.add_theme_font_override("font",preload("res://scripts/ui/mimeow_theme.gd").face())
 	mark.add_theme_font_size_override("font_size", 18)
 	mark.add_theme_color_override("font_color", color)
 	mark.add_theme_color_override("font_outline_color", Color(1, 1, 1, 0.86))
-	mark.add_theme_constant_override("outline_size", 5)
+	mark.add_theme_constant_override("outline_size", 2)
 	world.add_child(mark)
 	var rise := create_tween().set_parallel(true)
 	rise.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -648,11 +650,8 @@ func _after_ai_opened() -> void:
 	pass
 
 
-func _on_topic_pressed(topic_key: String) -> void:
-	if ai_busy or not ai_mode:
-		return
-	ui_sfx.play()
-	_submit_chat_message(String(topic_prompts.get(topic_key, "")))
+func _topic_prompts() -> Dictionary:
+	return topic_prompts
 
 
 func _submit_chat_message(raw_text: String) -> void:
@@ -679,16 +678,21 @@ func _submit_chat_message(raw_text: String) -> void:
 	_record_day01_memory()
 	var reply: Dictionary = await _request_character_reply()
 	_after_character_reply(player_text, reply)
-	ai_busy = false
+	var cue:=String(reply.get("cue",""))
+	if not cue.is_empty(): MusicManager.cue(cue)
+	if ai_turns==1: MusicManager.fade_to_db(1.2,MusicManager.default_db)
 	var reply_dialogue := String(reply.get("dialogue", AI_FALLBACK_REPLY))
 	var reply_narration := String(reply.get("narration", ""))
 	conversation_history.append({"role": "assistant", "content": JSON.stringify(reply)})
 	if not reply_narration.is_empty():
 		await _add_narration_message(reply_narration, true)
 	await _add_chat_message(_character_name(), reply_dialogue, false, true)
+	_refresh_quick_lines()
+	ai_busy=false
 	_record_day01_memory()
 	if ai_turns >= _max_ai_turns():
-		await get_tree().create_timer(1.15).timeout
+		ai_busy=true
+		await get_tree().create_timer(.75).timeout
 		await _conclude_ai_interaction()
 		return
 	_set_ai_controls_enabled(true)
@@ -697,7 +701,7 @@ func _submit_chat_message(raw_text: String) -> void:
 
 func _request_character_reply() -> Dictionary:
 	if ZHIPU_FAILOVER.offline():
-		return preload("res://scripts/onbroading/local_member_lines.gd").reply(_day01_memory_member(),ai_turns,conversation_history)
+		return _local_reply()
 	var headers := PackedStringArray([
 		"Content-Type: application/json",
 		"Authorization: Bearer " + ZHIPU_API_KEY
@@ -1008,35 +1012,8 @@ func _alpha(color: Color, value: float) -> Color:
 	return Color(color.r, color.g, color.b, value)
 
 
-func _chat_author_color(is_player: bool) -> Color:
-	if is_player or not interaction_profile.has("ui_accent"):
-		return super(is_player)
-	return _color_from_profile("ui_accent_dark", Color("#527391"))
-
-
 func _speaker_color(speaker: String) -> Color:
 	return SPEAKER_NAME_PALETTE.color_for(speaker)
-
-
-func _message_author_color(is_player: bool) -> Color:
-	return SPEAKER_NAME_PALETTE.color_for("你" if is_player else _character_name())
-
-
-func _message_body_color(is_player: bool) -> Color:
-	if is_player:
-		return super(is_player)
-	return _color_from_profile("ui_accent", super(is_player))
-
-
-func _make_narration_style() -> StyleBoxFlat:
-	var style := super()
-	if interaction_profile.has("ui_soft"):
-		style.bg_color = _alpha(_color_from_profile("ui_soft", Color("#F1F3F5")), 0.78)
-	return style
-
-
-func _make_bubble_style(is_player: bool) -> StyleBoxFlat:
-	return super(is_player)
 
 
 func _make_placeholder_texture(first: Color, second: Color) -> GradientTexture2D:

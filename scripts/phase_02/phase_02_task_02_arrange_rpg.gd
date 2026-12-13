@@ -224,6 +224,7 @@ func _show_arrange_briefing() -> void:
 
 
 func _start_arrange_task() -> void:
+	MusicManager.change_music("daytime",1.1)
 	_play_click()
 	if briefing_overlay != null:
 		briefing_overlay.hide()

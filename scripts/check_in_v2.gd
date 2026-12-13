@@ -58,6 +58,9 @@ func _build_menu() -> void:
 	if last_save:
 		resume.tooltip_text = last_save.timestamp.left(16).replace("T","  ")
 	session = UI.button(controls, Rect2(82,456,276,54), "录音室特别篇", _open_session,Color("#ffffffab"),18)
+	var sound := UI.button(controls,Rect2(259,566,98,36),"声音",_open_mix,UI.PAPER,15)
+	sound.add_theme_stylebox_override("normal",StyleBoxEmpty.new())
+	sound.add_theme_color_override("font_color",UI.PLUM)
 	var leave := UI.button(controls, Rect2(81,566,68,36), "退出", _confirm_exit, UI.PAPER,15)
 	leave.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	leave.add_theme_stylebox_override("normal",StyleBoxEmpty.new())
@@ -136,6 +139,29 @@ func _close_session(_report: Dictionary) -> void:
 	controls.show()
 	session.grab_focus()
 
+func _open_mix() -> void:
+	if is_instance_valid(exit_panel) or leaving: return
+	_confirm("声音","","完成",_cancel_exit)
+	var card: Control=exit_panel.get_child(0)
+	card.position.y-=30
+	card.size.y+=60
+	for child in card.get_children():
+		if child is Button:
+			child.position.y+=60
+			if child.text=="返回": child.hide()
+	for key in ["Music","Effects"]:
+		var y:=77 if key=="Music" else 140
+		UI.label(card,Rect2(30,y,105,32),"背景音乐" if key=="Music" else "音效",17)
+		var slider:=HSlider.new()
+		slider.position=Vector2(156,y)
+		slider.size=Vector2(276,32)
+		slider.value=MusicManager.levels[key]*100.
+		slider.value_changed.connect(func(v): MusicManager.level(key,v*.01))
+		if key=="Effects":
+			slider.drag_ended.connect(func(_changed): MusicManager.cue("mark"))
+		card.add_child(slider)
+		if key=="Music": slider.grab_focus()
+
 func _confirm_exit() -> void:
 	_confirm("结束今天的工作？", "下次可从最近的章节存档继续。", "退出游戏", _quit)
 
@@ -155,6 +181,7 @@ func _confirm(title: String, message: String, action: String, accept: Callable) 
 	UI.button(card, Rect2(30,152,190,49), "返回", _cancel_exit).grab_focus()
 
 func _cancel_exit() -> void:
+	MusicManager.save_mix()
 	exit_panel.queue_free()
 	exit_panel = null
 	controls.show()

@@ -103,6 +103,7 @@ func tap(screen_position: Vector2) -> void:
 			break
 
 func _process(delta: float) -> void:
+	if not is_visible_in_tree(): return
 	time += delta
 	var cursor := get_local_mouse_position()
 	for i in actors.size():

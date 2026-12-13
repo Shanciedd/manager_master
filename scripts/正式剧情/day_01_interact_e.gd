@@ -95,30 +95,15 @@ func _interaction_profile() -> Dictionary:
 			{"key": "music", "label": "聊楼下的猫", "prompt": "楼下那几只猫已经接回来了。我本来正要去看它们。"}
 		],
 		"ai_opening_narration": "窗边的光又移了一点，慢慢爬到他的脚边。宋银雨拿着那杯『乌鲁鲁的眼泪』坐在设备箱上，吸管在杯盖的小孔里微微歪着。",
-		"ai_opening_line": "……你想说什么？",
+		"ai_opening_line": "你说，一口气唱不完的词，算写坏了吗？",
 		"input_placeholder": "器材室很安静。你可以开口……",
 		"closing_line": "奶茶我会喝完。谢谢你送上来，{player_address}。",
 		"closing_line_silent": "……我再坐一会儿。你不用陪我。",
 		"closing_narration": "你离开器材室时替他轻轻带上了门。身后的空间重新安静下来，只剩吸管偶尔碰到杯盖的细小声响。",
 		"end_eyebrow": "熟络篇  /  宋银雨",
 		"end_title": "器材室·午睡  完成",
-		"end_body": "他没有邀请你留下，也没有催你离开；距离自然地停在原处。"
+		"end_body": "电梯门关上前，走廊里响起一小段哼唱。"
 	}
-
-func _make_bubble_style(is_player: bool) -> StyleBoxFlat:
-	var style := super(is_player)
-	if not is_player:
-		style.bg_color = Color("#F7F0E3EB")
-		style.border_color = Color("#D49A32")
-	return style
-
-
-func _message_author_color(is_player: bool) -> Color:
-	return SPEAKER_NAME_PALETTE.color_for("你" if is_player else "宋银雨")
-
-
-func _message_body_color(is_player: bool) -> Color:
-	return super(is_player) if is_player else Color("#27384C")
 
 func _before_choice_response() -> void:
 	narration_background = preload("res://Asset/background/day_01_interact_E/E_equipment_02_wake.png")

@@ -160,6 +160,8 @@ func _ready():
 	speaker_state_root.show()
 	_hide_all_speaker_states()
 	_setup_opening_background()
+	preload("res://scripts/ui/location_light.gd").dress(opening_base,.63)
+	preload("res://scripts/ui/location_light.gd").dress(background_sprite,.5)
 	_setup_background()
 	_load_story_dialogues()
 	# 初始隐藏输入面板
@@ -948,6 +950,7 @@ func _show_current_dialogue():
 			"AIInteraction":
 				dialogue_box.visible = false
 				is_continue_dialogue = false
+				hide_interaction_line()
 				ai_interact = ai_interact_scene.instantiate()
 				add_child(ai_interact)
 				ai_interact.set_character(dialogue["speaker"])

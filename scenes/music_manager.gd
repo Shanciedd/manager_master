@@ -5,7 +5,51 @@ extends Node2D
 
 const SILENT_DB := -80.0
 var _fade_tween: Tween
-var default_db = -4
+var default_db := -9.0
+var levels := {"Music": .8, "Effects": .85}
+const MIX := "user://sound.cfg"
+const FOLEY := preload("res://scripts/ui/foley.gd")
+var cue_times := {}
+
+func _ready() -> void:
+	var config := ConfigFile.new()
+	config.load(MIX)
+	for key in levels:
+		if AudioServer.get_bus_index(key)<0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count-1,key)
+		level(key,float(config.get_value("mix",key,levels[key])))
+	background_music.bus="Music"
+	short_music.bus="Effects"
+	background_music.finished.connect(background_music.play)
+	get_tree().node_added.connect(_route)
+
+func _route(node: Node) -> void:
+	if node is AudioStreamPlayer or node is AudioStreamPlayer2D:
+		if node.bus=="Master": node.bus="Effects"
+
+func level(key: String, amount: float) -> void:
+	levels[key]=clampf(amount,0.,1.)
+	var channel:=AudioServer.get_bus_index(key)
+	AudioServer.set_bus_mute(channel,levels[key]<=0.)
+	AudioServer.set_bus_volume_db(channel,linear_to_db(maxf(levels[key],.0001)))
+
+func save_mix() -> void:
+	var config:=ConfigFile.new()
+	for key in levels: config.set_value("mix",key,levels[key])
+	config.save(MIX)
+
+func cue(id: String) -> void:
+	var now:=Time.get_ticks_msec()
+	if now-int(cue_times.get(id,-1000))<65: return
+	cue_times[id]=now
+	var voice:=AudioStreamPlayer.new()
+	voice.stream=FOLEY.sound(id)
+	voice.bus="Music" if id=="take" else "Effects"
+	voice.finished.connect(voice.queue_free)
+	add_child(voice)
+	voice.play()
+
 
 var musics = {
 	"daytime": preload("res://Asset/audio/Go! Baby Golden Retreiver.mp3"),
@@ -18,6 +62,7 @@ var musics = {
 
 #播放音乐
 func _play(music_bgm: String):
+	if _fade_tween and _fade_tween.is_valid(): _fade_tween.kill()
 	background_music.stream = musics[music_bgm]
 	background_music.volume_db = default_db
 	background_music.play()
@@ -52,17 +97,24 @@ func fade_to_db(time: float, target_db: float, from_silent: bool = false) -> voi
 
 #切换bgm
 func change_music(music, time):
+	if background_music.playing and background_music.stream==musics[music]:
+		await fade_to_db(time*.5,default_db)
+		return
+	if not background_music.playing:
+		_play(music)
+		await fade_to_db(time*.5,default_db,true)
+		return
 	# 淡出当前音乐至无声
-	await fade_to_db(time/2, -80)
+	await fade_to_db(time*.5, -80)
 	# 停止并切换
 	background_music.stop()
 	background_music.stream = musics[music]
 	background_music.play()
-	await fade_to_db(time/2, default_db,true)
+	await fade_to_db(time*.5, default_db,true)
 	
 
 #播放切换音效
 func change_short_music(music):
 	short_music.stream = music
-	short_music.volume_db = 1.0 # 恢复音量
+	short_music.volume_db = -7.0 # 恢复音量
 	short_music.play()

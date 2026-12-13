@@ -1,11 +1,7 @@
 extends "res://scripts/正式剧情/day_01_interact_base.gd"
 
 ## 互动 B · 林夏雨 · 茶水间。
-## AI 面板出现后 15 秒内完全没有输入，林夏雨会拿完可乐离开。
 
-var b_idle_window_open := false
-var b_timed_out := false
-var b_idle_ticket := 0
 
 #动画
 var flower: Sprite2D
@@ -88,8 +84,8 @@ func _interaction_profile() -> Dictionary:
 			{"key": "future", "label": "聊恩彩姐", "prompt": "恩彩姐找你，是因为训练或出道的事情吗？"},
 			{"key": "music", "label": "聊近况", "prompt": "先不说这个了。最近训练和时装活动，你感觉怎么样？"}
 		],
-		"ai_opening_narration": "冰箱的冷光落在他泛红的眼尾上。他背对着你翻找饮料，像是只要你不开口，这一幕就能若无其事地过去。",
-		"ai_opening_line": "……啊，中午好，{player_address}。",
+		"ai_opening_narration": "冰箱门开了很久。他第三次拿起了同一罐可乐。",
+		"ai_opening_line": "……中午好，{player_address}。你也看过那条视频了？",
 		"input_placeholder": "想对他说点什么……",
 		"closing_line": "行啦，我真的没事。剩下的路上再说。",
 		"closing_line_silent": "……那我先走了。",
@@ -99,10 +95,6 @@ func _interaction_profile() -> Dictionary:
 	}
 
 
-func _connect_ai_controls() -> void:
-	super()
-	chat_input.text_changed.connect(_on_b_input_changed)
-
 func _configure_initial_state() -> void:
 	super()
 	MusicManager.change_music("interaction",4)
@@ -110,65 +102,11 @@ func _configure_initial_state() -> void:
 	speaking_background = preload("res://Asset/background/day_01_interact_B/B_breakroom_02_fridge.png")
 
 
-func _make_bubble_style(is_player: bool) -> StyleBoxFlat:
-	var style := super(is_player)
-	if not is_player:
-		style.bg_color = Color("#7563CC26")
-		style.border_color = Color("#7563CC")
-	return style
-
-
-func _message_author_color(is_player: bool) -> Color:
-	return SPEAKER_NAME_PALETTE.color_for("你" if is_player else "林夏雨")
-
-
-func _message_body_color(is_player: bool) -> Color:
-	return super(is_player) if is_player else Color("#7563CC")
-
-func _after_ai_opened() -> void:
-	b_timed_out = false
-	b_idle_window_open = true
-	b_idle_ticket += 1
-	_run_b_idle_countdown(b_idle_ticket)
-
-
-func _run_b_idle_countdown(ticket: int) -> void:
-	for _remaining in range(15, 0, -1):
-		if ticket != b_idle_ticket or not b_idle_window_open or not ai_mode:
-			return
-		await get_tree().create_timer(1.0).timeout
-	if ticket != b_idle_ticket or not b_idle_window_open or not ai_mode:
-		return
-	b_idle_window_open = false
-	b_timed_out = true
-	await _finish_ai_interaction()
-
-
-func _on_b_input_changed() -> void:
-	if b_idle_window_open and not chat_input.text.strip_edges().is_empty():
-		b_idle_window_open = false
-		b_idle_ticket += 1
-
-
-func _on_topic_pressed(topic_key: String) -> void:
-	if b_idle_window_open:
-		b_idle_window_open = false
-		b_idle_ticket += 1
-	super(topic_key)
-
-
 func _finish_ai_interaction() -> void:
-	b_idle_window_open = false
-	b_idle_ticket += 1
 	var closing_background := preload("res://Asset/background/day_01_interact_B/B_breakroom_03_lemon_cola.png")
 	narration_background = closing_background
 	speaking_background = closing_background
-	if not b_timed_out:
-		await super()
-		return
-	await _leave_ai_mode()
-	await _show_narration("你没有开口。林夏雨从冰箱里拿出一罐柠檬味可乐，关上门，朝你点了点头便离开了。那点没来得及问出口的关心，只好暂时留在咖啡的苦香里。")
-	await _show_end_stage()
+	await super()
 
 
 func _build_character_system_prompt() -> String:

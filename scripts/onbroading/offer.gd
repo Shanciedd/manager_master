@@ -155,6 +155,11 @@ var report_hint_tween: Tween
 # =========================================================
 
 func _ready() -> void:
+	preload("res://scripts/ui/location_light.gd").dress(background,.63)
+	for line in [report_first_line,report_second_line,name_label,weekday_value,month_value,day_value]:
+		line.add_theme_font_override("font",preload("res://scripts/ui/mimeow_theme.gd").face())
+	for block in native_text.get_children():
+		if block is Label: block.add_theme_font_override("font",preload("res://scripts/ui/mimeow_theme.gd").face(400))
 	preload("res://scripts/ui/story_frame.gd").standalone_hint(continue_hint)
 	preload("res://scripts/ui/story_frame.gd").standalone_hint(report_continue_hint)
 	await get_tree().process_frame
@@ -566,6 +571,7 @@ func _transition_to_offer() -> void:
 # =========================================================
 
 func _drop_offer_paper() -> void:
+	MusicManager.cue("paper")
 	offer_stage.visible = true
 
 	paper_rig.position = paper_home_position + Vector2(0.0, -paper_drop_distance)
@@ -749,6 +755,7 @@ func _get_player_name() -> String:
 # =========================================================
 
 func _stamp_offer() -> void:
+	MusicManager.cue("stamp")
 	stamp.position = stamp_home_position + Vector2(-7.0, -24.0)
 	stamp.scale = Vector2(1.65, 1.65)
 	stamp.rotation_degrees = -9.0

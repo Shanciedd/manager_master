@@ -51,6 +51,12 @@ func play() -> void:
 	playing = true
 	_reset_sequence()
 	show()
+	var night:=ShaderMaterial.new()
+	night.shader=preload("res://scripts/ui/studio_dusk.gdshader")
+	background.material=night
+	$ScrollClip/Roll/TeamTitle.add_theme_font_override("font",preload("res://scripts/ui/mimeow_theme.gd").face(600))
+	music.bus="Music"
+	MusicManager.fade_to_db(.3,-80.)
 	music.play()
 
 	var roll_end_y := -roll.size.y - roll_end_padding

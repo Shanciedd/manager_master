@@ -158,6 +158,21 @@ func _ready() -> void:
 		self, func(): continue_requested.emit()
 	)
 	_configure_task_ui()
+	var style:=preload("res://scripts/ui/green_room.gd")
+	var ui:=preload("res://scripts/ui/mimeow_theme.gd")
+	office_launch_card.add_theme_stylebox_override("panel",ui.box(ui.PAPER,ui.LILAC,1,8))
+	office_launch_card.get_node("Eyebrow").text="M I M E O W"
+	office_launch_card.get_node("Title").text="第一份通告"
+	office_launch_card.get_node("Description").text="彩排前还有 90 秒。\n帮同事备齐物资，拿到 21 分就能提前收工。"
+	style.type_label(office_launch_card.get_node("Eyebrow"),14,ui.PLUM)
+	style.type_label(office_launch_card.get_node("Title"),26,ui.INK,true)
+	style.type_label(office_launch_card.get_node("Description"),17,ui.PLUM)
+	var begin:Button=office_launch_card.get_node("StartButton")
+	style.chip(begin,ui.MINT)
+	ui.primary(begin)
+	begin.text="开始工作"
+	for copy in ending_stage.find_children("*","Label",true,false):
+		copy.add_theme_font_override("font",ui.face())
 	_configure_initial_state()
 	call_deferred("_start_story")
 	#advance_requested.connect(_on_advance)
@@ -201,40 +216,27 @@ func _configure_task_ui() -> void:
 			StyleBoxEmpty.new()
 		)
 
-	var artwork := task_launch_card.get_node_or_null("大任务栏美术") as TextureRect
-	if artwork == null:
-		artwork = TextureRect.new()
-		artwork.name = "大任务栏美术"
-		artwork.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		artwork.texture = TASK_PANEL_TEXTURE
-		artwork.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		artwork.position = Vector2.ZERO
-		artwork.size = TASK_PANEL_SIZE
-		task_launch_card.add_child(artwork)
-		task_launch_card.move_child(artwork, 0)
-
-	var eyebrow := task_launch_card.get_node_or_null("Eyebrow") as Label
-	var title := task_launch_card.get_node_or_null("Title") as Label
-	var description := task_launch_card.get_node_or_null("Description") as Label
-	if eyebrow != null:
-		eyebrow.position = Vector2(390.0, 172.0)
-		eyebrow.size = Vector2(402.0, 26.0)
-		eyebrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		eyebrow.add_theme_color_override("font_color", Color("af5284"))
-		eyebrow.add_theme_font_size_override("font_size", 14)
-	if title != null:
-		title.position = Vector2(390.0, 205.0)
-		title.size = Vector2(402.0, 41.0)
-		title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		title.add_theme_font_size_override("font_size", 24)
-	if description != null:
-		description.position = Vector2(410.0, 261.0)
-		description.size = Vector2(362.0, 149.0)
-		description.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		description.add_theme_font_size_override("font_size", 17)
-		description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		description.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		description.text = "任务目标：\n1. 收集能够反映成员性格的事件，留意潜在性格风险\n2. 了解每位成员对「出道」的真实想法\n3. 需向姜恩彩最终汇报"
+	var ui:=preload("res://scripts/ui/mimeow_theme.gd")
+	var paint:=preload("res://scripts/ui/green_room.gd")
+	var sheet:=ui.panel(task_launch_card,Rect2(317,150,518,329),ui.PAPER,ui.LILAC,5)
+	task_launch_card.move_child(sheet,0)
+	var title:Label=task_launch_card.get_node("Title")
+	var copy:Label=task_launch_card.get_node("Description")
+	task_launch_card.get_node("Eyebrow").hide()
+	paint.place(title,341,176,470,48)
+	paint.type_label(title,25,ui.INK,true)
+	title.text="出道组观察记录"
+	paint.place(copy,348,308,456,121)
+	copy.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	copy.text="听听五个人想上台的理由。\n下次见面，带一个你亲眼见过的细节来。"
+	paint.type_label(copy,18,ui.PLUM)
+	for i in 5:
+		var badge:=Control.new()
+		badge.position=Vector2(411+i*71,252)
+		badge.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		task_launch_card.add_child(badge)
+		preload("res://scripts/ui/memory_stage.gd").icon(badge,Global.get_character_name(["A","D","B","C","E"][i]))
+	ui.label(sheet,Rect2(30,250,456,49),"姜恩彩",16,ui.PLUM,true)
 
 	var old_close := task_launch_card.get_node_or_null("ColseButton") as Control
 	if old_close != null:
@@ -642,6 +644,7 @@ func _rush_out() -> void:
 	await tween.finished
 
 func _open_office_system() -> void:
+	MusicManager.cue("buzz")
 	_hide_text_ui()
 	_hide_all_portraits()
 	input_locked = true
@@ -670,6 +673,7 @@ func _open_office_system() -> void:
 	)
 
 func _open_now_task() -> void:
+	MusicManager.cue("paper")
 	_hide_text_ui()
 	_hide_all_portraits()
 	input_locked = true

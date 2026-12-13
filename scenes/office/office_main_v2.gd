@@ -189,6 +189,8 @@ func _ready() -> void:
 	status_label.text = "等待玩家确认"
 	_set_gameplay_enabled(false)
 	_configure_start_guide()
+	preload("res://scripts/ui/office_design.gd").style(self)
+	MusicManager.change_music("daytime",.9)
 	start_guide.show()
 	arrow_control.hide()
 	start_guide_root.modulate = Color.WHITE
@@ -693,6 +695,7 @@ func _animate_start_guide_in() -> void:
 func _on_start_continue_pressed() -> void:
 	if start_countdown_running or guide_transitioning:
 		return
+	MusicManager.cue("paper")
 	if guide_step_index < guide_cards.size() - 1:
 		guide_transitioning = true
 		start_continue_button.disabled = true
@@ -759,6 +762,8 @@ func _run_start_countdown() -> void:
 	var fade_in := create_tween()
 	fade_in.tween_property(countdown, "modulate:a", 1.0, 0.24)
 	await fade_in.finished
+	MusicManager.change_music("interaction_dami",.7)
+	game_start_sfx.volume_db=-13.
 	game_start_sfx.play()
 	for count in [3, 2, 1]:
 		countdown_number.text = str(count)
@@ -985,7 +990,7 @@ func _on_held_item_changed(item_id: String) -> void:
 	if game_started and not ending:
 		_show_task_toast(
 			"准备交付",
-			"移动到有对应任务图标的同事身边，点击同事即可交付",
+			"走近需要它的同事，点击交付",
 			true,
 			3.2
 		)
@@ -1001,6 +1006,7 @@ func _on_task_announced(task_id: String, npc: Fellow) -> void:
 	var task: TaskData = TaskManager.all_tasks.get(task_id)
 	if task == null:
 		return
+	MusicManager.cue("reply")
 	var limit_text := ""
 	if task.time_limit > 0:
 		limit_text = "  ·  %ds" % int(task.time_limit)
@@ -1025,6 +1031,7 @@ func _on_task_completed_feedback(task: TaskData, npc: Fellow) -> void:
 	if ending or npc == null:
 		return
 	var npc_id := String(npc._npc_id)
+	MusicManager.cue("stamp")
 	call_deferred("_layout_v2_request_icons", npc)
 	npc_scores[npc_id] = int(npc_scores.get(npc_id, 0)) + task.reward_gold
 	var completed_names: Array = npc_completed_task_names.get(npc_id, [])
@@ -1099,6 +1106,7 @@ func _on_task_timeout_feedback(key: String) -> void:
 		return
 	var npc_id := String(parsed["npc_id"])
 	var task_id := String(parsed["task_id"])
+	MusicManager.cue("out")
 	npc_failures[npc_id] = int(npc_failures.get(npc_id, 0)) + 1
 	combo_count = 0
 	for fellow in fellows:
@@ -1147,7 +1155,7 @@ func _show_task_toast(
 	task_toast_title.text = title
 	task_toast_detail.text = detail
 	var accent := task_toast.get_node("Dot") as ColorRect
-	accent.color = Color("#70DDBE") if success else Color("#FB6EC6")
+	accent.color = Color("#70DDBE") if success else Color("#9092d3")
 	task_toast.show()
 	task_toast.modulate.a = 0.0
 	task_toast.position = task_toast_rest_position - Vector2(0.0, 15.0)
@@ -1193,7 +1201,7 @@ func _pop_score() -> void:
 	score_tween = create_tween().set_parallel(true)
 	score_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	score_tween.tween_property(score_value, "scale", Vector2.ONE, 0.32)
-	score_tween.tween_property(score_value, "modulate", Color("#FB8CCB"), 0.40)
+	score_tween.tween_property(score_value, "modulate", Color("#c1cdfc"), 0.40)
 
 
 func _update_hud() -> void:
@@ -1218,6 +1226,7 @@ func _on_timer_timeout() -> void:
 	time_left = maxi(time_left - 1, 0)
 	_update_hud()
 	if time_left in [20, 10, 5]:
+		MusicManager.cue("buzz")
 		_show_task_toast(
 			"截止提醒  ·  %d 秒" % time_left,
 			"尽快完成手上的交付",
@@ -1240,7 +1249,8 @@ func _finish_game(time_down: bool) -> void:
 	held_item_sprite.hide()
 	urgency_material.set_shader_parameter("intensity", 0.0)
 	urgency_ui.hide()
-	game_over_sfx.play()
+	MusicManager.fade_to_db(.5,-21.)
+	MusicManager.cue("mark")
 	_prepare_result_rows()
 	result_ui.show()
 	var result_chrome: Array[CanvasItem] = [
@@ -1288,7 +1298,7 @@ func _prepare_result_rows() -> void:
 		var npc_name := _npc_display_name(npc_id)
 		(row.get_node("Name") as Label).text = npc_name
 		(row.get_node("ScoreBadge/Label") as Label).text = "协作分 %02d" % int(npc_scores.get(npc_id, 0))
-		(row.get_node("Review") as Label).text = "正在生成同事评价…"
+		(row.get_node("Review") as Label).text = "…"
 
 
 func _animate_result_rows() -> void:
@@ -1317,6 +1327,9 @@ func _request_ai_review(index: int) -> void:
 	var npc_name := _npc_display_name(npc_id)
 	var npc_score := int(npc_scores.get(npc_id, 0))
 	var failures := int(npc_failures.get(npc_id, 0))
+	if ZHIPU_FAILOVER.offline():
+		_finish_ai_review(index,_fallback_review(npc_id,npc_score,failures))
+		return
 	var tone := String(NPC_TONES.get(npc_id, "语气自然、职场化"))
 	var completed_names: Array = npc_completed_task_names.get(npc_id, [])
 	var completed_summary := "无" if completed_names.is_empty() else "、".join(completed_names)
@@ -1419,7 +1432,7 @@ func _finish_ai_review(index: int, reply: String) -> void:
 	tween.tween_property(label, "position:x", target_x, 0.28)
 	pending_reviews = maxi(pending_reviews - 1, 0)
 	if pending_reviews == 0:
-		result_loading.text = "AI 评价已写入今日记录"
+		result_loading.text = "留言已收齐"
 		var loading_fade := create_tween()
 		loading_fade.tween_interval(0.55)
 		loading_fade.tween_property(result_loading, "modulate:a", 0.0, 0.24)
@@ -1449,8 +1462,8 @@ func _fallback_review(npc_id: String, score: int, failures: int) -> String:
 	if score >= 8:
 		return "第一天就能三头六臂，工位缺人时我先预订你啦。"
 	if failures > 0:
-		return "你不是章鱼，别一口气抱八件事，先救最急的那件。"
-	return "今天搬砖姿势合格，再练练就能拥有办公室瞬移术。"
+		return "下次先把通告单送到我这儿，咖啡凉了还能加冰。"
+	return "彩排单我放你桌上了。明天一起去蹲第一场彩排？"
 
 
 func _npc_display_name(npc_id: String) -> String:
@@ -1614,6 +1627,7 @@ func _try_pick_up(pickable: Area2D) -> void:
 
 	# 保留原资源点的摇晃、冒泡或短暂隐藏动画；物品数量已由 V2 写入，
 	# 原脚本再次 add_item 会安全返回 false，不会重复计数。
+	MusicManager.cue("paper" if item_id=="print" else "pickup")
 	pickable.call("interact")
 	_show_task_toast(
 		"已拿取  ·  %s" % display_name,
@@ -1805,7 +1819,7 @@ func _show_world_pickup_notice(pickable: Area2D, message: String) -> void:
 	notice.add_theme_color_override("font_color", Color("#7A285F"))
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color("#FFF5FC")
-	panel_style.border_color = Color("#FB6EC6")
+	panel_style.border_color = Color("#9092d3")
 	panel_style.set_border_width_all(2)
 	panel_style.set_corner_radius_all(9)
 	panel_style.shadow_color = Color(0.08, 0.03, 0.10, 0.28)

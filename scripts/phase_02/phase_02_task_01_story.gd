@@ -10,27 +10,22 @@ static func build() -> Array[Dictionary]:
 	var story: Array[Dictionary] = []
 
 	story.append(_scene("subway", "地铁·早高峰", "08:17", ""))
-	story.append(_line("narration", "地铁进站的减速声伴随着轻微的失重感传来。你靠在车厢角落，感觉自己连抬起眼皮的力气都快没了。", "", "", [], "", "metro_start"))
-	story.append(_line("thought", "每天工作十六小时，连轴转了快三个月……资本家果然是不把人当人的。"))
-	story.append(_line("thought", "我拿着姜组长二分之一的工资，却要干她两倍的活。我的人力价格简直比便利店打折的紫菜包饭还便宜。前途真是一片光明啊～"))
-	story.append(_line("narration", "手机屏幕幽幽地亮着。你机械地刷着INS，指尖突然在一张海报上停住——那是新组合CR:OWN的出道官宣。"))
-	story.append(_line("narration", "你下意识地点了赞，然后双指放大宣传照，反反复复地看了好几遍。直到这一刻，那个折磨了你无数个日夜的出道计划，终于有了点实感。"))
-	story.append(_line("narration", "评论区已经被粉丝的留言填满了。"))
-	story.append(_line("narration", "'终于官宣了！'"))
-	story.append(_line("narration", "'拜托主打歌一定要是首好歌啊！'"))
-	story.append(_line("narration", "'这组的概念也太好看了吧！'"))
-	story.append(_line("narration", "看着这些迅速叠加的期待。某种无形的重量悄悄压在了你的肩膀上。"))
-	story.append(_choice("commute_attitude", "你盯着那张官宣海报，决定——", [
-		_option("share", "发进家族群，“妈，我带的团官宣了！”", [
-			_line("narration", "你把截图甩进了“相亲相爱一家人”的微信群，还配了个放烟花的表情包。"),
-			_line("narration", "没过半分钟，你妈回了一个闪烁着七彩光芒的“为你点赞”中老年表情包。看着那绚烂的特效，你突然觉得肩上的担子更重了。你锁上屏幕，把手机塞回口袋。")
+	story.append(_line("narration", "地铁钻进隧道，车窗里映出你打了半个哈欠的脸。", "", "", [], "", "metro_start"))
+	story.append(_line("narration", "手机亮了。CR:OWN 的出道照，刚刚发布。", "", "", [], "", "poster"))
+	story.append(_line("thought", "这张照片我看了三百遍。挂上官博，怎么就有点认不出来了。"))
+	story.append(_line("narration", "热评第一只有一句话。"))
+	story.append(_line("narration", "“镜子里举着三块反光板的那位，也要出道吗？”"))
+	story.append(_choice("commute_attitude", "你把照片放大。镜子里的人是你。", [
+		_option("share", "截给妈妈看", [
+			_line("narration", "妈妈秒回了一张截图。三个孩子被她裁掉了，只剩镜子里忙得头发散掉的你。"),
+			_line("narration", "“怎么没穿我给你寄的那双舒服的鞋？”")
 		]),
-		_option("lock", "锁屏，深呼吸，继续打工", [
-			_line("narration", "你果断锁上屏幕，把那份不切实际的悸动塞回口袋。"),
-			_line("thought", "清醒点，这可是资本家的事业。你只是个随时能被替换的赛博牛马，还是留着点体力应付接下来的硬仗吧。")
+		_option("lock", "悄悄把评论点个赞", [
+			_line("narration", "一秒后，你想起自己还登着工作账号。"),
+			_line("narration", "撤回成功。群里已经有人发来了截图，配了三个鼓掌的表情。")
 		])
 	]))
-	story.append(_line("narration", "不一会儿，你兜里的手机又震了一下。伴随着震动，你的记忆被强行拉回三天前。", "", "", [], "", "metro_fade_and_vibrate"))
+	story.append(_line("narration", "手机又震了两下。三天前，也是这个时间，你第一次收到那份拍摄日程。", "", "", [], "", "metro_fade_and_vibrate"))
 
 	story.append(_scene("practice_night", "公司·练习室", "14:06", "练习文件下发"))
 	story.append(_line("narration", "三天前，下午两点零六分。你的工作手机也响过同一声。", "", "", ["mimeowwork"]))

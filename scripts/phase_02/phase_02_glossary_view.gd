@@ -137,6 +137,7 @@ func _tween_card_y(card: Control, target_y: float) -> void:
 
 
 func _open_preview(entry_id: String) -> void:
+	MusicManager.cue("paper")
 	if not stack_cards.has(entry_id):
 		return
 	selected_entry_id = entry_id
@@ -191,6 +192,8 @@ func _configure_card_text(card: Control, interactive: bool) -> void:
 	# WORD_SMART 在不同平台的中文断行结果并不一致；ARBITRARY 允许按
 	# CJK 字符稳定换行。固定右/下安全边距并裁剪，字体度量变化也不会
 	# 再把正文画出卡片；预览态若内容确实变高，仍可在框内滚动阅读。
+	body.add_theme_font_override("normal_font",preload("res://scripts/ui/mimeow_theme.gd").face(400))
+	body.add_theme_font_size_override("normal_font_size",16)
 	body.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	body.language = "zh"
 	body.fit_content = false

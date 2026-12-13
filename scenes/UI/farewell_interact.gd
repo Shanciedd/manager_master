@@ -88,6 +88,26 @@ func _ready() -> void:
 	close_button.pressed.connect(_close_focus)
 	end_conversation_button.pressed.connect(_on_end_conversation_pressed)
 	speak_button.pressed.connect(_choose_speak)
+	var style:=preload("res://scripts/ui/green_room.gd")
+	var ui:=preload("res://scripts/ui/mimeow_theme.gd")
+	for option in [$InputPanel/Choices/A,$InputPanel/Choices/B,speak_button,close_button]:
+		style.chip(option,ui.MINT)
+		option.add_theme_font_size_override("font_size",19)
+		if option.has_node("Number"):
+			option.alignment=HORIZONTAL_ALIGNMENT_CENTER
+			option.get_node("Number").hide()
+	style.input_style(player_input)
+	style.place(player_input,305,505,457,68)
+	style.action($InputPanel/InputControls/Send,Vector2(776,506),false)
+	style.action(end_conversation_button,Vector2(1082,22),true)
+	style.type_label(input_title,17,ui.INK,true)
+	style.place(input_title,305,466,510,35)
+	input_controls.get_node("Hint").hide()
+	var panel:=ui.panel(input_controls,Rect2(282,455,587,140))
+	input_controls.move_child(panel,0)
+	input_background.self_modulate.a=0.
+	for nameplate in roster.find_children("*","Label",true,false):
+		style.type_label(nameplate,17,ui.INK,true)
 	idle_timer.timeout.connect(_on_idle_timeout)
 	departure_timer.timeout.connect(_on_departure_timeout)
 

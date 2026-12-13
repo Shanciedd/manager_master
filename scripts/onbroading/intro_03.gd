@@ -279,6 +279,11 @@ var _transition_started := false
 
 func _ready() -> void:
 	_build_scene()
+	var dusk:=ShaderMaterial.new()
+	dusk.shader=preload("res://scripts/ui/studio_dusk.gdshader")
+	archive_background.material=dusk
+	preload("res://scripts/ui/location_light.gd").dress(background_current,.44)
+	preload("res://scripts/ui/location_light.gd").dress(background_next,.44)
 	preload("res://scripts/ui/story_frame.gd").pair(
 		narration_box, narration_body, dialogue_box, dialogue_body, dialogue_speaker, hint,
 		self, func(): next_requested.emit()
@@ -743,8 +748,6 @@ func _switch_background(
 	
 	if _current_background_key == "exterior" and target == "home":
 		await _wipe_background_cut(target, duration)
-		if not title.is_empty():
-			await _show_location_card(title, subtitle)
 		_input_locked = false
 		return
 
@@ -784,8 +787,6 @@ func _switch_background(
 	_current_background_key = target
 	_set_mood_for_background(target)
 
-	if not title.is_empty():
-		await _show_location_card(title, subtitle)
 	_input_locked = false
 
 
@@ -840,33 +841,8 @@ func _set_mood_for_background(target: String) -> void:
 			mood_overlay.color = Color(0.03, 0.05, 0.10, 0.04)
 
 
-func _show_location_card(title: String, _subtitle: String) -> void:
-	location_home_copy.visible = title == "HOME"
-	location_company_copy.visible = not location_home_copy.visible
-	location_card.show()
-	location_card.position.x = -34.0
-	location_card.modulate = Color(1, 1, 1, 0)
-
-	var enter := create_tween()
-	enter.set_parallel(true)
-	enter.set_trans(Tween.TRANS_EXPO)
-	enter.set_ease(Tween.EASE_OUT)
-	enter.tween_property(location_card, "position:x", 34.0, 0.55)
-	enter.tween_property(location_card, "modulate:a", 1.0, 0.38)
-	await enter.finished
-	await get_tree().create_timer(0.72).timeout
-
-	var exit := create_tween()
-	exit.set_parallel(true)
-	exit.set_trans(Tween.TRANS_QUAD)
-	exit.set_ease(Tween.EASE_IN)
-	exit.tween_property(location_card, "position:x", 68.0, 0.34)
-	exit.tween_property(location_card, "modulate:a", 0.0, 0.28)
-	await exit.finished
-	location_card.hide()
-
-
 func _phone_vibrate() -> void:
+	MusicManager.cue("buzz")
 	_input_locked = true
 	await _shake_background(2.8)
 	await get_tree().create_timer(0.10).timeout
@@ -1392,6 +1368,7 @@ func _on_folder_pressed(character_id: String) -> void:
 
 
 func _open_archive_detail(character_id: String) -> void:
+	MusicManager.cue("paper")
 	_archive_mode = "transition"
 	_active_detail_id = character_id
 	for key in archive_folder_buttons:

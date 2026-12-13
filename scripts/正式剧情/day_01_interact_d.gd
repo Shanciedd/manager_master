@@ -64,7 +64,7 @@ func _interaction_profile() -> Dictionary:
 			{"key": "future", "label": "问意大利语", "prompt": "你刚才跟猫说的是什么语言？"},
 			{"key": "music", "label": "抓完吃什么", "prompt": "帮你抓可以，不过抓完得吃饭。你打算吃什么？"}
 		],
-		"ai_opening_narration": "他半蹲在灌木前，一手撑着膝盖，仰脸看你。那副理所当然的神情，仿佛你们本来就是配合过很多次的老搭档。",
+		"ai_opening_narration": "灌木丛里，一双眼睛正盯着你们。",
 		"ai_opening_line": "{player_address}现在有事吗？帮我个忙呗——你从那边绕过去把它往这边赶，我在这头堵着，它就没地方跑了。",
 		"input_placeholder": "回应他，或配合追那只橘猫……",
 		"closing_line": "Piano，piano——抓到了！姐姐你看，我就说它没地方跑吧。",
@@ -73,60 +73,8 @@ func _interaction_profile() -> Dictionary:
 		"end_eyebrow": "第一天  /  达米亚诺",
 		"end_title": "第一天的工作结束啦～",
 		"end_body": "你从新手菜鸟进化了多少呢！",
-		"end_line": "第一天的工作结束啦～\n你从新手菜鸟进化了多少呢！"
+		"end_line": "回到公司，你才发现工牌背面粘着一根橘色的毛。"
 	}
-
-
-func _message_author_color(is_player: bool) -> Color:
-	return SPEAKER_NAME_PALETTE.color_for("你" if is_player else "达米")
-
-
-func _message_body_color(is_player: bool) -> Color:
-	return super(is_player) if is_player else Color("#203B39")
-
-
-func _make_bubble_style(is_player: bool) -> StyleBoxFlat:
-	var style := super(is_player)
-	if not is_player:
-		style.bg_color = Color("#E8F7F1EB")
-		style.border_color = Color("#29A987")
-	return style
-
-
-#func _show_end_stage() -> void:
-	#if end_card == null:
-		#var veil := get_node_or_null("EndStage/Veil") as ColorRect
-		#if veil != null:
-			#veil.color = Color(0.018, 0.018, 0.024, 0.98)
-		#end_line.add_theme_color_override("font_color", Color("#F5F1F4"))
-		#await super()
-		#return
-	#var dim := get_node_or_null("EndStage/Dim") as ColorRect
-	#var eyebrow := get_node_or_null("EndStage/Card/Eyebrow") as Label
-	#var title := get_node_or_null("EndStage/Card/Title") as Label
-	#var divider := get_node_or_null("EndStage/Card/Divider") as ColorRect
-	#var body := get_node_or_null("EndStage/Card/Body") as Label
-	#if dim != null:
-		#dim.color = Color(0.018, 0.018, 0.024, 0.98)
-	#var black_card := StyleBoxFlat.new()
-	#black_card.bg_color = Color(0.03, 0.03, 0.04, 0.94)
-	#black_card.border_color = Color(0.42, 0.84, 0.67, 0.44)
-	#black_card.set_border_width_all(1)
-	#black_card.set_corner_radius_all(20)
-	#end_card.add_theme_stylebox_override("panel", black_card)
-	#if eyebrow != null:
-		#eyebrow.hide()
-	#if divider != null:
-		#divider.hide()
-	#if title != null:
-		#title.offset_top = 66
-		#title.offset_bottom = 124
-		#title.add_theme_color_override("font_color", Color("#F5F1F4"))
-	#if body != null:
-		#body.offset_top = 148
-		#body.offset_bottom = 206
-		#body.add_theme_color_override("font_color", Color("#A9E0C2"))
-	#await super()
 
 
 func _build_character_system_prompt() -> String:

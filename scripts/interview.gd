@@ -97,6 +97,8 @@ var choice_box: Control
 
 
 func _ready() -> void:
+	preload("res://scripts/ui/location_light.gd").dress(background)
+	preload("res://scripts/ui/location_light.gd").dress(background2)
 	http.timeout = 30.0
 	Global.interview_hired = true
 	interview_history.clear()

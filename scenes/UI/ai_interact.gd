@@ -26,8 +26,7 @@ const GOSSIP_MEMBERS := ["韩叙言", "达米", "林夏雨", "崔昰昀", "宋�
 const GOSSIP_MEMBER_ORDER := ["韩叙言", "达米", "林夏雨", "崔昰昀", "宋银雨"]
 const AI_FALLBACK_REPLY := "……我听见了。只是一下子不知道该怎么接，让我想一想，再好好回答你。"
 const CHAT_DISPLAY_NAME := "崔艺珍"
-const CHAT_STATUS_TEXT := "又活了一天。。。"
-signal story_hint_continue_requested
+const CHAT_STATUS_TEXT := "今天也顺利收工。"
 
 
 @onready var ui_sfx: AudioStreamPlayer = $UISfx
@@ -83,7 +82,6 @@ var characters:Dictionary = {
 		preload("res://Asset/character/同事A_head.png"),
 		""]
 }
-var awaiting_story_hint_continue := false
 
 const TOPIC_PROMPTS := {
 	"persona": "我不觉得你无聊，但你现在的舞台人设确实太强调稳和可靠了。你自己最想打破的是哪一部分？",
@@ -101,6 +99,7 @@ func _ready() -> void:
 	portrait_dialogue_position = ai_portrait.position
 	_apply_display_name_colors()
 	_connect_ai_controls()
+	preload("res://scripts/ui/green_room.gd").install(self,CHAT_DISPLAY_NAME)
 	_enter_ai_interaction()
 
 
@@ -110,35 +109,22 @@ func _apply_display_name_colors() -> void:
 	chatPanel_name.add_theme_color_override("font_color", name_color)
 		
 
-func set_character(name: String):
-	for key in characters:
-		if name == key:
-			character_name.text = CHAT_DISPLAY_NAME
-			chatPanel_name.text = CHAT_DISPLAY_NAME
-			character_name.add_theme_color_override(
-				"font_color",
-				LDR_CHAT_THEME.author_color(CHAT_DISPLAY_NAME, false)
-			)
-			chatPanel_name.add_theme_color_override(
-				"font_color",
-				LDR_CHAT_THEME.author_color(CHAT_DISPLAY_NAME, false)
-			)
-			ai_portrait.texture = characters[key][0]
-			if character_tone != null:
-				character_tone.text = characters[key][1]
-			character_avatar.texture = characters[key][2]
-			chatPanel_Statue.text = CHAT_STATUS_TEXT
-		elif name == "":
-			portraitCaption.visible = false
-			chatPanel_name.text = CHAT_DISPLAY_NAME
-			chatPanel_name.add_theme_color_override(
-				"font_color",
-				LDR_CHAT_THEME.author_color(CHAT_DISPLAY_NAME, false)
-			)
-			ai_portrait.texture = null
-			character_avatar.texture = preload("res://Asset/character/同事A_head.png")
-			chatPanel_Statue.text = CHAT_STATUS_TEXT
-			
+func set_character(character_id: String):
+	if not characters.has(character_id) and not character_id.is_empty(): return
+	character_name.text=CHAT_DISPLAY_NAME
+	chatPanel_name.text=CHAT_DISPLAY_NAME
+	character_name.add_theme_color_override("font_color",Color.WHITE)
+	chatPanel_name.add_theme_color_override("font_color",Color("#24243b"))
+	character_avatar.show()
+	chatPanel_Statue.text=CHAT_STATUS_TEXT
+	if character_id.is_empty():
+		portraitCaption.hide()
+		ai_portrait.texture=null
+		character_avatar.texture=preload("res://Asset/character/同事A_head.png")
+	else:
+		ai_portrait.texture=characters[character_id][0]
+		character_avatar.texture=characters[character_id][2]
+
 
 func _connect_ai_controls() -> void:
 	chat_input.gui_input.connect(_on_chat_input_gui_input)
@@ -231,19 +217,7 @@ func _enter_ai_interaction() -> void:
 	await focus_enter.finished
 	await _play_portrait_outline_intro()
 
-	story_hint.show()
-	var hint_enter := create_tween().set_parallel(true)
-	hint_enter.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	hint_enter.tween_property(story_hint, "modulate:a", 1.0, 0.34)
-	await hint_enter.finished
-	awaiting_story_hint_continue = true
-	await story_hint_continue_requested
-	awaiting_story_hint_continue = false
-
-	var hide_hint := create_tween()
-	hide_hint.tween_property(story_hint, "modulate:a", 0.0, 0.20)
-	await hide_hint.finished
-	story_hint.hide()
+	await get_tree().create_timer(.25).timeout
 
 	var portrait_move := create_tween()
 	portrait_move.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -259,18 +233,18 @@ func _enter_ai_interaction() -> void:
 	interface_enter.tween_property(ai_panel, "modulate:a", 1.0, 0.28)
 	await interface_enter.finished
 
-	var opening_line := "怎么样？第一次跟活动，没被吓跑吧？"
-	var opening_narration := "......"
+	var opening_line := "今天后台只摆了三把椅子。要是让你来排，五个人里，你会让谁坐下？"
+	var opening_narration := "她把工牌翻到背面，声音压得很低。"
 	conversation_history.append({
 		"role": "assistant",
 		"content": JSON.stringify({"narration": opening_narration, "dialogue": opening_line})
 	})
-	await _add_narration_message("又过了一会儿，她忽然开口。", true)
+	MusicManager.cue("shutter")
 	await _add_chat_message(CHAT_DISPLAY_NAME, opening_line, false, true)
 	await _add_narration_message(opening_narration, true)
 	ai_busy = false
 	_set_ai_controls_enabled(true)
-	chat_input.placeholder_text = "说说你的判断……（按回车键发送）"
+	chat_input.placeholder_text = "你会选谁？"
 	chat_input.grab_focus()
 	input_locked = false
 
@@ -295,29 +269,6 @@ func _on_chat_input_gui_input(event: InputEvent) -> void:
 		return
 	chat_input.accept_event()
 	_submit_chat_message(chat_input.text)
-
-
-func _input(event: InputEvent) -> void:
-	if not awaiting_story_hint_continue:
-		return
-	if event is InputEventMouseButton:
-		var mouse_event := event as InputEventMouseButton
-		if mouse_event.pressed and mouse_event.button_index == MOUSE_BUTTON_LEFT:
-			_continue_story_hint()
-			get_viewport().set_input_as_handled()
-			return
-	if event is InputEventKey:
-		var key_event := event as InputEventKey
-		if key_event.pressed and not key_event.echo and key_event.keycode == KEY_SPACE:
-			_continue_story_hint()
-			get_viewport().set_input_as_handled()
-
-
-func _continue_story_hint() -> void:
-	if not awaiting_story_hint_continue:
-		return
-	awaiting_story_hint_continue = false
-	story_hint_continue_requested.emit()
 
 
 func _on_chat_input_text_changed() -> void:
@@ -1031,116 +982,13 @@ func _fallback_ai_reply() -> Dictionary:
 	return fallback
 
 
-func _add_chat_message(author: String, text: String, is_player: bool, animate_text: bool) -> void:
-	var row := HBoxContainer.new()
-	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", -4)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var bubble := PanelContainer.new()
-	bubble.custom_minimum_size = Vector2(450.0 if is_player else 500.0, 0.0)
-	bubble.size_flags_horizontal = Control.SIZE_SHRINK_END if is_player else Control.SIZE_SHRINK_BEGIN
-	bubble.add_theme_stylebox_override("panel", _make_bubble_style(is_player))
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 4)
-	var author_label := Label.new()
-	author_label.text = author
-	author_label.add_theme_font_override("font", preload("res://Asset/front/1.ttf"))
-	author_label.add_theme_font_size_override("font_size", 13)
-	author_label.add_theme_color_override("font_color", _chat_author_color(is_player))
-	var body := Label.new()
-	body.text = text
-	body.visible_ratio = 0.0 if animate_text else 1.0
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
-	body.add_theme_font_override("font", preload("res://Asset/front/1.ttf"))
-	body.add_theme_font_size_override("font_size", 16)
-	body.add_theme_color_override("font_color", LDR_CHAT_THEME.message_color(CHAT_DISPLAY_NAME, is_player))
-	body.add_theme_constant_override("line_spacing", 5)
-	column.add_child(author_label)
-	column.add_child(body)
-	bubble.add_child(column)
-	if is_player:
-		row.add_child(spacer)
-		row.add_child(bubble)
-	else:
-		row.add_child(bubble)
-		row.add_child(spacer)
-	message_list.add_child(row)
-	row.modulate.a = 0.0
-	row.scale = Vector2.ONE * 0.985
-	var appear := create_tween().set_parallel(true)
-	appear.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	appear.tween_property(row, "modulate:a", 1.0, 0.2)
-	appear.tween_property(row, "scale", Vector2.ONE, 0.24)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await _scroll_chat_to_bottom()
-	if animate_text:
-		var reveal_duration := clampf(float(text.length()) * 0.018, 0.36, 1.8)
-		var reveal := create_tween()
-		reveal.tween_property(body, "visible_ratio", 1.0, reveal_duration)
-		await reveal.finished
-		body.visible_ratio = 1.0
-	else:
-		await appear.finished
-	await _scroll_chat_to_bottom()
+func _add_chat_message(_author: String, text: String, is_player: bool, animate_text: bool) -> void:
+	await ai_interaction.get_node("Spotlight").line(chat_scroll,text,"player" if is_player else "npc",animate_text)
 
 
 func _add_narration_message(text: String, animate_text: bool) -> void:
-	var narration_text := text.strip_edges()
-	if narration_text.is_empty():
-		return
-	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", _make_narration_style())
-	var body := Label.new()
-	body.text = "（%s）" % narration_text
-	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	body.add_theme_font_override("font", preload("res://Asset/front/1.ttf"))
-	body.add_theme_font_size_override("font_size", 13)
-	body.add_theme_color_override("font_color", Color("#766D75"))
-	body.add_theme_constant_override("line_spacing", 5)
-	card.add_child(body)
-	message_list.add_child(card)
-	card.modulate.a = 0.0
-	var appear := create_tween()
-	appear.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	appear.tween_property(card, "modulate:a", 1.0, 0.78 if animate_text else 0.3)
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await _scroll_chat_to_bottom()
-	body.visible_ratio = 1.0
-	await appear.finished
-	await _scroll_chat_to_bottom()
-
-
-func _make_narration_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.96, 0.95, 0.97, 0.72)
-	style.corner_radius_top_left = 9
-	style.corner_radius_top_right = 9
-	style.corner_radius_bottom_left = 9
-	style.corner_radius_bottom_right = 9
-	style.content_margin_left = 18.0
-	style.content_margin_right = 18.0
-	style.content_margin_top = 9.0
-	style.content_margin_bottom = 10.0
-	return style
-
-
-func _chat_author_color(is_player: bool) -> Color:
-	return LDR_CHAT_THEME.author_color(CHAT_DISPLAY_NAME, is_player)
-
-
-func _make_bubble_style(is_player: bool) -> StyleBoxFlat:
-	return LDR_CHAT_THEME.make_bubble_style(CHAT_DISPLAY_NAME, is_player)
-
-
-func _scroll_chat_to_bottom() -> void:
-	await get_tree().process_frame
-	chat_scroll.scroll_vertical = int(chat_scroll.get_v_scroll_bar().max_value)
+	if not text.strip_edges().is_empty():
+		await ai_interaction.get_node("Spotlight").line(chat_scroll,text,"narration",animate_text)
 
 
 func _set_ai_controls_enabled(enabled: bool) -> void:

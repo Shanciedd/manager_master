@@ -14,7 +14,7 @@ const SPEAKER_NAME_PALETTE := preload("res://scripts/ui/speaker_name_palette.gd"
 const CONTINUE_HINT_STYLE := preload("res://scripts/ui/continue_hint_style.gd")
 const TASK_2_SCENE := "res://scenes/剧情/phase_02_task_02.tscn"
 
-const FONT := preload("res://Asset/front/1.ttf")
+var FONT := preload("res://scripts/ui/mimeow_theme.gd").face(400)
 const UI_SFX := preload("res://Asset/audio/ui_button.mp3")
 const METRO_AMBIENCE := preload("res://Asset/audio/phase_02/metro_arrival_ambience.mp3")
 const PHONE_VIBRATION := preload("res://Asset/audio/phase_02/phone_vibration_two_pulses.mp3")
@@ -313,6 +313,7 @@ func _change_scene(event: Dictionary) -> void:
 		background.self_modulate = Color("#09070D")
 	else:
 		background.texture = BACKGROUNDS.get(background_id)
+		preload("res://scripts/ui/location_light.gd").dress(background,1.0 if background_id=="subway" else .45,background_id=="subway")
 		background.self_modulate = Color.WHITE
 	studio_meter.visible = background_id == "studio"
 	var reveal := create_tween()
@@ -474,7 +475,7 @@ func _present_choice(prompt: String, options: Array, seen: Array = []) -> int:
 			buttons.append(child as Button)
 	for index in mini(options.size(), buttons.size()):
 		var option: Dictionary = options[index]
-		var option_id := String(option.get("id", index))
+		var option_id := str(option.get("id", index))
 		var was_seen := seen.has(option_id)
 		var button := buttons[index]
 		button.text = String(option.get("text", ""))
@@ -1040,6 +1041,7 @@ func _build_memory_phone() -> void:
 	memory_phone_continue_button.pressed.connect(_on_memory_phone_continue_pressed)
 	memory_phone_continue_button.hide()
 	memory_phone_root.add_child(memory_phone_continue_button)
+	preload("res://scripts/ui/handset.gd").memory(self)
 
 
 func _add_phone_texture(parent: Control, texture: Texture2D, node_name: String) -> TextureRect:
@@ -1098,10 +1100,15 @@ func _build_story_audio() -> void:
 
 func _handle_audio_cue(cue: String) -> void:
 	match cue:
+		"poster":
+			MusicManager.cue("shutter")
+			MusicManager.cue("take")
 		"metro_start":
+			MusicManager.fade_to_db(.42,-25.)
 			_start_metro_ambience()
 		"metro_fade_and_vibrate":
 			_fade_metro_and_play_vibration()
+			MusicManager.change_music("interaction",1.4)
 
 
 func _start_metro_ambience() -> void:

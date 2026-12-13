@@ -7,7 +7,7 @@ const REPORT_MEMBER_ORDER := ["韩叙言", "达米", "林夏雨", "崔昰昀", "
 const REPORT_MAX_AI_TURNS := 30
 const REPORT_MAX_FOLLOW_UPS := 3
 const REPORT_OPENING_QUESTIONS := {
-	"韩叙言": "先从韩叙言开始吧。练习时长最久的那个。说说吧，三个星期了，你眼里的韩叙言是个什么样的人？",
+	"韩叙言": "月评那条片子你也看过吧。下次拍摄，韩叙言的第一条镜头，你会怎么给？",
 	"达米": "下一个，达米亚诺。那个混血小孩。公司里人缘最好的好像就是他？你说说。",
 	"林夏雨": "林夏雨。年纪最小的那个。他有没有跟你闹过什么幺蛾子？",
 	"崔昰昀": "崔昰昀。这个人，你跟他相处得怎么样？说说你的观察。",
@@ -173,33 +173,6 @@ func _apply_profile_theme() -> void:
 	_apply_jiang_avatar_cutout()
 
 
-func _make_bubble_style(is_player: bool) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#FFF0F5A7") if is_player else Color("#F8E8F0EB")
-	style.border_color = Color("#172752FF") if is_player else Color("#C45B91")
-	style.set_border_width_all(2)
-	style.corner_radius_top_right = 20 if is_player else 0
-	style.corner_radius_top_left = 0 if is_player else 20
-	style.corner_radius_bottom_left = 5 if is_player else 16
-	style.corner_radius_bottom_right = 16 if is_player else 5
-	style.shadow_color = Color(0.31, 0.17, 0.22, 0.13)
-	style.shadow_size = 5
-	style.shadow_offset = Vector2(0, 2)
-	style.content_margin_left = 16.0
-	style.content_margin_right = 16.0
-	style.content_margin_top = 10.0
-	style.content_margin_bottom = 12.0
-	return style
-
-
-func _message_author_color(is_player: bool) -> Color:
-	return SPEAKER_NAME_PALETTE.color_for("你" if is_player else "姜恩彩")
-
-
-func _message_body_color(is_player: bool) -> Color:
-	return super(is_player) if is_player else Color("#51283D")
-
-
 func _apply_jiang_avatar_cutout() -> void:
 	var avatar := get_node_or_null("AIInteraction/ChatPanel/Header/AvatarFrame/Avatar") as TextureRect
 	if avatar == null:
@@ -221,6 +194,24 @@ func _after_ai_opened() -> void:
 	report_history.append("姜恩彩：%s" % _opening_question_for(_current_report_member()))
 	assessment_memory_snapshot = DAY01_MEMORY.snapshot()
 	assessment_failure_open = false
+	_offer_report()
+
+
+func _quick_lines() -> Array:
+	if not ZHIPU_FAILOVER.offline(): return []
+	return CLOSE_UP.report(_current_report_member(),assessment_memory_snapshot).slice(0,2)
+
+
+func _offer_report() -> void:
+	if not ZHIPU_FAILOVER.offline(): return
+	ai_panel.get_node("Topics").show()
+	chat_scroll.size.y=326
+	_refresh_quick_lines()
+	var note: String=CLOSE_UP.report(_current_report_member(),assessment_memory_snapshot)[2]
+	var title: Label=ai_panel.get_node("Header/Status")
+	title.text="练习生评估   ·   %d / 5" % (report_member_index+1)
+	if not note.is_empty():
+		title.text+="      "+note
 
 
 func _max_ai_turns() -> int:
@@ -262,7 +253,6 @@ func _submit_chat_message(raw_text: String) -> void:
 	ai_turns += 1
 	_update_turn_indicator(true)
 	var reply := await _request_character_reply()
-	ai_busy = false
 	var passed := String(reply.get("verdict", "fail")) == "pass"
 	var polished_report := String(reply.get("part1", "")).strip_edges()
 	if not passed or polished_report.is_empty():
@@ -275,13 +265,14 @@ func _submit_chat_message(raw_text: String) -> void:
 	if not reply_narration.is_empty():
 		await _add_narration_message(reply_narration, true)
 	await _add_chat_message(_character_name(), reply_dialogue, false, true)
+	ai_busy=false
 	if passed:
 		report_history.append("你：%s" % polished_report)
 		report_history.append("姜恩彩：%s" % reply_dialogue)
 		report_answer_count += 1
 		report_follow_up_count = mini(report_answer_count, REPORT_MAX_FOLLOW_UPS)
 	_record_day01_memory()
-	if passed and report_answer_count >= REPORT_MAX_FOLLOW_UPS + 1:
+	if passed and (ZHIPU_FAILOVER.offline() or report_answer_count >= REPORT_MAX_FOLLOW_UPS + 1):
 		_show_continue_state()
 		return
 	_set_ai_controls_enabled(true)
@@ -290,8 +281,10 @@ func _submit_chat_message(raw_text: String) -> void:
 
 func _show_continue_state() -> void:
 	report_waiting_for_continue = true
+	ai_panel.get_node("Topics").hide()
+	chat_scroll.size.y=389
 	chat_input.text = ""
-	chat_input.placeholder_text = "点击右侧按钮继续"
+	chat_input.placeholder_text = "下一份记录"
 	chat_input.editable = false
 	send_button.disabled = false
 	end_button.disabled = true
@@ -305,6 +298,8 @@ func _continue_report_flow() -> void:
 	_set_ai_controls_enabled(false)
 	if report_member_index < REPORT_MEMBER_ORDER.size() - 1:
 		report_member_index += 1
+		MusicManager.cue("paper")
+		_offer_report()
 		report_answer_count = 0
 		report_follow_up_count = 0
 		var opening_question := _opening_question_for(_current_report_member())
@@ -343,7 +338,7 @@ func _show_report_summary_continue_state() -> void:
 	# 玩家读完并主动点击右侧箭头后才进入后续转场。
 	report_summary_waiting = true
 	chat_input.text = ""
-	chat_input.placeholder_text = "总结已生成，读完后点击右侧按钮继续"
+	chat_input.placeholder_text = "结束汇报"
 	chat_input.editable = false
 	send_button.disabled = false
 	end_button.disabled = true
@@ -426,13 +421,9 @@ func _request_jiang_reply(user_prompt: String, evaluation_mode: bool) -> Diction
 	if ZHIPU_FAILOVER.offline():
 		if evaluation_mode:
 			return _jiang_fallback_reply(true)
-		var questions := [
-			"他哪一次的反应，让你有这个判断？",
-			"换成三个人一起练，你觉得他会怎么做？",
-			"真要带他进组，你第一件事打算做什么？",
-			"先记在这里。等下次月评，我会再对照你的记录。",
-		]
-		var line: String = questions[mini(report_answer_count,3)]
+		var row:Array=CLOSE_UP.TABLE[_current_report_member()][5]
+		var choice:=row.slice(0,2).find(pending_report_input)
+		var line:=str(row[choice+2]) if choice>=0 else "我记下了。明天你跟着监视器看一遍，回来再告诉我，你还会不会这么选。"
 		return {"verdict":"pass","part1":pending_report_input,"part2":line,"dialogue":line,"narration":""}
 	var headers := PackedStringArray([
 		"Content-Type: application/json",
@@ -508,8 +499,8 @@ func _jiang_fallback_reply(evaluation_mode: bool) -> Dictionary:
 			"reason": "",
 			"part1": "",
 			"narration": "姜恩彩合上材料，短暂地按了按眉心。",
-			"part2": "今天先到这里。我会再看一遍你的记录。",
-			"dialogue": "今天先到这里。我会再看一遍你的记录。",
+			"part2": "明天九点，带上这份名单去棚里。你刚才替他们争取的，我只给一条的时间。",
+			"dialogue": "明天九点，带上这份名单去棚里。你刚才替他们争取的，我只给一条的时间。",
 			"ask_question": false,
 			"question": "",
 			"verdict_line": "",
