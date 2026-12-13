@@ -41,6 +41,10 @@ func capture_game_state(data: Dictionary = {}) -> void:
 	current_save_data["scene_path"] = get_tree().current_scene.scene_file_path
 	current_save_data["chapter_id"] = GameState.current_chapter
 	current_save_data["checkpoint_id"] = GameState.current_checkpoint
+	current_save_data["flags"] = GameState.flags.duplicate(true)
+	current_save_data["variables"] = GameState.variables.duplicate(true)
+	current_save_data["player_position"] = GameState.player_position
+	current_save_data["last_dialogue_id"] = GameState.last_dialogue_id
 	current_save_data["timestamp"] = Time.get_datetime_string_from_system()
 	current_save_data[DAY01_MEMORY.KEY] = DAY01_MEMORY.snapshot()
 	current_save_data[Global.PLAYER_PROFILE_KEY] = Global.capture_player_profile()
@@ -56,7 +60,9 @@ func save_game(slot_name: String, save_type: String = "manual") -> void:
 	save.game_data = current_save_data
 
 	var file_path = SAVE_DIR + slot_name + ".tres"
-	ResourceSaver.save(save, file_path)
+	if ResourceSaver.save(save, file_path) != OK:
+		push_warning("章节未能保存")
+		return
 
 	# 更新索引，标记最后存档
 	save_index.set_value("index", "last_save_slot", slot_name)
@@ -106,8 +112,10 @@ func get_last_save_slot() -> String:
 
 
 # 章节开始时自动保存
-func chapter_auto_save() -> void:
+func chapter_auto_save(destination := "") -> void:
 	capture_game_state()
+	if not destination.is_empty():
+		current_save_data["scene_path"] = destination
 	save_game(AUTO_SAVE_SLOT, "chapter_auto")
 
 
@@ -115,3 +123,20 @@ func chapter_auto_save() -> void:
 func choice_quick_save() -> void:
 	capture_game_state()
 	save_game(QUICK_SAVE_SLOT, "choice_quick")
+
+
+func latest_playable_save() -> SaveGame:
+	var slot := get_last_save_slot()
+	if slot.is_empty() or slot.get_file() != slot:
+		return null
+	var path := SAVE_DIR + slot + ".tres"
+	if not FileAccess.file_exists(path):
+		return null
+	var save := ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as SaveGame
+	if save == null or save.game_data.is_empty():
+		return null
+	if not save.scene_path.begins_with("res://scenes/") or not save.scene_path.ends_with(".tscn"):
+		return null
+	if save.scene_path.contains("check_in") or not ResourceLoader.exists(save.scene_path):
+		return null
+	return save

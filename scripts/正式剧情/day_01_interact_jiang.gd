@@ -39,7 +39,7 @@ const REPORT_COMPLETE_PHRASES := [
 	"今天的汇报到这里",
 ]
 const JIANG_SCENE_PATH := "res://scenes/剧情/day_01_interact_jiang.tscn"
-const CHECK_IN_SCENE_PATH := "res://scenes/UI/CheckIn.tscn"
+const CHECK_IN_SCENE_PATH := "res://scenes/UI/check_in_v_2.tscn"
 const INTRO_LIST_SCENE_PATH := "res://scenes/剧情/intro_list.tscn"
 const REPORT_NO_ANSWER_MARKERS := ["不知道", "不清楚", "没注意", "没有观察", "答不上来", "不确定", "想不起来", "没有印象"]
 const REPORT_EVASIVE_MARKERS := ["话真多", "问题太多", "别问了", "别问", "不想答", "不想回答", "够了"]
@@ -423,6 +423,17 @@ func _request_evaluation_reply() -> Dictionary:
 
 
 func _request_jiang_reply(user_prompt: String, evaluation_mode: bool) -> Dictionary:
+	if ZHIPU_FAILOVER.offline():
+		if evaluation_mode:
+			return _jiang_fallback_reply(true)
+		var questions := [
+			"他哪一次的反应，让你有这个判断？",
+			"换成三个人一起练，你觉得他会怎么做？",
+			"真要带他进组，你第一件事打算做什么？",
+			"先记在这里。等下次月评，我会再对照你的记录。",
+		]
+		var line: String = questions[mini(report_answer_count,3)]
+		return {"verdict":"pass","part1":pending_report_input,"part2":line,"dialogue":line,"narration":""}
 	var headers := PackedStringArray([
 		"Content-Type: application/json",
 		"Authorization: Bearer " + ZHIPU_API_KEY,

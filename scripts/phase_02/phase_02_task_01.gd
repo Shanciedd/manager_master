@@ -45,6 +45,10 @@ const MAX_PAGE_LENGTH := 126
 @export_range(0.0, 3.0, 0.05) var memory_fade_from_black_seconds := 0.72
 @export_range(0.0, 1.0, 0.01) var memory_scene_reveal_shade := 0.18
 
+const STUDIO := preload("res://scripts/phase_02/studio_session.gd")
+const CASE := preload("res://scripts/phase_02/studio_case.gd")
+var studio_report: Dictionary = {}
+var in_studio := false
 var story_queue: Array[Dictionary] = []
 var story_index := 0
 var choices: Dictionary = {}
@@ -157,6 +161,8 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if in_studio:
+		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
 	if event.keycode == KEY_ESCAPE:
@@ -215,8 +221,44 @@ func _execute_event(event: Dictionary) -> void:
 			await _present_modal(event)
 		"memory_phone":
 			await _present_memory_phone()
+		"studio_case":
+			await _run_studio_case()
+		"studio_aftermath":
+			_insert_events(_aftermath())
 		"finish":
 			await _finish_task()
+
+
+func _run_studio_case() -> void:
+	in_studio = true
+	_hide_text_ui()
+	notebook_button.disabled = true
+	var session := STUDIO.new()
+	session.asked = choices.get("ask_version", "") == "ask"
+	session.z_index = 1200
+	add_child(session)
+	studio_report = await session.finished
+	session.queue_free()
+	choices["studio"] = studio_report.title
+	GameState.current_checkpoint = "task_01_studio"
+	notebook_button.disabled = false
+	in_studio = false
+
+
+func _aftermath() -> Array:
+	var result: Array = []
+	var singer := 1 if choices.get("first_move") == "team" else 0
+	if studio_report.minutes < 65:
+		result.append(STORY_SOURCE._line("narration", "时间只够试一轮。{member_2}把独唱那行轻轻划掉，用笔圈住了三个人的和声。"))
+		result.append(STORY_SOURCE._line("dialogue", "今天先把副歌定了。空下来的那段，明早我再听。", "AM00", "am00"))
+	else:
+		result.append(STORY_SOURCE._line("narration", "还剩一次完整试唱的时间。{member_%d}隔着玻璃比了个手势。你把他的名字填进了空着的副歌栏。" % singer))
+		result.append(STORY_SOURCE._line("dialogue", CASE.REACTIONS[members[singer]], "{member_%d}" % singer, "member_%d" % singer))
+	if studio_report.rapport < 0:
+		result.append(STORY_SOURCE._line("narration", "你伸手去接交接单。赵幼琳避开你的目光，转身把它递给了姜恩彩。"))
+	elif studio_report.rapport > 1:
+		result.append(STORY_SOURCE._line("dialogue", "下次你收到文件，先找我。哪怕只改了半拍，我也会写清楚。", "赵幼琳", "intern"))
+	return result
 
 
 func _execute_choice(event: Dictionary) -> void:
@@ -709,6 +751,7 @@ func _finish_task() -> void:
 	GameState.flags["phase_02_task_01_completed"] = true
 	GameState.variables["phase_02_task_01_result"] = {
 		"choices": choices.duplicate(true),
+		"studio": studio_report.duplicate(true),
 		"reviewed_topics": topic_seen.get("situation_review", []).duplicate(),
 		"unlocked_terms": GLOSSARY.get_seen()
 	}

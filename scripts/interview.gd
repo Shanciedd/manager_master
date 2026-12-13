@@ -1,5 +1,6 @@
 extends Control
 
+const UI := preload("res://scripts/ui/mimeow_theme.gd")
 const SPEAKER_NAME_PALETTE := preload("res://scripts/ui/speaker_name_palette.gd")
 const CONTINUE_HINT_STYLE := preload("res://scripts/ui/continue_hint_style.gd")
 const ZHIPU_REQUEST_POLICY := preload("res://scripts/ai/zhipu_request_policy.gd")
@@ -120,6 +121,7 @@ func _ready() -> void:
 	background.modulate.a = 1.0
 	background2.modulate.a = 0.0
 
+	_style_interview()
 	_configure_effects()
 	_remove_input_backgrounds()
 
@@ -188,6 +190,51 @@ func _reset_reason_scroll() -> void:
 	reason_input.scroll_horizontal = 0
 
 
+func _style_interview() -> void:
+	dialogue_box.get_node("box").hide()
+	dialogue_box.add_theme_stylebox_override("panel",UI.box(Color("#faf9fff8"),UI.PAPER,1,5))
+	dialogue_text.add_theme_stylebox_override("normal",StyleBoxEmpty.new())
+	dialogue_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	dialogue_text.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	speaker_name.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	dialogue_text.position = Vector2(40,48)
+	dialogue_text.size = Vector2(816,92)
+	speaker_name.position = Vector2(40,14)
+	speaker_name.size = Vector2(340,36)
+	speaker_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	name_frame.texture = null
+	name_box.position.y = 176
+	scene_stamp.add_theme_stylebox_override("panel",UI.box(UI.INK,UI.INK,0))
+	scene_stamp_title.add_theme_font_override("font",UI.face())
+	scene_stamp_title.add_theme_font_size_override("font_size",17)
+	continue_hint.position = Vector2(768,531)
+	continue_hint.add_theme_font_override("font",UI.face())
+	continue_hint.add_theme_color_override("font_color",UI.PLUM)
+	var name_card := UI.panel(name_box,Rect2(367,237,418,174),UI.PAPER)
+	name_box.move_child(name_card,0)
+	UI.panel(name_card,Rect2(120,87,174,48),Color("#e8e8f5"),UI.PLUM,0)
+	reason_box.get_node("UI_Frame").hide()
+	var reply_card := UI.panel(reason_box,Rect2(260,445,632,167),UI.PAPER)
+	reason_box.move_child(reply_card,0)
+	reason_input.position = Vector2(292,501)
+	reason_input.size = Vector2(461,89)
+	reason_prompt.position = Vector2(295,464)
+	reason_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	for node in [dialogue_text,speaker_name,reason_input,reason_prompt,name_prompt,name_input,question_bubble_text]:
+		node.add_theme_font_override("font",UI.face())
+		node.add_theme_color_override("font_color",UI.INK)
+	for button in [name_button,reason_button]:
+		button.self_modulate.a = 0.
+		button.ignore_texture_size = true
+		button.size = Vector2(86,41)
+		UI.panel(button,Rect2(0,0,86,41),UI.INK,UI.INK,0)
+		UI.label(button,Rect2(0,0,86,41),"确认",16,UI.PAPER,true)
+	name_button.position = Vector2(679,329)
+	reason_button.position = Vector2(780,549)
+	reason_input.add_theme_font_size_override("font_size",17)
+	reason_input.add_theme_color_override("selection_color",UI.MINT)
+
+
 func _configure_effects() -> void:
 	dialogue_home_position = dialogue_box.position
 
@@ -232,7 +279,7 @@ func _remove_input_backgrounds() -> void:
 		input.add_theme_stylebox_override("normal", transparent_style)
 		input.add_theme_stylebox_override("focus", transparent_style)
 		input.add_theme_stylebox_override("read_only", transparent_style)
-		input.add_theme_color_override("selection_color", Color(0, 0, 0, 0))
+		input.add_theme_color_override("selection_color", Color("#c5d6ff"))
 		input.add_theme_color_override(
 			"caret_color",
 			Color(0.44705883, 0.44313726, 0.44313726, 1)
@@ -345,7 +392,7 @@ func wait_for_continue() -> void:
 
 func _start_continue_hint() -> void:
 	_stop_continue_hint()
-	continue_hint.text = CONTINUE_HINT_STYLE.TEXT
+	continue_hint.text = "›"
 	continue_hint.show()
 
 
@@ -626,7 +673,7 @@ func _reveal_identity_controls(input: LineEdit, button: TextureButton) -> void:
 
 
 func show_name_box() -> void:
-	var prompt_text := "告诉面试官你的姓名吧！"
+	var prompt_text := "你的名字"
 
 	# 问到姓名时，才显示整套姓名 UI
 	name_box.show()
@@ -686,8 +733,8 @@ func _run_interview() -> void:
 	await _say("你", "我想要应聘的职位是艺人随行经纪人，我相信自己能够胜任这个职位，因为……")
 
 	var player_input := await _request_answer(
-		"给出一个令面试官无法拒绝的理由吧",
-		"这个面试官可是很严格的，请务必谨慎作答"
+		"你为什么适合带团？",
+		""
 	)
 	Global.player_reason = player_input
 
@@ -698,7 +745,7 @@ func _run_interview() -> void:
 		if stage != "q3":
 			player_input = await _request_answer(
 				"请回答面试官的问题",
-				"回答会由 AI 润色，但不会替你编造经历",
+				"",
 				current_interviewer_question
 			)
 
@@ -708,8 +755,8 @@ func _run_interview() -> void:
 	var has_question := await _request_question_choice()
 	if has_question:
 		var player_question := await _request_answer(
-			"你只有一次提问机会，建议把想问的问题都说出来哦",
-			"可以一次写下多个问题"
+			"你想问部长什么？",
+			""
 		)
 		var may_finish := await _process_ai_turn("player_ask", player_question)
 		if not may_finish:
@@ -772,6 +819,29 @@ func _request_player_name() -> String:
 	return submitted_name
 
 
+const INTERVIEW_IDEAS := [
+	[["现场协调","我习惯把每段行程的负责人、时间和备选方案都确认一遍。"],["观察成员","我会留意成员排练中的小变化，尽早发现他们没说出口的困难。"]],
+	[["保护边界","我想让艺人安心上台，也会把工作和私人生活的界线守好。"],["幕后调度","我喜欢幕后工作。我会让每个部门拿到同一份准确的日程。"]],
+	[["分工交接","先确认还能轮岗的人，写好交接单，给突发状况留下余量。"],["重新排期","按开场时间倒排行程，先通知受影响的团队，再确认新的接送时间。"]],
+	[["先听原因","先让他到安静的地方，确认身体和情绪，再和现场商量能否换序。"],["先稳现场","请同事陪着他，我去和舞台导演确定最晚的上场时间和替补方案。"]],
+	[["工作分工","临时改期时，随行经纪人可以直接决定哪些事情？"],["新人培训","第一次独立带团前，有机会跟着前辈跑现场吗？"]]
+]
+var answer_round := 0
+var drafts: Array[Button] = []
+
+func _fill_draft(value: String) -> void:
+	if not reason_input.text.strip_edges().is_empty() and reason_input.text != str(reason_input.get_meta("draft","")):
+		reason_input.grab_focus()
+		return
+	if not reason_input.editable or is_busy:
+		return
+	reason_input.text = value
+	reason_input.set_meta("draft",value)
+	_move_reason_caret_to_end()
+	_queue_reason_text_validation()
+	reason_input.grab_focus()
+
+
 func _request_answer(
 	prompt_text: String,
 	hint_text: String = "",
@@ -781,6 +851,14 @@ func _request_answer(
 	await _hide_dialogue_box()
 	reason_prompt.text = prompt_text
 	reason_hint.text = hint_text
+	for old in drafts:
+		old.queue_free()
+	drafts.clear()
+	for i in 2:
+		var idea: Array = INTERVIEW_IDEAS[mini(4,answer_round)][i]
+		var chip := UI.button(reason_box,Rect2(435+149*i,389,135,39),idea[0],_fill_draft.bind(idea[1]),Color("#ffffffed"),16)
+		drafts.append(chip)
+	answer_round += 1
 	_set_question_bubble(question_to_remember)
 	reason_input.placeholder_text = "在这里输入你的回答…"
 	await show_input_box(reason_box, reason_input)
@@ -842,6 +920,8 @@ func save_name() -> void:
 
 
 func _on_reason_text_changed() -> void:
+	if reason_input.has_meta("draft") and reason_input.text != reason_input.get_meta("draft"):
+		reason_input.remove_meta("draft")
 	if is_restoring_answer:
 		return
 	_queue_reason_text_validation()
@@ -883,6 +963,10 @@ func _move_reason_caret_to_end() -> void:
 
 
 func _on_reason_input_gui_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ENTER and (event.ctrl_pressed or event.meta_pressed):
+		reason_input.accept_event()
+		save_reason()
+		return
 	if event is InputEventMouseButton:
 		var mouse_event := event as InputEventMouseButton
 		if mouse_event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
@@ -1073,6 +1157,8 @@ func _process_ai_turn(stage: String, player_input: String) -> bool:
 
 
 func _request_ai_turn(stage: String, player_input: String) -> Dictionary:
+	if ZHIPU_FAILOVER.offline():
+		return _fallback_ai_turn(stage,player_input)
 	var turn := await _call_zhipu(stage, player_input, false)
 	# AI 只允许生成一页对白。超长或未润色时要求模型重写，
 	# 不再把超长结果拦腰分页成残句。
@@ -1385,7 +1471,7 @@ func _fallback_ai_turn(stage: String, player_input: String) -> Dictionary:
 		"verdict": "pass",
 		"reason": "",
 		"part1": _fallback_polish(player_input, stage),
-		"part2": _append_question_within_single_page("我听明白了。不过面试里说得漂亮还不够。", fallback_question),
+		"part2": fallback_question,
 		"ask_question": true,
 		"question": fallback_question
 	}

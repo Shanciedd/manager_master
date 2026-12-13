@@ -9,21 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://clfmdhvwequiu" path="res://Asset/UI/开始_star1.png" id="5_sl46k"]
 [ext_resource type="Texture2D" uid="uid://bkuvfeu0amrpg" path="res://Asset/character/开始_韩.png" id="6_c2u1c"]
 [ext_resource type="Texture2D" uid="uid://cl8damoqadj1u" path="res://Asset/UI/开始_star2.png" id="6_wjtb1"]
-[ext_resource type="Texture2D" uid="uid://beb7ong2172j" path="res://Asset/UI/开始-按键框.png" id="7_02mm3"]
 [ext_resource type="Texture2D" uid="uid://yxewbsh68cii" path="res://Asset/character/开始_崔.png" id="7_f5hwm"]
-[ext_resource type="Texture2D" uid="uid://cf7eqwb0klir8" path="res://Asset/UI/开始_开始键.png" id="8_f5hwm"]
-[ext_resource type="Texture2D" uid="uid://dljq6q771swas" path="res://Asset/UI/开始_开始建按下.png" id="9_pr0bw"]
-[ext_resource type="Texture2D" uid="uid://bbw6sp76fi3ua" path="res://Asset/UI/开始_开始键悬浮.png" id="10_sl46k"]
-[ext_resource type="AudioStream" uid="uid://c3hry0dbkf3ir" path="res://Asset/audio/game_over.mp3" id="11_wjtb1"]
-[ext_resource type="Texture2D" uid="uid://2dbbhkwabva0" path="res://Asset/UI/开始_继续键.png" id="12_v76a7"]
-[ext_resource type="Texture2D" uid="uid://dgy5va4urie5a" path="res://Asset/UI/开始_继续键按下.png" id="13_u1lav"]
-[ext_resource type="Texture2D" uid="uid://bn5hv0yvsqqpo" path="res://Asset/UI/开始_继续键悬浮.png" id="14_xyjhv"]
-[ext_resource type="AudioStream" uid="uid://dekbdcux2332d" path="res://Asset/audio/game_start.mp3" id="15_j8jn3"]
-[ext_resource type="Texture2D" uid="uid://c5jytvglkvcks" path="res://Asset/UI/开始_退出键.png" id="16_i1t1u"]
-[ext_resource type="Texture2D" uid="uid://bx6rhhd76bico" path="res://Asset/UI/开始_退出键按下.png" id="17_a80ll"]
-[ext_resource type="Texture2D" uid="uid://3ttvum0pv5f5" path="res://Asset/UI/开始_退出键悬浮.png" id="18_b63lt"]
 [ext_resource type="AudioStream" uid="uid://d13vuygivgaom" path="res://Asset/audio/hover.mp3" id="19_n50lr"]
-[ext_resource type="Script" uid="uid://dt0kv2vqb2v7f" path="res://scenes/UI/button_effect.gd" id="20_button_effect"]
 [ext_resource type="Texture2D" uid="uid://2wcm5lwi48cl" path="res://Asset/UI/开始_star3_left.png" id="25_v76a7"]
 [ext_resource type="Texture2D" uid="uid://1qf5ajxcvc8x" path="res://Asset/UI/开始_star1_left.png" id="26_u1lav"]
 [ext_resource type="Texture2D" uid="uid://cn2ppnlbawddi" path="res://Asset/UI/开始_star2_left.png" id="27_xyjhv"]
@@ -129,108 +116,11 @@ offset_right = 966.0
 offset_bottom = 648.0
 texture = ExtResource("7_f5hwm")
 
-[node name="按钮" type="Control" parent="." unique_id=1850617692]
-anchors_preset = 0
-offset_left = 6.0
-offset_top = 31.0
-offset_right = 46.0
-offset_bottom = 71.0
-
-[node name="按键框" type="TextureRect" parent="按钮" unique_id=32706441]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 1112.0
-offset_bottom = 608.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="按钮" type="Control" parent="."]
+layout_mode = 0
+offset_right = 420.0
+offset_bottom = 648.0
 mouse_filter = 2
-texture = ExtResource("7_02mm3")
-
-[node name="按键框光晕" type="TextureRect" parent="按钮" unique_id=1491701271]
-visible = false
-modulate = Color(1, 0.66, 0.88, 0.18)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 1112.0
-offset_bottom = 608.0
-grow_horizontal = 2
-grow_vertical = 2
-pivot_offset = Vector2(556, 383)
-mouse_filter = 2
-
-[node name="start2" type="TextureButton" parent="按钮" unique_id=1876295202]
-custom_minimum_size = Vector2(200, 50)
-layout_mode = 0
-offset_left = 344.0
-offset_top = 310.0
-offset_right = 592.0
-offset_bottom = 462.0
-texture_normal = ExtResource("8_f5hwm")
-texture_pressed = ExtResource("9_pr0bw")
-texture_hover = ExtResource("10_sl46k")
-ignore_texture_size = true
-stretch_mode = 3
-script = ExtResource("20_button_effect")
-hover_scale = 1.14
-pressed_scale = 0.97
-hover_lift = 0.0
-hover_rotation_degrees = 0.0
-pressed_rotation_degrees = 0.0
-animation_speed = 0.16
-
-[node name="continue2" type="TextureButton" parent="按钮" unique_id=477132989]
-custom_minimum_size = Vector2(200, 50)
-layout_mode = 0
-offset_left = 542.0
-offset_top = 421.0
-offset_right = 815.0
-offset_bottom = 538.0
-texture_normal = ExtResource("12_v76a7")
-texture_pressed = ExtResource("13_u1lav")
-texture_hover = ExtResource("14_xyjhv")
-ignore_texture_size = true
-stretch_mode = 3
-script = ExtResource("20_button_effect")
-hover_scale = 1.14
-pressed_scale = 0.97
-hover_lift = 0.0
-hover_rotation_degrees = 0.0
-pressed_rotation_degrees = 0.0
-animation_speed = 0.16
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="按钮/continue2" unique_id=1243426172]
-visible = false
-position = Vector2(-499, -382)
-stream = ExtResource("15_j8jn3")
-
-[node name="quit2" type="TextureButton" parent="按钮" unique_id=673544158]
-custom_minimum_size = Vector2(200, 50)
-layout_mode = 0
-offset_left = 403.0
-offset_top = 497.0
-offset_right = 629.0
-offset_bottom = 599.0
-texture_normal = ExtResource("16_i1t1u")
-texture_pressed = ExtResource("17_a80ll")
-texture_hover = ExtResource("18_b63lt")
-ignore_texture_size = true
-stretch_mode = 3
-script = ExtResource("20_button_effect")
-hover_scale = 1.14
-pressed_scale = 0.97
-hover_lift = 0.0
-hover_rotation_degrees = 0.0
-pressed_rotation_degrees = 0.0
-animation_speed = 0.16
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="按钮/quit2" unique_id=1598538511]
-visible = false
-stream = ExtResource("11_wjtb1")
 
 [node name="UISound" type="AudioStreamPlayer" parent="." unique_id=1778041281]
 stream = ExtResource("19_n50lr")
@@ -265,18 +155,3 @@ position = Vector2(88, 411)
 sprite_frames = SubResource("SpriteFrames_i1t1u")
 frame_progress = 0.99756694
 speed_scale = 0.2
-
-[node name="DebugPhase02Task02Button" type="TextureButton" parent="."]
-z_index = 10
-layout_mode = 0
-offset_left = 20.0
-offset_top = 20.0
-offset_right = 134.0
-offset_bottom = 140.0
-ignore_texture_size = true
-stretch_mode = 5
-
-[connection signal="pressed" from="按钮/start2" to="." method="_on_start_2_pressed"]
-[connection signal="pressed" from="按钮/continue2" to="." method="_on_continue_2_pressed"]
-[connection signal="pressed" from="按钮/quit2" to="." method="_on_quit_2_pressed"]
-[connection signal="pressed" from="DebugPhase02Task02Button" to="." method="_on_debug_phase_02_task_02_pressed"]

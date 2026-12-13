@@ -172,3 +172,7 @@ static func _cooldown_msec(response: Array) -> int:
 	if int(response[0]) != HTTPRequest.RESULT_SUCCESS or int(response[1]) == 429 or int(response[1]) >= 500:
 		return 30000
 	return 0
+
+
+static func offline() -> bool:
+	return DSY_KEY.is_empty() and CYJ_KEY.is_empty()

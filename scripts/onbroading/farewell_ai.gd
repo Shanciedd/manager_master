@@ -309,6 +309,8 @@ func _roster_context() -> Dictionary:
 
 
 func _request_json(rules: String, context: Dictionary, _token_limit: int) -> Dictionary:
+	if ZHIPU_FAILOVER.offline():
+		return {}
 	var headers := PackedStringArray(["Content-Type: application/json", "Authorization: Bearer " + SETTINGS.API_KEY])
 	var payload := ZHIPU_REQUEST_POLICY.apply({
 		"messages": [{"role": "system", "content": rules}, {"role": "user", "content": JSON.stringify(context)}],

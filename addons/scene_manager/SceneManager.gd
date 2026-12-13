@@ -99,24 +99,13 @@ func _process(_delta: float) -> void:
 		_previous_scene = _tree.current_scene
 
 func change_scene(chapter_id:String,path: Variant, setted_options: Dictionary = {}) -> void:
-	#保存
-	# 1. 更新全局状态
-	GameState.current_chapter = chapter_id
-	GameState.current_scene_path = path   
-	# 2. 把 GameState 里所有需要保存的数据打包传给 SaveManager
-	SaveManager.capture_game_state({
-		"chapter_id": GameState.current_chapter,
-		"checkpoint_id": GameState.current_checkpoint,
-		"flags": GameState.flags,
-		"player_position": GameState.player_position,
-		"last_dialogue_id": GameState.last_dialogue_id,
-		# 其他你需要保存的变量...
-	})
-	
-	# 3. 执行保存
-	SaveManager.capture_game_state()
-	SaveManager.chapter_auto_save()
-	
+	# 在切换前记录目的地，避免继续游戏回到上一幕或标题。
+	if path is String and not setted_options.get("skip_scene_change", false):
+		GameState.current_chapter = chapter_id
+		GameState.current_scene_path = path
+		if path.begins_with("res://scenes/") and not path.contains("check_in"):
+			SaveManager.chapter_auto_save(path)
+
 	assert(path == null or path is String or path is PackedScene, 'Path must be a string or a PackedScene')
 	var options = _get_final_options(setted_options)
 	if not options["skip_fade_out"]:

@@ -620,6 +620,8 @@ func _apply_turn_limit_state() -> void:
 
 
 func _request_han_reply() -> Dictionary:
+	if ZHIPU_FAILOVER.offline():
+		return preload("res://scripts/onbroading/local_member_lines.gd").reply(_day01_memory_member(),ai_turns,conversation_history)
 	var headers := PackedStringArray([
 		"Content-Type: application/json",
 		"Authorization: Bearer " + ZHIPU_API_KEY

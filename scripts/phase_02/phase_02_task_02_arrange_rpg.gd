@@ -14,10 +14,13 @@ const ARRANGE_INTRO_GLOSSARY_TERMS: Array[String] = [
 ]
 
 var briefing_overlay: Control
+var undo_limit := MAX_UNDO_ACTIONS
 var npc_movement_shapes: Dictionary = {}
 
 
 func _ready() -> void:
+	var studio: Dictionary = GameState.variables.get("phase_02_task_01_result", {}).get("studio", {})
+	undo_limit = MAX_UNDO_ACTIONS + int(bool(studio.get("bonus", false)))
 	members = Global.get_debut_member_ids()
 	focus_member_id = Global.get_phase_2_focus_member_id()
 	contact_holder_id = members[0]
@@ -61,8 +64,8 @@ func _process(delta: float) -> void:
 	if utility_bar != null:
 		utility_bar.visible = task_started and not ending_shown
 		var undo_unavailable := ai_busy or deadline_forced or action_snapshots.is_empty()
-		undo_button.disabled = undo_unavailable or undo_actions_used >= MAX_UNDO_ACTIONS
-		undo_button.text = "撤销行动 %d/%d" % [undo_actions_used, MAX_UNDO_ACTIONS]
+		undo_button.disabled = undo_unavailable or undo_actions_used >= undo_limit
+		undo_button.text = "撤销行动 %d/%d" % [undo_actions_used, undo_limit]
 		reroll_button.disabled = undo_unavailable or String(action_snapshots[-1]["kind"]) not in ["talk", "free_action"] if not action_snapshots.is_empty() else true
 	_sync_player_movement()
 
@@ -145,6 +148,7 @@ func _build_arrange_scene() -> void:
 	_build_loading_overlay()
 	_build_ending_overlay()
 	_build_task_utilities()
+	_style_hud()
 	ui_sfx = AudioStreamPlayer.new()
 	ui_sfx.stream = UI_SFX
 	ui_sfx.volume_db = -9.0
@@ -202,28 +206,18 @@ func _restore_intro_context() -> void:
 func _show_arrange_briefing() -> void:
 	briefing_overlay = _new_overlay("协调任务说明")
 	var background := briefing_overlay.get_child(0) as ColorRect
-	background.color = Color("#21182B")
-	var card := _new_modal_card(briefing_overlay, Rect2(196, 44, 760, 560), Color("#FBF9FB"))
-	var section := _new_label("16:30 · 训练室门外", 15, Color("#9A7899"), HORIZONTAL_ALIGNMENT_LEFT)
-	section.position = Vector2(38, 28)
-	section.size = Vector2(684, 28)
-	card.add_child(section)
-	var title := _new_label("开始行动起来吧", 27, Color("#3B2C3A"), HORIZONTAL_ALIGNMENT_LEFT)
-	title.position = Vector2(38, 67)
-	title.size = Vector2(684, 44)
-	card.add_child(title)
-	var body := _new_rich_label(
-		"你需要在 30 分钟后，再次打电话给 A&R 专员李智妍，告诉她你的决定。\n\n这里可是职场，你的回答不能是一个简单的同意或拒绝。你得考虑到多方的因素，做出协调，最后给出一个整体性的协调方案——别担心，也不会太复杂，届时会有引导的。\n\n你可以在练习室与三名成员沟通，也可以去休息室找舞蹈总监排班，或者通过手机联系姜恩彩和李智妍——或者任何你拿到了电话号码的人。至于怎样获取电话号码？想想看谁是你和 ta 共同认识的人吧。\n\n你的一切行为（说话、地点移动、手机点击）都会消耗时间，请合理安排。",
-		17,
-		Color("#554452")
-	)
-	body.position = Vector2(38, 124)
-	body.size = Vector2(684, 336)
-	card.add_child(body)
-	var start_button := _new_button("进入训练室，开始协调", Vector2(236, 46), Color("#9B6AA0"))
-	start_button.position = Vector2(486, 486)
-	start_button.pressed.connect(_start_arrange_task)
-	card.add_child(start_button)
+	background.color = Color("#171729ad")
+	var card := UI.panel(briefing_overlay,Rect2(232,85,688,478))
+	UI.label(card,Rect2(44,30,590,30),"CR:OWN      /      16:30  —  17:00",15,UI.PLUM)
+	UI.label(card,Rect2(44,75,610,48),"同一个人，两个房间",30)
+	UI.label(card,Rect2(44,135,598,72),"李智妍想把%s的录音从 21:00 提到 19:00。那时，三个人都该在练习室。" % Global.get_character_name(focus_member_id),20,UI.INK,false,true)
+	var items := [["练习室", "确认成员状态"], ["休息室", "找郑多温核对排练"], ["手机", "查日程，给李智妍答复"]]
+	for i in items.size():
+		UI.label(card,Rect2(45,232+43*i,140,35),items[i][0],17,UI.PLUM)
+		UI.label(card,Rect2(197,232+43*i,410,35),items[i][1],18)
+	if undo_limit > MAX_UNDO_ACTIONS:
+		UI.label(card,Rect2(44,384,315,51),"录音室复盘    /    撤销次数 +1",16,UI.PLUM)
+	UI.primary(UI.button(card,Rect2(438,382,207,54),"开始协调",_start_arrange_task,UI.INK,19))
 	briefing_overlay.z_index = 1000
 	briefing_overlay.show()
 	_animate_overlay_in(briefing_overlay)
@@ -234,6 +228,7 @@ func _start_arrange_task() -> void:
 	if briefing_overlay != null:
 		briefing_overlay.hide()
 	task_started = true
+	_align_active_panels()
 	var free_roam_root := get_node_or_null("阶段二RPG可编辑UI") as Control
 	if free_roam_root != null:
 		free_roam_root.show()
@@ -241,7 +236,7 @@ func _start_arrange_task() -> void:
 		rpg_hud.show()
 	_set_location("practice_room", false)
 	_sync_player_movement()
-	_show_toast("计时开始 · 在 17:00 前给李智妍答复")
+
 
 
 # 撤销和重新生成共用行动前快照，提示次数、电话状态与 AI 账本一起回滚。
@@ -301,10 +296,49 @@ func _build_task_utilities() -> void:
 	close.pressed.connect(replay_overlay.hide)
 	card.add_child(close)
 	_build_dialogue_history_overlay()
-	# 只平移大面板，为右侧入口留出空隙；尺寸、控件和交互层级均保持不变。
+
+
+func _style_hud() -> void:
+	rpg_hud.get_node("地点时间底图").hide()
+	rpg_hud.get_node("倒计时底图").hide()
+	var clock := UI.panel(rpg_hud,Rect2(24,18,289,51),UI.INK,UI.INK,2)
+	rpg_hud.move_child(clock,0)
+	for i in 3:
+		var item: Label = [hud_location_label,hud_clock,hud_time_left][i]
+		item.begin_bulk_theme_override()
+		item.add_theme_font_override("font",UI.face())
+		item.add_theme_font_size_override("font_size",18)
+		item.add_theme_color_override("font_color",UI.PAPER if i != 2 else UI.MINT)
+		item.end_bulk_theme_override()
+		item.position = Vector2(30+i*94,22)
+		item.size = Vector2(92,42)
+	for i in 4:
+		var entry: TextureButton = [phone_button, notebook_button,map_button,solution_entry_button][i]
+		entry.position = Vector2(762+i*96,18)
+		entry.size = Vector2(86,47)
+		entry.self_modulate.a = 0.0
+		entry.focus_mode = Control.FOCUS_ALL
+		var style := UI.panel(entry,Rect2(0,0,86,47),UI.INK if i == 3 else UI.PAPER,UI.PLUM,2)
+		UI.label(style,Rect2(0,0,86,47),["手机","笔记","地图","方案"][i],17,UI.PAPER if i == 3 else UI.INK,true)
+		entry.mouse_entered.connect(func(): style.modulate = Color("#cfcfff"))
+		entry.mouse_exited.connect(func(): style.modulate = Color.WHITE)
+		entry.focus_entered.connect(func(): style.modulate = Color("#cfcfff"))
+		entry.focus_exited.connect(func(): style.modulate = Color.WHITE)
+	for dot in notebook_notification_dots:
+		if dot.get_parent() == notebook_button:
+			dot.texture = null
+			dot.position = Vector2(69,6)
+			dot.size = Vector2(8,8)
+			UI.panel(dot,Rect2(0,0,8,8),Color("#8774d0"),UI.PAPER,0)
+	free_action_button.position = Vector2(962,86)
+	clue_button.position = Vector2(962,124)
+	utility_bar.position = rpg_hud.position + clue_button.position + Vector2(0,38)
+
+
+func _align_active_panels() -> void:
 	for overlay in [solution_overlay, clue_overlay, history_overlay]:
-		var modal_card := overlay.get_child(1) as Control
-		modal_card.position.x = minf(modal_card.position.x, utility_bar.position.x - 14.0 - modal_card.size.x)
+		var card := overlay.get_child(1) as Control
+		card.position.x = minf(card.position.x, utility_bar.position.x - 14.0 - card.size.x)
 
 
 func _new_utility_board_button(title: String, badge_text: String, variant: String) -> Button:
@@ -312,11 +346,8 @@ func _new_utility_board_button(title: String, badge_text: String, variant: Strin
 	var button := _new_hud_board_button(title, variant)
 	button.focus_mode = Control.FOCUS_ALL
 	(button.get_node("功能章/功能代号") as Label).text = badge_text
-	var disabled_style := _panel_style(Color("#ADA3B3"), Color("#C5BDCA"), 5, 2)
-	disabled_style.content_margin_left = 48
-	disabled_style.content_margin_right = 13
-	button.add_theme_stylebox_override("disabled", disabled_style)
-	button.add_theme_color_override("font_disabled_color", Color("#EEE8EE"))
+	button.add_theme_stylebox_override("disabled",UI.box(Color("#eeeeF4ee"),Color("#d1d1df"),1))
+	button.add_theme_color_override("font_disabled_color",Color("#808097"))
 	return button
 
 
@@ -529,12 +560,12 @@ func _undo_action() -> void:
 		or deadline_forced
 		or ending_shown
 		or action_snapshots.is_empty()
-		or undo_actions_used >= MAX_UNDO_ACTIONS
+		or undo_actions_used >= undo_limit
 	):
 		return
 	_restore_action(action_snapshots.pop_back())
 	undo_actions_used += 1
-	undo_button.text = "撤销行动 %d/%d" % [undo_actions_used, MAX_UNDO_ACTIONS]
+	undo_button.text = "撤销行动 %d/%d" % [undo_actions_used, undo_limit]
 
 
 func _reroll_action() -> void:

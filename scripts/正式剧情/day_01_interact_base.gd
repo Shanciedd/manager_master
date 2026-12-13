@@ -181,7 +181,7 @@ func _on_ai_request_completed(
 		push_warning(REQUEST_POLICY.humanize_http_error(response_code, response_body))
 	reply = _sanitize_review(reply)
 	if reply.is_empty():
-		print("连接失败")
+		reply = "五份观察记录已归档。下次月评时，记得把今天的判断和他们在台上的表现对照一下。"
 	_finish_ai_review(reply)
 
 func _request_ai_review() -> void:
@@ -714,6 +714,8 @@ func _submit_chat_message(raw_text: String) -> void:
 
 
 func _request_character_reply() -> Dictionary:
+	if ZHIPU_FAILOVER.offline():
+		return preload("res://scripts/onbroading/local_member_lines.gd").reply(_day01_memory_member(),ai_turns,conversation_history)
 	var headers := PackedStringArray([
 		"Content-Type: application/json",
 		"Authorization: Bearer " + ZHIPU_API_KEY

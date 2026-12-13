@@ -10,6 +10,7 @@ extends Node
 ## - Gateway：统一模型参数、超时、JSON 解析和三次格式重试。
 ## - 本文件：按 P1/P2/P3/P4/P6 路由、注入运行时变量，并把结果适配成游戏 UI 契约。
 
+const LOCAL_SHIFT := preload("res://scripts/phase_02/local_shift.gd")
 const ZHIPU_FAILOVER := preload("res://scripts/ai/zhipu_failover_request.gd")
 const API_URL := "https://open.bigmodel.cn/api/paas/v4/chat/completions"
 static var API_KEY := ZHIPU_FAILOVER.DSY_KEY if not ZHIPU_FAILOVER.DSY_KEY.is_empty() else ZHIPU_FAILOVER.CYJ_KEY
@@ -46,6 +47,10 @@ func _ready() -> void:
 	gateway.configure(API_KEY, API_URL, FAST_MODEL, PROSE_MODEL)
 	if not prompt_catalog.is_ready():
 		push_error(String(prompt_catalog.error_message))
+
+
+func local_mode() -> bool:
+	return ZHIPU_FAILOVER.offline() and gateway.get_script() == AI_GATEWAY_SCRIPT
 
 
 func reset_memory() -> void:
@@ -91,6 +96,8 @@ func record_external_event(actor: String, player_action: String, outcome: String
 
 
 func request_inner_monologue(user_input: String) -> String:
+	if local_mode():
+		return user_input.strip_edges()
 	var fallback := (
 		"“十六小时……一天总共才二十四小时，公司是不是觉得剩下八小时已经很慷慨了？"
 		+ "吃饭、洗澡、睡觉最好叠在一起完成，对吧？哎一古，连生气都得掐着休息时间。"
@@ -153,7 +160,9 @@ func request_interaction(
 		)
 	var clean_input := _clean_text(player_text, 0)
 	var result: Dictionary
-	if mode == "room":
+	if local_mode() and (mode == "room" or clean_targets[0] in ["li","jayden"]):
+		result = LOCAL_SHIFT.talk(mode, clean_targets, clean_input, task_state, jiang_call_state, _player_identifies_self(clean_input))
+	elif mode == "room":
 		result = await _request_room_interaction(
 			clean_targets, clean_input, task_state, on_stream_update
 		)
@@ -184,6 +193,8 @@ func request_free_action(
 	clue_list: String,
 	allowed_clue_ids: Array = []
 ) -> Dictionary:
+	if local_mode():
+		return LOCAL_SHIFT.free_action(player_action, allowed_clue_ids)
 	if not prompt_catalog.is_ready():
 		return {
 			"fallback_used": true,
@@ -267,6 +278,8 @@ func request_free_action(
 
 
 func request_ending(solution: Dictionary, task_state: Dictionary) -> Dictionary:
+	if local_mode():
+		return LOCAL_SHIFT.ending(solution,task_state)
 	var fallback := _fallback_ending(solution, task_state)
 	if not prompt_catalog.is_ready():
 		return fallback
@@ -1420,6 +1433,8 @@ func _repeated_this_turn(text: String, previous: Array) -> bool:
 
 
 func director_has_agreed(state: Dictionary) -> bool:
+	if local_mode():
+		return state.facts.has("director_agreed")
 	var response: Dictionary = await gateway.request_json([
 		{"role": "system", "content": "你只判断实际对话结果。只有郑多温已明确同意修改计划，且她提出的前提已由玩家落实，agreed 才为 true。玩家单方面提议、总监追问、拒绝或待落实的条件都不算同意。输出 JSON：{\"agreed\":false}。"},
 		{"role": "user", "content": history.render_for(["director"], _display_names(state), false, "", Callable(self, "resolve_display_text").bind(state))}

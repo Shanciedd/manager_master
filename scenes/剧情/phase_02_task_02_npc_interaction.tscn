@@ -219,7 +219,7 @@ theme_override_styles/panel = SubResource("Style_input_panel")
 layout_mode = 0
 offset_left = 128.0
 offset_top = 418.0
-offset_right = 998.0
+offset_right = 1024.0
 offset_bottom = 496.0
 theme_override_styles/panel = SubResource("Style_toolbar")
 

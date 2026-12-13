@@ -16,10 +16,10 @@ extends Node2D
 @export_range(0.1, 0.9, 0.05) var exhausted_resume_ratio := 0.35
 
 const ZHIPU_API_URL := "https://open.bigmodel.cn/api/paas/v4/chat/completions"
-const ZHIPU_API_KEY := ZHIPU_FAILOVER.DSY_KEY
+const ZHIPU_FAILOVER := preload("res://scripts/ai/zhipu_failover_request.gd")
+static var ZHIPU_API_KEY := ZHIPU_FAILOVER.DSY_KEY
 const ZHIPU_MODEL := "glm-5.2"
 const ZHIPU_REQUEST_POLICY := preload("res://scripts/ai/zhipu_request_policy.gd")
-const ZHIPU_FAILOVER := preload("res://scripts/ai/zhipu_failover_request.gd")
 const GUIDE_BLUR_SHADER := preload("res://scripts/phase_02/phone_background_blur.gdshader")
 const RETURN_META := &"day_01_resume_after_office"
 const COMBO_WINDOW_MSEC := 8000

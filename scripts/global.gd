@@ -177,6 +177,13 @@ func capture_player_profile() -> Dictionary:
 		"short": selected_short,
 		"name": get_player_name(),
 		"age": player_age,
+		"team": get_debut_member_ids(),
+		"profiles": debut_member_profiles.duplicate(true),
+		"focus": phase_2_focus_member_id,
+		"lineup": list.duplicate(),
+		"reason": player_reason,
+		"hired": interview_hired,
+		"boss_reply": boss_ai_reply,
 	}
 
 
@@ -195,6 +202,16 @@ func restore_player_profile(profile: Dictionary) -> void:
 	selected_short = _valid_collection_key(profile.get("short", selected_short), short_collection, selected_short)
 	set_player_name(String(profile.get("name", player_name)))
 	player_age = int(profile.get("age", player_age))
+	if profile.get("team") is Array:
+		debut_member_ids.assign(profile.team)
+		debut_member_ids = get_debut_member_ids()
+	if profile.get("lineup") is Array:
+		list.assign(profile.lineup)
+	debut_member_profiles = profile.get("profiles", {}).duplicate(true)
+	phase_2_focus_member_id = str(profile.get("focus", ""))
+	player_reason = str(profile.get("reason", ""))
+	interview_hired = bool(profile.get("hired", true))
+	boss_ai_reply = str(profile.get("boss_reply", ""))
 
 
 func _valid_collection_key(value: Variant, collection: Dictionary, fallback: String) -> String:
@@ -214,3 +231,9 @@ var interview_hired: bool = true
 
 #可能出道的三人
 var list: Array[String] = ["成员1", "成员2", "成员3"]
+
+
+func reset_career() -> void:
+	for part in ["body", "hair", "face", "top", "short", "decoration"]:
+		set("selected_" + part, "")
+	restore_player_profile({"name": DEFAULT_PLAYER_NAME, "age": 0, "team": ["A","B","C"], "lineup": ["成员1","成员2","成员3"]})

@@ -902,18 +902,24 @@ func _show_current_dialogue():
 	if dialogue.get("announce_debut", false):
 		# 等玩家与崔艺珍的互动完成才读取名单；不能在加载剧情时提前写死。
 		is_continue_dialogue = false
-		var farewell = _get_farewell_interact()
 		while preference_resolution_running:
 			await get_tree().process_frame
-		# 公布前再用已保存的玩家硬约束校验一次，已有三人名单也不能绕过偏好。
-		await farewell.service.ensure_debut_members(
-			Global.get_meta("intro_gossip_player_words", []),
-			Global.get_meta("intro_gossip_player_opinions", {}),
-			String(Global.get_meta("intro_gossip_overall_attitude", "")),
-			Global.get_meta("intro_gossip_preferred_members", []),
-			Global.get_meta("intro_gossip_excluded_members", []),
-			bool(Global.get_meta("intro_gossip_flexible_slot", false))
-		)
+		# AI 的偏好排序供参考，最终名单由玩家亲自确认。
+		var lineup := preload("res://scripts/ui/debut_lineup.gd").new()
+		var layer := CanvasLayer.new()
+		layer.layer = 80
+		add_child(layer)
+		if not preload("res://scripts/ai/zhipu_failover_request.gd").offline():
+			lineup.selected = Global.get_debut_member_ids()
+		layer.add_child(lineup)
+		var ids: Array[String] = await lineup.confirmed
+		layer.queue_free()
+		Global.debut_member_ids = ids.duplicate()
+		Global.list.clear()
+		for id in ids:
+			Global.list.append(Global.get_character_name(id))
+		Global.set_meta("intro_gossip_preferred_members",Global.list.duplicate())
+		Global.set_meta("intro_gossip_excluded_members",[])
 		is_continue_dialogue = true
 	
 	 # 检查是否需要玩家输入

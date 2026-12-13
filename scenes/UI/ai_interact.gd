@@ -16,7 +16,7 @@ const ZHIPU_FAILOVER := preload("res://scripts/ai/zhipu_failover_request.gd")
 @export_range(0.2, 2.0, 0.05) var leave_fade_duration := 0.75
 
 const ZHIPU_API_URL := "https://open.bigmodel.cn/api/paas/v4/chat/completions"
-const ZHIPU_API_KEY := ZHIPU_FAILOVER.DSY_KEY
+static var ZHIPU_API_KEY := ZHIPU_FAILOVER.DSY_KEY
 const ZHIPU_MODEL := "glm-5.2"
 const NEXT_INTERACTION_SCENE := "res://scenes/剧情/day_01_interact_d.tscn"
 const MAX_CONTEXT_MESSAGES := 14
@@ -390,7 +390,7 @@ func _submit_chat_message(raw_text: String) -> void:
 		await _add_chat_message(CHAT_DISPLAY_NAME, completion_reply, false, true)
 		await _close_after_collection_complete()
 		return
-	if ai_turns >= MAX_CONVERSATION_ROUNDS:
+	if ai_turns >= MAX_CONVERSATION_ROUNDS or (ZHIPU_FAILOVER.offline() and ai_turns >= 4):
 		await _close_after_round_limit()
 		return
 	var reply: Dictionary = await _request_han_reply()
@@ -413,6 +413,8 @@ func _submit_chat_message(raw_text: String) -> void:
 	chat_input.grab_focus()
 
 func _request_han_reply() -> Dictionary:
+	if ZHIPU_FAILOVER.offline():
+		return _fallback_ai_reply()
 	var headers := PackedStringArray([
 		"Content-Type: application/json",
 		"Authorization: Bearer " + ZHIPU_API_KEY
@@ -1158,6 +1160,9 @@ func _on_end_conversation_pressed() -> void:
 	if ai_busy or not ai_mode:
 		return
 	ui_sfx.play()
+	if ZHIPU_FAILOVER.offline() or close_attempt_count >= 1:
+		await _close_after_collection_complete()
+		return
 	close_attempt_count += 1
 	var refusal_lines := [
 		"%s，我好奇你的态度！" % _player_display_name(),

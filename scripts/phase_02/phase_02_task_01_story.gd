@@ -136,92 +136,28 @@ static func build() -> Array[Dictionary]:
 	story.append(_line("dialogue", "AM00 老师，请您先消消气！这是我们团队准备工作出现的严重疏忽，给您添麻烦了，真的非常抱歉！", "姜恩彩", "jiang"))
 	story.append(_line("narration", "她一边用极其熟练的职场姿态压住场面，一边将双手背在身侧，对你疯狂比划手势，并丢来一个冷冽严厉的眼神。", "", "jiang"))
 	story.append(_line("dialogue", "小{player}！愣着干什么？还不快把孩子们带去隔壁休息室喝口水、顺顺气！", "姜恩彩", "jiang"))
-	story.append(_choice("leave_studio", "你瞬间接收到了姜恩彩为你撑开的安全窗口。", [
-		_option("understood", "明白！", [
-			_line("dialogue", "明白了，姜组长。", "你"),
-			_line("narration", "你朝姜恩彩点点头，转身无声地向成员们使了个眼色，然后率先走出录音室。")
-		])
-	]))
+	story.append(_line("narration", "你朝姜恩彩点点头。玻璃门刚一合上，{member_0}就摘下了耳机。"))
 
 	story.append(_scene("lounge", "休息室", "16:55", "危机处理"))
 	story.append(_line("narration", "成员们立刻心领神会，乖乖跟了上来。你安排他们先坐下休息。"))
 	story.append(_line("narration", "看着他们一个个情绪低落的样子，你心中充满疑问。但很多事情，不是现在该想的。"))
 	story.append(_line("narration", "随行经纪人的职责，是确保艺人的工作顺利完成。任何会影响工作进程的因素，都需要立刻解决；其余的问题，都得往后延。"))
 	story.append(_line("narration", "现在，姜恩彩正在外面拖住制作人。你终于得到片刻，仔细分析当前局面。"))
-	story.append(_topic_loop("situation_review", "先把局面拆开来看。", [
-		_topic("emotion", "情绪问题", [
-			_line("narration", "很显然，现在制作人和成员们的情绪都很差。这会严重影响接下来的工作效率。"),
-			_line("thought", "或许，应该先试着安抚他们一下？")
+	story.append(_choice("first_move", "五分钟。先做什么？", [
+		_option("team", "先听听成员的耳返", [
+			_line("dialogue", "别急着道歉。你们练习时，最后两拍怎么唱？", "你"),
+			_line("narration", "{member_1}在桌上敲了两下，另外两个人同时哼出一个下行的尾音。"),
+			_line("dialogue", "我录下来了。连耳机里的伴奏也录进去了。", "{member_1}", "member_1")
 		]),
-		_topic("time", "时间问题", [
-			_line("narration", "当前进展不顺。如果不能快速回到正轨，需要的时间就会比预期更长。"),
-			_line("narration", "后面还紧接着别的工作安排。这里不能按时结束，之后的行程也会受影响。"),
-			_line("thought", "要不，提前做出一些行程上的调整？")
-		]),
-		_topic("impression", "第一印象", [
-			_line("narration", "你隐约觉得事情不对。成员们练习时的努力，你看在眼里；他们的天赋，你也很清楚。"),
-			_line("thought", "一群又努力又聪明的孩子，怎么会搞砸成这样——会不会是过程中的环节出了问题？"),
-			_line("narration", "如果真能证明不是成员的责任，或许能够扭转制作人心中糟糕的第一印象。")
+		_option("file", "翻出三天前的群聊附件", [
+			_line("narration", "CR_OWN_Title_FINAL.mp3。发送时间是三天前的 14:06，文件名里连个日期都没有。"),
+			_line("thought", "制作人说他改过调。要是我们手里这份，是他改调之前的呢？")
 		])
 	]))
-	story.append(_line("narration", "仔细分析局面后，对于接下来要做的事，你心中有了更清晰的轮廓。"))
-	story.append(_line("narration", "你看了一眼手机：现在是 17:00。封面拍摄将在 19:30 开始；考虑到通勤，你们必须在 18:30 前结束这里的任务。"))
-	story.append(_line("thought", "也就是说，我必须在一个半小时内，尽最大努力处理好所有问题。或许还能说服拍摄负责人推迟一些，多争取一点时间……"))
-
-	story.append(_line("narration", "你脑海中迅速回放这三天发生的一切。"))
-	story.append(_line("thought", "三天的死磕、凌晨的清唱矩阵、AM00 老师刚才怒斥的重写 Bridge 和调过的 Key……"))
-	story.append(_line("thought", "两版完全对不上的旋律……除非他们练的，根本就不是 AM00 老师手里的那个版本！"))
-	story.append(_line("narration", "一个大胆的猜测在你脑海中成型。你深吸一口气，转身快步走出休息室。"))
-
-	story.append(_scene("hallway", "走廊", "17:03", "向姜恩彩汇报"))
-	story.append(_line("narration", "走廊角落里，姜恩彩双手抱臂，眉头紧锁地盯着墙上的挂钟，高跟鞋焦躁地点着地面。", "", "jiang"))
-	story.append(_line("dialogue", "我让你在里面安抚孩子们的情绪，你跑出来干什么？要是没想出怎么把剩下行程圆回来的办法，就别来烦我。", "姜恩彩", "jiang"))
-	story.append(_choice("deduction_opening", "面对姜恩彩的质问，你选择——", [
-		_option("version", "我怀疑是大家练的 Demo 版本不对！", [
-			_line("dialogue", "姜组长，我怀疑根本不是孩子们练错了，而是他们这三天练的 Demo，和老师今天拿来的版本完全对不上！", "你")
-		]),
-		_option("cause", "我找到刚才惹怒制作人的原因了！", [
-			_line("dialogue", "姜组长，我找到刚才惹怒制作人的原因了！不是孩子们态度有问题，是他们拿到的练习文件本身就有问题！", "你")
-		])
-	]))
-	story.append(_line("narration", "姜恩彩停下脚上的动作，转过头。墨镜后的眼神锐利地扫向你。", "", "jiang"))
-	story.append(_line("dialogue", "版本对不上？你的意思是，公司花重金打造的出道企划，连主打歌分发都能搞出这种乌龙？你知不知道，在 AM00 老师面前找这种低级借口，一旦被拆穿会是什么下场？", "姜恩彩", "jiang"))
-	story.append(_line("dialogue", "我不是在找借口。您仔细想想，这三天我一直盯着他们练。每个人都练得滚瓜烂熟，甚至连向下滑音的错误都一模一样……这绝不是巧合，只能说明参考文件就是那样的！", "你"))
-	story.append(_line("dialogue", "这只能证明，他们很努力地练了一个错误的版本。文件是 A&R 直接下发的；如果真是错的，为什么一开始没人发现？", "姜恩彩", "jiang"))
-	story.append(_line("dialogue", "你有什么根据证明这是 A&R 的问题，而不是孩子们自己听错了调子？", "姜恩彩", "jiang"))
-	story.append(_choice("deduction_evidence", "面对姜恩彩要求提供根据，你选择——", [
-		_option("phone", "提醒她刚才在休息室接的那通电话", [
-			_line("dialogue", "您还记得两点钟在休息室时，接过一通 A&R 部门的电话吗？", "你")
-		]),
-		_option("intern", "提醒她 A&R 实习生不懂命名规范", [
-			_line("dialogue", "您还记得下午跟我抱怨过，A&R 那个新实习生连文件命名规范都不懂吗？", "你")
-		])
-	]))
-	story.append(_line("narration", "姜恩彩微微一怔，似乎想起了什么。", "", "jiang"))
-	story.append(_line("dialogue", "您当时说，A&R 传来的文件连版本号和修改日期都没有，只写了个 FINAL。结合 AM00 老师刚才说的，他这几天才改了 Key 和 Bridge……", "你"))
-	story.append(_line("dialogue", "我怀疑那个实习生发给我们的，根本就是前几天的早期废案，只是被随手套了个 FINAL 的名字！", "你"))
-	story.append(_line("narration", "走廊陷入短暂死寂。姜恩彩脸上的焦躁逐渐退去，取而代之的是一种极度危险的冷静。她的手指轻轻敲着手臂。", "", "jiang"))
-	story.append(_line("dialogue", "……只写了 FINAL 的废案。逻辑上确实说得通。", "姜恩彩", "jiang"))
-	story.append(_line("dialogue", "但 AM00 正在气头上。光凭我们两张嘴进去说“A&R 发错了”，他只会觉得我们在甩锅。我们需要铁证，或者……一个能把这口锅严丝合缝背起来的人。", "姜恩彩", "jiang"))
-	story.append(_line("dialogue", "你觉得现在该怎么办？", "姜恩彩", "jiang"))
-	story.append(_choice("deduction_action", "面对姜恩彩关于下一步行动的提问，你选择——", [
-		_option("audio", "把我们手里的音频放给 AM00 老师听！", [
-			_line("dialogue", "我们现在就进去，把手机里那份名为 FINAL 的音频直接放给老师听。只要他一听，就能证明那不是最新的 V7。", "你"),
-			_line("dialogue", "不够。只放音频，他依然可以质疑是我们经纪团队接收时弄混了。要撇清责任，就得让源头自己来认。", "姜恩彩", "jiang")
-		]),
-		_option("confront", "直接把那个 A&R 实习生带过来对峙！", [
-			_line("dialogue", "既然是那个 A&R 实习生闯的祸，就直接把她带过来！让她在 AM00 老师面前亲口承认自己发错了文件！", "你"),
-			_line("dialogue", "脑子转得还算快。没错，既然是 A&R 闯的祸，就让他们自己来擦屁股。", "姜恩彩", "jiang")
-		])
-	]))
-	story.append(_line("narration", "姜恩彩放下抱着的双臂，站直身体。她推了推墨镜，嘴角勾起一抹令人胆寒的冷笑。", "", "jiang"))
-	story.append(_line("dialogue", "好啊。A&R 那帮连文件都不会命名的饭桶，倒是让我们背了个好大的黑锅。小{player}，你看好孩子们，我去 A&R 提人。", "姜恩彩", "jiang"))
-	story.append(_line("narration", "她转身刚迈出一步，又停下来微微侧头。", "", "jiang"))
-	story.append(_line("dialogue", "不过你最好祈祷，你的推理百分之百正确。如果人带来了，最后只是我们的孩子业务能力不行……你和我今天就可以一起收拾东西滚出公司。", "姜恩彩", "jiang"))
-	story.append(_line("dialogue", "我确定，组长。", "你"))
-	story.append(_line("narration", "姜恩彩没再废话，踩着高跟鞋，带着一阵肃杀的冷风大步流星地离开。"))
-	story.append(_line("narration", "不到十分钟，走廊尽头再次传来“哒、哒”的急促声响。姜恩彩回来了，身后跟着一个面如死灰、浑身发抖的年轻女生。", "", "intern"))
-	story.append(_line("narration", "那正是 A&R 刚入职不久的实习生赵幼琳。你的记忆飘到几天前，你们在食堂相遇的那次——"))
+	story.append(_scene("hallway", "录音室门外", "17:03", "核对版本"))
+	story.append(_line("dialogue", "组长，我想听一遍棚里的版本。三个人唱错同一个音，连错的拍子都一样。", "你"))
+	story.append(_line("dialogue", "我去找 A&R。你把群里那一版准备好。", "姜恩彩", "jiang"))
+	story.append(_line("narration", "十分钟后，走廊尽头响起一串急促的脚步。跟在组长身后的实习生，你在食堂见过。", "", "intern"))
 
 	story.append(_scene("cafeteria", "公司食堂", "前日午休时分", "短暂回忆"))
 	story.append(_line("narration", "中午的公司食堂人满为患。你好不容易在角落找到位置，坐下来准备开吃，满脑子都是下午的行程。"))
@@ -231,43 +167,13 @@ static func build() -> Array[Dictionary]:
 	story.append(_line("narration", "她注意到你的视线，低下头腼腆地笑着，嘴角边开出两个梨涡。", "", "intern"))
 	story.append(_line("dialogue", "前辈好，我是 A&R 部门的实习生，我叫赵幼琳。", "赵幼琳", "intern"))
 
-	story.append(_scene("studio", "录音室A", "17:13", "当面对质"))
-	story.append(_line("narration", "回忆被录音室大门撞开的声音截断。姜恩彩微微侧身，将几乎快哭出来的赵幼琳推到控制台前。", "", "jiang", [], "impact"))
-	story.append(_line("dialogue", "AM00 老师，打扰了。关于刚才孩子们表现出的“失误”，我已经查清原因。我想，由当事人亲自向您汇报会比较清楚。", "姜恩彩", "jiang"))
-	story.append(_line("narration", "接下来的五分钟，你见识到什么叫真正的“职场公开处刑”。"))
-	story.append(_line("narration", "赵幼琳结结巴巴、带着哭腔交代了自己如何误将废弃的 V5 版本命名为 FINAL，并发给经纪团队的全过程。", "", "intern"))
-	story.append(_line("narration", "AM00 坐在宽大的转椅上，连姿势都没有换一下。他冷冷看着瑟瑟发抖的实习生，空气里弥漫着令人窒息的高压。"))
-	story.append(_line("dialogue", "所以，因为你连最基础的文件管理规范都不懂，不仅浪费了这三个新人整整三天的声乐训练，还差点浪费我一下午的录音档期？", "AM00", "am00"))
-	story.append(_line("dialogue", "对不起！真的非常对不起！是我工作失误……", "赵幼琳", "intern"))
-	story.append(_line("narration", "AM00 没有喊停，实习生只能维持九十度鞠躬。冷汗顺着她的额头滴在控制台前的地毯上。"))
-	story.append(_line("narration", "你在一旁看得心惊肉跳，转头瞥了姜恩彩一眼。她只是面无表情地双手抱臂，仿佛这种残酷的精神施压是再正常不过的行业规范。", "", "jiang"))
-	story.append(_line("thought", "这就是 K-POP 工业流水线吗……任何一个微小的螺丝钉松动，迎来的都是毫不留情的碾压。"))
-	story.append(_line("thought", "姜组长也好，AM00 老师也罢，他们早已习惯用恐惧和高压来维持这台机器的完美运转。"))
-	story.append(_line("narration", "终于，AM00 似乎觉得这场立威已经足够。他挥了挥手，像赶走一只苍蝇一样让赵幼琳出去。"))
-	story.append(_line("narration", "尽管赵幼琳起身时仍旧低着头，但在她转身的一瞬间，你还是看见了她泛红眼眶里积攒的泪水。", "", "intern"))
-	story.append(_choice("intern_empathy", "那一瞬间，你心里闪过的是——", [
-		_option("guilty", "有些内疚", [
-			_line("thought", "虽然这件事的确是她的失误，但我是不是……原本可以换一种解决方式？")
-		]),
-		_option("not_guilty", "有什么好内疚的？", [
-			_line("narration", "你压下心头一闪而过的情绪。"),
-			_line("thought", "想什么呢？本来就是她失职，捅了这么大的篓子。我只是做了份内的事而已。")
-		])
-	]))
-	story.append(_line("dialogue", "既然是一场误会，态度问题就不存在了。但事实是，你们现在脑子里装的，全是错的 V5。", "AM00", "am00"))
-	story.append(_line("narration", "AM00 抬起手腕看了看表，目光如利刃般扫过所有人。"))
-	story.append(_line("dialogue", "现在是 17:15。距离你们 18:30 出发去拍封面，还有一小时十五分钟。", "AM00", "am00"))
-	story.append(_line("dialogue", "我把 V7 的 Guide 放三遍。你们坐在这里听，听完立刻进 Booth 重新试音分 Part。能吃透多少，看你们自己的本事。", "AM00", "am00"))
-	story.append(_line("narration", "伴随着 AM00 按下播放键，全新的 V7 版本旋律在录音室里轰然响起。"))
-	story.append(_line("narration", "没有人抱怨时间太紧，也没有人敢有半点分心。几个孩子死死盯着歌词本，嘴唇快速开合，在心里疯狂重构那条全新的旋律线。", "", "member_0"))
-	story.append(_line("narration", "在这短短的七十五分钟里，你亲眼见证了这群尚未出道的新人，在绝境高压下爆发出的恐怖消化能力。"))
-	story.append(_scene("studio", "录音室A", "18:28", "八倍速的灾难片"))
-	story.append(_line("narration", "接下来的时间，简直像按下八倍速的灾难片。他们重新进棚、试音、死磕每一个改动的切分音，终于在 18:28 踩着死线，勉强敲定主打歌的 Part 分配。"))
-	story.append(_scene("commute", "大楼前", "18:31", "任务一 · 收束"))
-	story.append(_line("narration", "紧接着，他们就被你像塞行李一样火急火燎地塞进保姆车，连一口水都没来得及多喝。"))
-	story.append(_line("narration", "看着他们在车座上累得东倒西歪，你当时天真地以为：搞定了主打歌分 Part 这个大危机，接下来总该能稍微喘口气了吧。"))
-	story.append(_line("immersive", "但事实证明，打工人的幻想，永远会被资本家的日程表无情碾碎。", "", "", [], "fade_text"))
-	story.append(_line("immersive", "那场惊心动魄的录音室风波根本不是什么高潮。它仅仅只是“出道地狱模式”的一个热身。", "", "", [], "fade_text"))
+	story.append(_scene("studio", "录音室A", "17:13", "核对版本"))
+	story.append({"kind": "studio_case"})
+	story.append(_line("dialogue", "旧版到此为止。V7 从副歌进，先别抢着分 Part。我要听清每一个人。", "AM00", "am00", [], "impact"))
+	story.append({"kind": "studio_aftermath"})
+	story.append(_scene("commute", "保姆车", "18:31", "封面拍摄途中"))
+	story.append(_line("narration", "保姆车驶出地库。工作群里，三个人在 V7 的附件下面依次回了一个勾。"))
+	story.append(_line("immersive", "下次再有人说“只改一下时间”，我一定先看一眼排期表。", "", "", [], "fade_text"))
 	story.append({"kind": "finish"})
 
 	return story

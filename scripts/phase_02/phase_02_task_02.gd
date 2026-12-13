@@ -1,5 +1,7 @@
 extends Control
 
+const UI := preload("res://scripts/ui/mimeow_theme.gd")
+
 ## 第二阶段 · 任务 2《同一个人，两个房间》
 ## 设计分辨率 1152×648。练习室角色和任务栏在场景树中保留可编辑占位节点。
 
@@ -551,7 +553,7 @@ func _build_hud() -> void:
 	clue_button.pressed.connect(_open_clue_overlay)
 	rpg_hud.add_child(clue_button)
 	toast_panel = Panel.new()
-	toast_panel.position = Vector2(376, 12)
+	toast_panel.position = Vector2(340, 12)
 	toast_panel.size = Vector2(400, 44)
 	toast_panel.z_index = 1000
 	toast_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.075, 0.14, 0.97), Color(0.98, 0.55, 0.79, 0.55), 13, 1))
@@ -2400,6 +2402,24 @@ func _build_interaction_overlay() -> void:
 	interaction_status_hint = interaction_overlay.get_node("底部输入区/交互选择条/状态提示") as Label
 	send_button = interaction_overlay.get_node("底部输入区/发送") as BaseButton
 	close_interaction_button = interaction_overlay.get_node("结束谈话") as BaseButton
+	interaction_composer.get_node("输入面板").add_theme_stylebox_override("panel",UI.box(UI.PAPER,UI.LILAC,1,4))
+	interaction_dialogue.get_node("对话面板").add_theme_stylebox_override("panel",UI.box(UI.PAPER,UI.LILAC,1,4))
+	interaction_selector_panel.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
+	interaction_selector_panel.position.y += 7
+	interaction_dialogue_mode_button.text = "对话"
+	interaction_free_action_mode_button.text = "自由行动"
+	interaction_target_hint.text = ""
+	interaction_target_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	interaction_target_buttons.position.x = 275
+	interaction_input.add_theme_font_override("font",UI.face(400))
+	interaction_input.add_theme_stylebox_override("normal",_solution_input_style(UI.LILAC,false))
+	interaction_input.add_theme_stylebox_override("focus",_solution_input_style(UI.LILAC,true))
+	UI.toggle(interaction_dialogue_mode_button)
+	UI.toggle(interaction_free_action_mode_button)
+	UI.primary(send_button)
+	send_button.add_theme_font_override("font",UI.face())
+	send_button.text = "发送"
+	close_interaction_button.self_modulate = Color("#737399")
 	interaction_dialogue.visibility_changed.connect(_sync_interaction_close_position)
 	_sync_interaction_close_position()
 	interaction_thinking_hint = _new_label(
@@ -3249,75 +3269,14 @@ func _build_solution_overlay() -> void:
 	solution_overlay = _new_overlay("提交方案")
 	var card := _new_modal_card(solution_overlay, Rect2(112, 22, 928, 604), Color("#FFF9F1"))
 	card.name = "最终协调方案手账"
-	var card_style := _panel_style(Color("#FFF9F1"), Color("#65467E"), 9, 3)
-	card_style.shadow_color = Color(0.12, 0.07, 0.18, 0.52)
-	card_style.shadow_size = 14
-	card_style.shadow_offset = Vector2(7, 8)
-	card.add_theme_stylebox_override("panel", card_style)
-	var inner_frame := Panel.new()
-	inner_frame.position = Vector2(10, 10)
-	inner_frame.size = Vector2(908, 584)
-	inner_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inner_frame.add_theme_stylebox_override("panel", _outline_style(Color("#CFA3C6"), 6, 1))
-	card.add_child(inner_frame)
-
-	var header_band := Panel.new()
-	header_band.name = "方案页眉"
-	header_band.position = Vector2(18, 18)
-	header_band.size = Vector2(892, 92)
-	header_band.add_theme_stylebox_override("panel", _panel_style(Color("#DDF4F2"), Color("#71538B"), 6, 2))
-	card.add_child(header_band)
-	for stripe_data in [
-		[Color("#E56FA7"), 0.0, 236.0],
-		[Color("#79C6D1"), 236.0, 220.0],
-		[Color("#E7C264"), 456.0, 196.0],
-		[Color("#A996C9"), 652.0, 240.0],
-	]:
-		var stripe := ColorRect.new()
-		stripe.position = Vector2(float(stripe_data[1]), 86)
-		stripe.size = Vector2(float(stripe_data[2]), 6)
-		stripe.color = stripe_data[0]
-		stripe.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		header_band.add_child(stripe)
-	var icon_back := Panel.new()
-	icon_back.position = Vector2(28, 23)
-	icon_back.size = Vector2(66, 58)
-	icon_back.add_theme_stylebox_override("panel", _panel_style(Color("#FFF8E8"), Color("#E56FA7"), 4, 2))
-	header_band.add_child(icon_back)
-	var header_icon := _cropped_phone_art(SOLUTION_DECOR_TEXTURE, Rect2(0, 0, 114, 114), Vector2(-8, -12))
+	card.add_theme_stylebox_override("panel",UI.box(UI.PAPER,UI.PAPER,0,5))
+	var header_icon := _cropped_phone_art(SOLUTION_DECOR_TEXTURE,Rect2(0,0,114,114),Vector2(29,23))
 	header_icon.name = "协调方案像素图标"
-	header_icon.size = Vector2(82, 82)
+	header_icon.size = Vector2(68,68)
 	header_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	icon_back.add_child(header_icon)
-	var eyebrow := _new_label("FINAL CHECK  /  MANAGER NOTE", 10, Color("#A14E7B"), HORIZONTAL_ALIGNMENT_LEFT)
-	eyebrow.position = Vector2(112, 18)
-	eyebrow.size = Vector2(380, 18)
-	header_band.add_child(eyebrow)
-	var title := _new_label("最终协调方案", 25, Color("#4E3563"), HORIZONTAL_ALIGNMENT_LEFT)
-	title.position = Vector2(110, 33)
-	title.size = Vector2(340, 36)
-	header_band.add_child(title)
-	var subtitle := _new_label("只记录已查证的信息与实际达成的安排", 11, Color("#75657D"), HORIZONTAL_ALIGNMENT_LEFT)
-	subtitle.position = Vector2(112, 66)
-	subtitle.size = Vector2(390, 18)
-	header_band.add_child(subtitle)
-	var evidence_tag := Panel.new()
-	evidence_tag.position = Vector2(530, 30)
-	evidence_tag.size = Vector2(152, 36)
-	evidence_tag.add_theme_stylebox_override("panel", _panel_style(Color("#FFF5D8"), Color("#D5A944"), 4, 2))
-	header_band.add_child(evidence_tag)
-	var evidence_text := _new_label("★ EVIDENCE ONLY", 10, Color("#80632B"), HORIZONTAL_ALIGNMENT_CENTER)
-	evidence_text.position = Vector2(6, 3)
-	evidence_text.size = Vector2(140, 30)
-	evidence_tag.add_child(evidence_text)
-	solution_close_button = _new_button("↩ 继续调查", Vector2(174, 46), Color("#73578B"))
-	solution_close_button.position = Vector2(700, 25)
-	solution_close_button.add_theme_font_size_override("font_size", 13)
-	solution_close_button.add_theme_stylebox_override("normal", _panel_style(Color("#73578B"), Color("#E4A7C8"), 5, 2))
-	solution_close_button.add_theme_stylebox_override("hover", _panel_style(Color("#D568A1"), Color("#FFF5D8"), 5, 2))
-	solution_close_button.add_theme_stylebox_override("pressed", _panel_style(Color("#533B68"), Color("#8FD3D9"), 5, 2))
-	solution_close_button.pressed.connect(_close_solution)
-	header_band.add_child(solution_close_button)
+	card.add_child(header_icon)
+	UI.label(card,Rect2(111,28,520,56),"协调方案",27)
+	solution_close_button = UI.button(card,Rect2(725,36,166,44),"继续调查",_close_solution,UI.LILAC,16)
 
 	var choice_row := Panel.new()
 	choice_row.name = "01_录音时间确认"
@@ -3328,22 +3287,15 @@ func _build_solution_overlay() -> void:
 	var choice_number := _solution_number_badge("01", Color("#E3C472"))
 	choice_number.position = Vector2(10, 10)
 	choice_row.add_child(choice_number)
-	var choice_caption := _new_label("◆ 录音时间确认", 10, Color("#96742B"), HORIZONTAL_ALIGNMENT_LEFT)
-	choice_caption.position = Vector2(72, 7)
-	choice_caption.size = Vector2(292, 18)
-	choice_row.add_child(choice_caption)
-	var choice_label := _new_label("是否让%s于七点准时去录制？" % Global.get_character_name(focus_member_id), 14, Color("#4B4164"), HORIZONTAL_ALIGNMENT_LEFT)
-	choice_label.position = Vector2(72, 24)
-	choice_label.size = Vector2(300, 34)
-	choice_row.add_child(choice_label)
+	UI.label(choice_row,Rect2(80,11,300,48),"%s 的录音时间" % Global.get_character_name(focus_member_id),17)
 	record_at_seven = OptionButton.new()
 	record_at_seven.position = Vector2(382, 9)
 	record_at_seven.size = Vector2(498, 50)
 	record_at_seven.add_item("请选择")
-	record_at_seven.add_item("是 · 七点前往录音棚")
-	record_at_seven.add_item("否 · 按下方方案安排")
-	record_at_seven.add_theme_font_override("font", FONT)
-	record_at_seven.add_theme_font_size_override("font_size", 13)
+	record_at_seven.add_item("提前到 19:00")
+	record_at_seven.add_item("保留 21:00 或另行安排")
+	record_at_seven.add_theme_font_override("font", UI.face())
+	record_at_seven.add_theme_font_size_override("font_size", 16)
 	record_at_seven.add_theme_color_override("font_color", Color("#4B4164"))
 	record_at_seven.add_theme_color_override("font_hover_color", Color("#744B78"))
 	record_at_seven.add_theme_color_override("font_pressed_color", Color("#4B4164"))
@@ -3353,41 +3305,19 @@ func _build_solution_overlay() -> void:
 	record_at_seven.add_theme_stylebox_override("focus", _outline_style(Color("#D889B3"), 9, 2))
 	choice_row.add_child(record_at_seven)
 	var choice_popup := record_at_seven.get_popup()
-	choice_popup.add_theme_font_override("font", FONT)
-	choice_popup.add_theme_font_size_override("font_size", 13)
+	choice_popup.add_theme_font_override("font", UI.face())
+	choice_popup.add_theme_font_size_override("font_size", 16)
 	choice_popup.add_theme_color_override("font_color", Color("#4B4164"))
 	choice_popup.add_theme_color_override("font_hover_color", Color("#4B4164"))
 	choice_popup.add_theme_stylebox_override("panel", _solution_input_style(Color("#A69ACB"), false))
 	choice_popup.add_theme_stylebox_override("hover", _solution_input_style(Color("#D889B3"), true))
 
-	focus_plan_input = _add_solution_field(card, 198, 2, "对于 %s，有什么额外安排？" % Global.get_character_name(focus_member_id), "准备、交通、回程、补测或休息安排……", Color("#70BEC9"))
-	director_plan_input = _add_solution_field(card, 276, 3, "对于郑多温的额外安排", "中心位测试、替补走位、次日补测时间……", Color("#D96A9F"))
-	members_plan_input = _add_solution_field(card, 354, 4, "对于另外两名成员，有什么额外安排？", "继续排练的内容、等待方式或同步机制……", Color("#9582BE"))
-	other_plan_input = _add_solution_field(card, 432, 5, "是否还有别的事要做？", "审批留痕、录音棚确认、后续汇报……", Color("#D8AD47"))
+	focus_plan_input = _add_solution_field(card, 198, 2, "%s" % Global.get_character_name(focus_member_id), "出发与返程", Color("#70BEC9"))
+	director_plan_input = _add_solution_field(card, 276, 3, "郑多温", "中心位测试与走位", Color("#D96A9F"))
+	members_plan_input = _add_solution_field(card, 354, 4, "其余两名成员", "排练安排", Color("#9582BE"))
+	other_plan_input = _add_solution_field(card, 432, 5, "后续跟进", "审批与确认", Color("#D8AD47"))
 
-	var footer_note := Panel.new()
-	footer_note.name = "提交前确认"
-	footer_note.position = Vector2(18, 520)
-	footer_note.size = Vector2(620, 56)
-	footer_note.add_theme_stylebox_override("panel", _panel_style(Color("#FCEBF3"), Color("#D77AA7"), 5, 2))
-	card.add_child(footer_note)
-	var note_star := _new_label("!", 16, Color("#FFF8E8"), HORIZONTAL_ALIGNMENT_CENTER)
-	note_star.position = Vector2(12, 11)
-	note_star.size = Vector2(32, 32)
-	note_star.add_theme_stylebox_override("normal", _panel_style(Color("#D65F98"), Color("#714F86"), 4, 2))
-	footer_note.add_child(note_star)
-	var note := _new_label("提交前请确认：方案中的信息都来自你的实际调查。", 12, Color("#6B6085"), HORIZONTAL_ALIGNMENT_LEFT)
-	note.position = Vector2(56, 8)
-	note.size = Vector2(550, 40)
-	footer_note.add_child(note)
-	solution_submit_button = _new_button("确认并提交  ✓", Vector2(254, 56), Color("#CF4E89"))
-	solution_submit_button.position = Vector2(656, 520)
-	solution_submit_button.add_theme_font_size_override("font_size", 15)
-	solution_submit_button.add_theme_stylebox_override("normal", _panel_style(Color("#D75491"), Color("#704B86"), 5, 3))
-	solution_submit_button.add_theme_stylebox_override("hover", _panel_style(Color("#EA77AA"), Color("#8BD2D8"), 5, 3))
-	solution_submit_button.add_theme_stylebox_override("pressed", _panel_style(Color("#A83D73"), Color("#FFF4D5"), 5, 3))
-	solution_submit_button.pressed.connect(_submit_solution)
-	card.add_child(solution_submit_button)
+	solution_submit_button = UI.primary(UI.button(card,Rect2(677,522,216,54),"提交方案",_submit_solution,UI.INK,18))
 
 
 func _add_solution_field(
@@ -3407,24 +3337,16 @@ func _add_solution_field(
 	var number_badge := _solution_number_badge("%02d" % index, accent)
 	number_badge.position = Vector2(10, 11)
 	row.add_child(number_badge)
-	var caption := _new_label("◆ 协调安排", 10, accent.darkened(0.26), HORIZONTAL_ALIGNMENT_LEFT)
-	caption.position = Vector2(72, 7)
-	caption.size = Vector2(292, 18)
-	row.add_child(caption)
-	var label := _new_label(title, 13, Color("#4B4164"), HORIZONTAL_ALIGNMENT_LEFT)
-	label.position = Vector2(72, 23)
-	label.size = Vector2(292, 40)
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	row.add_child(label)
+	UI.label(row,Rect2(80,12,295,46),title,17)
 	var input := TextEdit.new()
 	input.position = Vector2(382, 6)
 	input.size = Vector2(498, 58)
 	input.placeholder_text = placeholder
 	input.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	input.add_theme_font_override("font", FONT)
-	input.add_theme_font_size_override("font_size", 13)
+	input.add_theme_font_override("font", UI.face(400))
+	input.add_theme_font_size_override("font_size", 15)
 	input.add_theme_color_override("font_color", Color("#40364D"))
-	input.add_theme_color_override("font_placeholder_color", Color("#9F96A3"))
+	input.add_theme_color_override("font_placeholder_color", Color("#747489"))
 	input.add_theme_color_override("caret_color", Color("#D45B96"))
 	input.add_theme_stylebox_override("normal", _solution_input_style(accent, false))
 	input.add_theme_stylebox_override("focus", _solution_input_style(Color("#D889B3"), true))
@@ -3432,46 +3354,24 @@ func _add_solution_field(
 	return input
 
 
-func _solution_row_style(accent: Color, highlighted: bool) -> StyleBoxFlat:
-	var style := _panel_style(
-		Color("#FFF2CD") if highlighted else accent.lightened(0.78),
-		accent,
-		5,
-		2
-	)
-	style.shadow_color = Color(0.20, 0.12, 0.28, 0.17)
-	style.shadow_size = 2
-	style.shadow_offset = Vector2(3, 3)
-	return style
+func _solution_row_style(_accent: Color, highlighted: bool) -> StyleBoxFlat:
+	return UI.box(Color("#e3e9fc") if highlighted else Color("#eeeef7"),UI.PAPER,0)
 
 
-func _solution_number_badge(text_value: String, accent: Color) -> Panel:
+func _solution_number_badge(text_value: String, _accent: Color) -> Panel:
 	var badge := Panel.new()
-	badge.size = Vector2(48, 48)
-	var badge_style := _panel_style(Color("#624879"), accent, 4, 2)
-	badge_style.shadow_size = 0
-	badge.add_theme_stylebox_override("panel", badge_style)
-	var label := _new_label(text_value, 15, Color("#FFF7DF"), HORIZONTAL_ALIGNMENT_CENTER)
-	label.position = Vector2(2, 2)
-	label.size = Vector2(44, 44)
-	badge.add_child(label)
+	badge.size = Vector2(48,48)
+	badge.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
+	UI.label(badge,Rect2(2,2,44,44),text_value,15,UI.PLUM,true)
 	return badge
 
 
-func _solution_input_style(accent: Color, focused: bool) -> StyleBoxFlat:
-	var style := _panel_style(
-		Color("#FFFCF6") if not focused else Color("#FFF0F8"),
-		accent,
-		4,
-		2
-	)
-	style.content_margin_left = 13
-	style.content_margin_right = 13
-	style.content_margin_top = 9
-	style.content_margin_bottom = 9
-	style.shadow_color = Color(0.20, 0.12, 0.28, 0.20)
-	style.shadow_size = 3 if focused else 1
-	style.shadow_offset = Vector2(2, 2)
+func _solution_input_style(_accent: Color, focused: bool) -> StyleBoxFlat:
+	var style := UI.box(Color.WHITE,Color("#8588bc") if focused else Color("#dedeea"),1)
+	style.content_margin_left = 14
+	style.content_margin_right = 14
+	style.content_margin_top = 6
+	style.content_margin_bottom = 6
 	return style
 
 
@@ -3744,7 +3644,7 @@ func _update_selected_room_targets() -> void:
 	if selected_names.is_empty():
 		interaction_status_hint.text = "请先勾选至少一位对话对象"
 	else:
-		interaction_status_hint.text = "已选 %d 人：%s" % [selected_names.size(), "、".join(selected_names)]
+		interaction_status_hint.text = ""
 
 
 func _set_interaction_action_mode(mode: String) -> void:
@@ -3758,11 +3658,11 @@ func _set_interaction_action_mode(mode: String) -> void:
 	interaction_free_action_mode_button.set_pressed_no_signal(not is_dialogue)
 	interaction_target_hint.visible = is_dialogue
 	interaction_target_buttons.visible = is_dialogue
-	interaction_input.placeholder_text = "输入要对他们说的话……" if is_dialogue else "输入想查的资料、想找的人或想做的事……"
+	interaction_input.placeholder_text = "说点什么…" if is_dialogue else "想查什么？"
 	interaction_status_hint.text = (
 		interaction_status_hint.text
 		if is_dialogue
-		else "自由行动会由旁白判定；行动不会被当作对 NPC 说的话"
+		else ""
 	)
 	interaction_composer.show()
 	interaction_dialogue.hide()
@@ -5415,7 +5315,7 @@ func _new_modal_card(parent: Control, rect: Rect2, color: Color) -> Panel:
 	var card := Panel.new()
 	card.position = rect.position
 	card.size = rect.size
-	card.add_theme_stylebox_override("panel", _panel_style(color, Color(0.88, 0.67, 0.82, 0.55), 20, 1))
+	card.add_theme_stylebox_override("panel", UI.box(UI.PAPER if color.get_luminance() > 0.6 else UI.INK,Color("#e0e1f059"),1,5))
 	parent.add_child(card)
 	return card
 
@@ -5423,7 +5323,7 @@ func _new_modal_card(parent: Control, rect: Rect2, color: Color) -> Panel:
 func _new_label(text_value: String, font_size: int, color: Color, alignment: HorizontalAlignment) -> Label:
 	var label := Label.new()
 	label.text = text_value
-	label.add_theme_font_override("font", FONT)
+	label.add_theme_font_override("font", UI.face())
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
 	label.horizontal_alignment = alignment
@@ -5514,55 +5414,22 @@ func _new_button(text_value: String, minimum_size: Vector2, color: Color) -> But
 
 
 func _new_hud_board_button(text_value: String, variant: String) -> Button:
-	var is_action := variant == "action"
-	var base_color := Color("#8175A9") if is_action else Color("#FFF8DF")
-	var border_color := Color("#E7B1CE") if is_action else Color("#81C6CE")
-	var text_color := Color("#FFFBEA") if is_action else Color("#5F557B")
-	var button := _new_button(text_value, Vector2(174, 32), base_color)
-	button.focus_mode = Control.FOCUS_NONE
-	button.alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	button.add_theme_font_size_override("font_size", 13)
-	button.add_theme_color_override("font_color", text_color)
-	button.add_theme_color_override("font_hover_color", Color.WHITE if is_action else Color("#8F396F"))
-	button.add_theme_color_override("font_pressed_color", Color("#FFFBEA"))
-	var normal_style := _panel_style(base_color, border_color, 5, 2)
-	normal_style.content_margin_left = 48
-	normal_style.content_margin_right = 13
-	normal_style.shadow_color = Color(0.12, 0.08, 0.20, 0.30)
-	normal_style.shadow_size = 3
-	normal_style.shadow_offset = Vector2(2, 3)
-	var hover_style := _panel_style(Color("#D889B3") if is_action else Color("#E8F5F2"), Color("#FFF4C9") if is_action else Color("#D889B3"), 5, 2)
-	hover_style.content_margin_left = 48
-	hover_style.content_margin_right = 13
-	var pressed_style := _panel_style(Color("#61577D"), Color("#81C6CE"), 5, 2)
-	pressed_style.content_margin_left = 48
-	pressed_style.content_margin_right = 13
-	button.add_theme_stylebox_override("normal", normal_style)
-	button.add_theme_stylebox_override("hover", hover_style)
-	button.add_theme_stylebox_override("pressed", pressed_style)
-	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-
-	var badge := Panel.new()
+	var button := _new_button(text_value,Vector2(174,32),UI.INK)
+	button.focus_mode = Control.FOCUS_ALL
+	button.add_theme_font_override("font",UI.face())
+	button.add_theme_font_size_override("font_size",15)
+	button.add_theme_color_override("font_color",UI.INK)
+	button.add_theme_color_override("font_hover_color",UI.INK)
+	button.add_theme_color_override("font_pressed_color",UI.INK)
+	button.add_theme_stylebox_override("normal",UI.box(Color("#fafaffef"),Color("#aaa9ce88"),1))
+	button.add_theme_stylebox_override("hover",UI.box(UI.LILAC,UI.PLUM,1))
+	button.add_theme_stylebox_override("pressed",UI.box(UI.MINT,UI.PLUM,1))
+	button.add_theme_stylebox_override("focus",UI.box(Color.TRANSPARENT,UI.PLUM,1))
+	var badge := UI.panel(button,Rect2(13,13,6,6),Color("#786fa2") if variant == "action" else Color("#a291c3"),UI.PAPER,0)
 	badge.name = "功能章"
-	badge.position = Vector2(7, 5)
-	badge.size = Vector2(34, 22)
-	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	badge.add_theme_stylebox_override(
-		"panel",
-		_panel_style(
-			Color("#FFF4C9") if is_action else Color("#D889B3"),
-			Color("#81C6CE") if is_action else Color("#8175A9"),
-			3,
-			1
-		)
-	)
-	button.add_child(badge)
-	var badge_label := _new_label("GO" if is_action else "LOG", 9, Color("#5F557B") if is_action else Color("#FFFBEA"), HORIZONTAL_ALIGNMENT_CENTER)
-	badge_label.name = "功能代号"
-	badge_label.position = Vector2(2, 1)
-	badge_label.size = Vector2(30, 20)
-	badge_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	badge.add_child(badge_label)
+	var code := UI.label(badge,Rect2(),variant,10)
+	code.name = "功能代号"
+	code.hide()
 	return button
 
 
@@ -5573,16 +5440,7 @@ func _new_interaction_target_button(text_value: String) -> Button:
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.add_theme_font_override("font", FONT)
-	button.add_theme_font_size_override("font_size", 13)
-	button.add_theme_color_override("font_color", Color("#584567"))
-	button.add_theme_color_override("font_hover_color", Color("#8D3D75"))
-	button.add_theme_color_override("font_pressed_color", Color.WHITE)
-	button.add_theme_stylebox_override("normal", _panel_style(Color("#FFF9EF"), Color("#78ADE4"), 4, 1))
-	button.add_theme_stylebox_override("hover", _panel_style(Color("#FDE5F1"), Color("#E36FAA"), 4, 2))
-	button.add_theme_stylebox_override("pressed", _panel_style(Color("#D96BA7"), Color("#8E4E99"), 4, 2))
-	button.add_theme_stylebox_override("hover_pressed", _panel_style(Color("#E07BB3"), Color("#79AFE6"), 4, 2))
-	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	UI.toggle(button)
 	return button
 
 
