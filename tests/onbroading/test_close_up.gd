@@ -54,6 +54,15 @@ func _ready()->void:
 		s.transition_veil.hide()
 		await s._enter_ai_interaction()
 		check(s.ai_mode and not s.ai_busy,"Chat not ready")
+		check(not s.get_node("AIInteraction/PortraitCaption").is_visible_in_tree(),"Portrait obscured")
+		var header: Control=s.ai_panel.get_node("Header")
+		var profile: Button=header.get_node("Profile")
+		var status: Label=header.get_node("Status")
+		var before:=status.text
+		profile.button_pressed=true
+		check(status.text.contains("21岁") and status.text.contains("ISFJ"),"Wrong profile")
+		profile.button_pressed=false
+		check(status.text==before and s.ai_turns==0 and not s.ai_busy,"Profile affected chat")
 		for i in 5:
 			var old:int=s.ai_turns
 			s.topic_persona.pressed.emit()

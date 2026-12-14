@@ -50,9 +50,9 @@ static func install(host: Control, who: String) -> void:
 		var child := chat.get_node_or_null(path)
 		if child: child.hide()
 	if not trainee: chat.get_node("Topics").hide()
-	for child in caption.get_children():
-		if not (child is Label): child.hide()
-	for c in [chat,head,caption]:
+	# 旧场景的名牌只提供档案数据。姓名已在聊天栏显示。
+	caption.hide()
+	for c in [chat,head]:
 		c.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
 	place(chat,448,30,672,588)
 	if full_chat: host.ai_panel_scene_position = chat.position
@@ -86,22 +86,12 @@ static func install(host: Control, who: String) -> void:
 	type_label(status,14,UI.PLUM)
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	place(status,90,44,350,24)
-	var title: Label = caption.get_node("Name")
-	if not trainee: title.text=who
-	var description := title.text.replace("（","   ").replace("）","")
-	var info := caption.get_node_or_null("Tone") as Label
-	if info and not trainee: info.hide()
-	if trainee and info != null and not info.text.is_empty():
-		description += "    /    "+info.text
-		info.hide()
-	place(caption,32,544,382,72)
-	caption.add_theme_stylebox_override("panel",UI.box(Color("#17192edb"),Color("#ffffff35"),1,4))
-	title.text = description
-	type_label(title,18,Color.WHITE,true)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	place(title,24,0,286,72)
-	caption.draw.connect(backing._spectrum.bind(caption))
 	if trainee:
+		var profile := caption.get_node("Name") as Label
+		var personality := caption.get_node_or_null("Tone") as Label
+		var age := profile.text.get_slice("（",1).trim_suffix("）").strip_edges()
+		if personality and not age.is_empty() and not personality.text.is_empty():
+			backing._bind_profile(avatar, status, age+"   ·   "+personality.text)
 		var meter: Panel = head.get_node("EnergyMeter")
 		meter.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
 		place(meter,444,25,144,32)
@@ -129,6 +119,35 @@ static func install(host: Control, who: String) -> void:
 	input_style(edit)
 	action(chat.get_node("Send"),Vector2(580,501),false)
 	action(chat.get_node("EndConversation"),Vector2(597,19),true)
+
+func _bind_profile(avatar: TextureRect, status: Label, details: String) -> void:
+	var original := status.text
+	var toggle := Button.new()
+	toggle.name = "Profile"
+	toggle.toggle_mode = true
+	toggle.accessibility_name = "人物资料"
+	toggle.mouse_default_cursor_shape = CURSOR_POINTING_HAND
+	var head := avatar.get_parent()
+	head.add_child(toggle)
+	head.move_child(toggle,avatar.get_index())
+	place(toggle,21,11,60,60)
+	avatar.mouse_filter = MOUSE_FILTER_IGNORE
+	avatar.pivot_offset = avatar.size*.5
+	for state in ["normal","hover","pressed","hover_pressed","focus"]:
+		var hot: bool = state in ["hover","hover_pressed","pressed"]
+		var fill := Color(accent,.50 if hot else .23)
+		var style := UI.box(Color.TRANSPARENT if state=="focus" else fill,UI.PLUM,1 if state=="focus" else 0)
+		style.set_corner_radius_all(30)
+		toggle.add_theme_stylebox_override(state,style)
+	toggle.toggled.connect(func(on: bool):
+		status.text = details if on else original
+		status.modulate.a = .35
+		avatar.scale = Vector2(.90,.90)
+		var reveal := toggle.create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		reveal.tween_property(status,"modulate:a",1.,.2)
+		reveal.tween_property(avatar,"scale",Vector2.ONE,.22)
+		response = .75
+	)
 
 static func input_style(edit: TextEdit) -> void:
 	edit.add_theme_font_override("font",UI.face(400))
@@ -195,25 +214,28 @@ func _process(delta: float) -> void:
 	phase+=delta
 	response=maxf(0.,response-delta)
 	queue_redraw()
-	get_parent().get_node("PortraitCaption").queue_redraw()
-
-func _spectrum(canvas: Control) -> void:
-	for i in 17:
-		var amp := 3.0+(4.5+response*6.)*(.5+.5*sin(i*1.4+phase*4.))
-		canvas.draw_line(Vector2(285+i*4,36-amp),Vector2(285+i*4,36+amp),accent,2,true)
 
 func _draw() -> void:
-	var center := Vector2(215,307)
-	for radius in [181,193,218,278]:
-		draw_arc(center,radius+2*sin(phase)+response*8,0,TAU,128,Color(accent,.23),1.0,true)
-	for i in 14:
-		var angle := i*2.4+phase*.034
-		var p := center+Vector2.from_angle(angle)*(179.+(i%4)*22.)
-		var r := (8. if i%3==0 else 4.)*(1.+.31*sin(i+phase*2.)+response)
+	# 光轨跟随立绘的视线重心，回话时短暂提亮。
+	var center := Vector2(216,278)
+	var radii := Vector2(218,174) + Vector2.ONE*(2.*sin(phase)+response*4.)
+	var path := PackedVector2Array()
+	var light := PackedColorArray()
+	var pearl := accent.lerp(Color.WHITE,.55)
+	for i in 161:
+		var angle := TAU*i/160.
+		path.append(center + (Vector2.from_angle(angle)*radii).rotated(-.68))
+		var opacity := .05+.36*pow(.5+.5*cos(angle*2.+phase*.28),2.)
+		light.append(Color(pearl,opacity+response*.12))
+	draw_polyline_colors(path,light,1.,true)
+	for i in 8:
+		var angle := TAU*i/8.+phase*.032
+		var p := center+(Vector2.from_angle(angle)*radii).rotated(-.68)
+		var r := (8. if i%3==0 else 3.)*(1.+.24*sin(i+phase*2.)+response*.65)
 		var pts := PackedVector2Array()
 		for j in 8:
-			pts.append(p+Vector2.from_angle(j*PI/4.)*r*(1. if j%2==0 else .3))
-		draw_colored_polygon(pts,Color(accent,.86))
+			pts.append(p+Vector2.from_angle(j*PI/4.)*r*(1. if j%2==0 else .30))
+		draw_colored_polygon(pts,Color(pearl,.94))
 
 func line(feed: ScrollContainer, text: String, side: String, reveal: bool) -> void:
 	var prose := side=="narration"
@@ -243,7 +265,7 @@ func line(feed: ScrollContainer, text: String, side: String, reveal: bool) -> vo
 	row.pivot_offset=Vector2(feed.size.x if mine else 0.,0.)
 	row.scale=Vector2(.98,.98)
 	if not prose:
-		response=.95
+		if not mine: response=.95
 		MusicManager.cue("send" if mine else "reply")
 	await get_tree().process_frame
 	await get_tree().process_frame

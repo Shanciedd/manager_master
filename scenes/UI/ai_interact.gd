@@ -30,9 +30,6 @@ const CHAT_STATUS_TEXT := "今天也顺利收工。"
 
 
 @onready var ui_sfx: AudioStreamPlayer = $UISfx
-@onready var portraitCaption = $AIInteraction/PortraitCaption
-@onready var character_name = $AIInteraction/PortraitCaption/Name
-@onready var character_tone: Label = get_node_or_null("AIInteraction/PortraitCaption/Tone") as Label
 @onready var character_avatar: TextureRect = $AIInteraction/ChatPanel/Header/Avatar
 @onready var chatPanel_Statue = $AIInteraction/ChatPanel/Header/Status
 @onready var chatPanel_name = $AIInteraction/ChatPanel/Header/Name
@@ -41,7 +38,6 @@ const CHAT_STATUS_TEXT := "今天也顺利收工。"
 @onready var ai_portrait: TextureRect = $AIInteraction/AIPortrait
 @onready var ai_dim: ColorRect = $AIInteraction/Dim
 @onready var story_hint: Control = $AIInteraction/StoryHint
-@onready var portrait_caption: Panel = $AIInteraction/PortraitCaption
 @onready var chat_scroll: ScrollContainer = $AIInteraction/ChatPanel/Transcript
 @onready var message_list: VBoxContainer = $AIInteraction/ChatPanel/Transcript/MessageList
 @onready var chat_input: TextEdit = $AIInteraction/ChatPanel/Input
@@ -79,8 +75,7 @@ var portrait_dialogue_position := Vector2.ZERO
 var characters:Dictionary = {
 	"崔艺珍": [preload("res://Asset/character/speaker state/黄衬衫女生.png"),
 		"20岁· 165cm · ENFP  ",
-		preload("res://Asset/character/同事A_head.png"),
-		""]
+		Rect2(467,47,244,231)]
 }
 
 const TOPIC_PROMPTS := {
@@ -105,25 +100,24 @@ func _ready() -> void:
 
 func _apply_display_name_colors() -> void:
 	var name_color := LDR_CHAT_THEME.author_color(CHAT_DISPLAY_NAME, false)
-	character_name.add_theme_color_override("font_color", name_color)
 	chatPanel_name.add_theme_color_override("font_color", name_color)
 		
 
 func set_character(character_id: String):
 	if not characters.has(character_id) and not character_id.is_empty(): return
-	character_name.text=CHAT_DISPLAY_NAME
 	chatPanel_name.text=CHAT_DISPLAY_NAME
-	character_name.add_theme_color_override("font_color",Color.WHITE)
 	chatPanel_name.add_theme_color_override("font_color",Color("#24243b"))
 	character_avatar.show()
 	chatPanel_Statue.text=CHAT_STATUS_TEXT
 	if character_id.is_empty():
-		portraitCaption.hide()
 		ai_portrait.texture=null
 		character_avatar.texture=preload("res://Asset/character/同事A_head.png")
 	else:
 		ai_portrait.texture=characters[character_id][0]
-		character_avatar.texture=characters[character_id][2]
+		var face := AtlasTexture.new()
+		face.atlas = ai_portrait.texture
+		face.region = characters[character_id][2]
+		character_avatar.texture = face
 
 
 func _connect_ai_controls() -> void:
@@ -203,8 +197,6 @@ func _enter_ai_interaction() -> void:
 	ai_dim.modulate.a = 0.0
 	ai_panel.hide()
 	ai_panel.modulate.a = 0.0
-	portrait_caption.hide()
-	portrait_caption.modulate.a = 0.0
 	story_hint.hide()
 	story_hint.modulate.a = 0.0
 	# 唯一允许由代码改变的位置：立绘从屏幕居中移动到 .tscn 中保存的最终位置。
@@ -225,11 +217,9 @@ func _enter_ai_interaction() -> void:
 	await portrait_move.finished
 
 	# 立绘落位后才显示最终界面的全部 UI；使用场景文件中的原始位置和尺寸。
-	portrait_caption.show()
 	ai_panel.show()
 	var interface_enter := create_tween().set_parallel(true)
 	interface_enter.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	interface_enter.tween_property(portrait_caption, "modulate:a", 1.0, 0.24)
 	interface_enter.tween_property(ai_panel, "modulate:a", 1.0, 0.28)
 	await interface_enter.finished
 
